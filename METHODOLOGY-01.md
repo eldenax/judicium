@@ -1,6 +1,6 @@
 # Methodology · Module 01 · Academic Claim Builder
 
-This document maps every field and check in Module 01 to its source. Departures from the source are listed at the end as implementation choices IC1-1 to IC1-12. **None has been approved yet.**
+This document maps every field and check in Module 01 to its source. Departures from the source are listed at the end as implementation choices IC1-1 to IC1-12; the author approved them on 17 December 2026.
 
 ## Source
 
@@ -83,7 +83,7 @@ Open questions list empty fields that the skills require (IC1-8).
 
 The module reads the `judicium-transfer` file that Module 08 writes for it (`to: "academic-claim-builder"`). It takes the question, its case ID and approval flag, and the inspected sources (author, title, date, identifier, locator). Sources are added to the source list without duplicates and marked *from Module 08*. Nothing else in the worksheet changes.
 
-## Implementation choices (awaiting the author's approval)
+## Implementation choices (approved by the author, 17 December 2026)
 
 - **IC1-1 · Order of the stages.** build-argument first (stages 1–4), then state-contribution (5), then map-claims-to-sources (6). The skills are independent and set no order.
 - **IC1-2 · Ambiguity.** The skill asks the assistant to list readings and ask the user; here the user marks the claim as ambiguous (yes, no, unknown) and writes the readings and the chosen reading.
