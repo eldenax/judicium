@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the manuscript on which it is based."
+title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 04: Warrant Continuity Checker"
+version: 0.1.0
+date-released: 2026-12-17
+type: software
+authors:
+  - family-names: Elden
+    given-names: Åke
+    affiliation: NLA University College
+    orcid: "https://orcid.org/0009-0003-0965-7666"
+repository-code: "https://github.com/eldenax/judicium"
+abstract: >-
+  A browser-local research instrument that operationalises the Warrant Continuity
+  Principle: institutional authorisation may confer authority to act, but cannot,
+  by itself, extend the epistemic warrant of the claims on which action relies.
+  Status: functional research prototype; empirical validation pending.
+keywords:
+  - epistemic warrant
+  - institutional accountability
+  - AI governance
+  - assurance
+  - decision review
+  - warrant continuity
+references:
+  - type: unpublished
+    title: "The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance"
+    authors:
+      - family-names: Elden
+        given-names: Åke
+    year: 2026
+    notes: "Research manuscript."

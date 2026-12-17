@@ -1,0 +1,84 @@
+/* JUDICIUM · Module 04 · layout specific to the Warrant Continuity Checker */
+.j-intro-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+@media (min-width: 900px) { .j-intro-grid { grid-template-columns: 1fr 1.3fr; align-items: start; } }
+.j-intro-grid .j-notice { margin: 0; }
+.j-principle-figure { margin: 0; }
+.j-principle {
+  margin: 0; font-family: var(--serif); font-size: 1.05rem; line-height: 1.5;
+  border-left: 3px solid var(--rule); padding: 0.1rem 0 0.1rem 1rem;
+}
+.j-principle footer, .j-principle-figure figcaption { font-family: var(--sans); font-size: 0.82rem; color: var(--ink-3); margin-top: 0.35rem; padding-left: 1rem; }
+.j-focus { font-family: var(--serif); font-size: 1.1rem; margin: 1rem 0 0.2rem; }
+
+.j-assess {
+  display: grid; gap: 1rem;
+  grid-template-columns: 1fr;
+  grid-template-areas: "side" "live" "form";
+}
+@media (min-width: 760px) {
+  .j-assess { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "side live" "form live"; align-items: start; }
+}
+@media (min-width: 1100px) {
+  .j-assess { grid-template-columns: 270px minmax(0, 1fr) 300px; grid-template-areas: "side form live"; }
+}
+.j-side { grid-area: side; display: flex; flex-direction: column; gap: 1rem; }
+.j-form { grid-area: form; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.j-live { grid-area: live; }
+@media (min-width: 760px) { .j-live { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; } }
+.j-live h2 { font-size: 1.05rem; }
+.j-live ul { padding-left: 1.1rem; font-size: 0.9rem; }
+.j-big { margin: 0.4rem 0; }
+.j-big .j-class { font-size: 1rem; }
+
+.j-dims { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; font-size: 0.9rem; margin: 0.6rem 0; }
+.j-dims dt { color: var(--ink-3); }
+.j-dims dd { margin: 0; }
+
+.j-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.2rem; }
+.j-wtes { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.j-wte-btn {
+  width: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.45rem 0.55rem;
+  display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-start;
+}
+.j-wte-btn[aria-current="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.j-wte-btn .j-class { font-size: 0.78rem; padding: 0.05rem 0.45rem; }
+.j-wte-name { font-size: 0.9rem; }
+.j-versions, .j-examples { padding-left: 1.1rem; font-size: 0.88rem; }
+.j-versions li, .j-examples li { margin: 0.3rem 0; }
+.j-examples { list-style: none; padding: 0; }
+.j-examples li { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+details > summary { cursor: pointer; }
+.j-inline { display: inline; font-size: 1.25rem; }
+
+.j-intro { color: var(--ink-2); font-size: 0.93rem; }
+.j-dim { border-top: 1px solid var(--rule); padding: 0.6rem 0 0.3rem; margin-top: 0.4rem; }
+.j-dim legend { display: contents; }
+.j-dim-name { display: block; font-weight: 700; font-family: var(--serif); font-size: 1.02rem; }
+.j-dim-hint { display: block; }
+.j-dim .j-label { font-weight: 500; font-size: 0.88rem; margin-top: 0.4rem; }
+.j-dim label[for] { font-weight: 500; font-size: 0.85rem; color: var(--ink-3); }
+.j-cov, .j-cap { border-left: 2px solid var(--rule); padding-left: 0.7rem; margin: 0.3rem 0; }
+.j-cov .j-label, .j-cap .j-label { font-weight: 500; margin-top: 0.3rem; }
+.j-pathways .j-check { margin: 0.35rem 0; }
+.j-rule { border: 0; border-top: 1px solid var(--rule); margin: 1rem 0 0.2rem; }
+
+.j-report h3 { margin-top: 1.4rem; }
+.j-report h4 { font-size: 0.95rem; margin: 0.9rem 0 0.3rem; }
+.j-report-wte { border-top: 2px solid var(--ink); margin-top: 1.5rem; padding-top: 0.3rem; }
+.j-scroll { overflow-x: auto; }
+.j-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.j-table th, .j-table td { border-bottom: 1px solid var(--rule); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+.j-supplied th { width: 40%; font-weight: 500; color: var(--ink-2); }
+.j-legend { list-style: none; padding: 0; font-size: 0.88rem; }
+.j-legend .j-provenance { margin: 0 0.4rem 0 0; }
+.j-classlist { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 0.9rem; align-items: baseline; }
+.j-classlist dd { margin: 0; }
+.j-report .j-notice { margin: 0.8rem 0; }
+
+@media print {
+  .j-intro-grid, .j-focus, .j-main > .j-hint { display: none; }
+  .j-report-wte { break-before: page; }
+  .j-table { font-size: 9pt; }
+  .j-class { border: 1px solid currentColor; }
+}
