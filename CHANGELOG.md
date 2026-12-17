@@ -2,6 +2,10 @@
 
 All notable changes to JUDICIUM are recorded here. Each module is versioned separately. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Recorded the author's approval of the seven-class scheme, including *Warrant extension required* (METHODOLOGY.md, AUTHORSHIP.md).
+
 ## Shared core 0.1.0 · 2026-12-17
 
 - Added the shared record format (`judicium-record`, format version 1) with JSON export and import, named versions, restore, and browser-local storage.

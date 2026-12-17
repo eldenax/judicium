@@ -166,9 +166,11 @@ I §4 proposed six classifications, "subject to checking them against the manusc
 | Warrant extended | Additional justification supports the materially different claim. | I §4; M §4 ("evidential bridge") |
 | Claim narrowed | The claim has been restricted to what the evidence supports. | I §4; M §4 ("a narrower claim") |
 | Action under acknowledged uncertainty | Action is separately justified despite unresolved evidential limitations. | I §4; M §4, §6 ("being handled under acknowledged uncertainty") |
-| **Warrant extension required** | A material gap exists and no route has been chosen yet. Not a finding that the system is unsafe. | **Added from M §7**, stage one. Not in I. |
+| **Warrant extension required** | A material gap exists and no route has been chosen yet. Not a finding that the system is unsafe. | **Added from M §7**, stage one. Not in I. Approved by the author on 17 December 2026. |
 | Unsupported warrant extension | The subsequent claim is relied on beyond its evidential support. | I §4; M §7 ("claims an enlarged evidential achievement without grounds") |
 | Indeterminate | Not enough information has been supplied. | I §4 |
+
+**Decision.** The author approved the seven-class scheme on 17 December 2026.
 
 **Why the addition.** M §7 separates two states that I's table would have merged. *Warrant extension required* means a gap has been found and is still open. *Unsupported warrant extension* means the institution relies on the claim anyway. M is explicit that the principle "is violated only where the institution claims an enlarged evidential achievement without grounds for that enlargement, not merely because it changes its workflow." Classifying every open gap as unsupported would misstate M.
 

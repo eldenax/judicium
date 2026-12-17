@@ -11,7 +11,7 @@ The theory implemented in Module 04 is set out in Elden, Å. (2026), *The Warran
 ## Methodological design
 
 - **Åke Elden** specified the operationalisation in *JUDICIUM – Development instructions* (17 December 2026): the seven assessment stages and their questions, the six proposed classifications, the separation of evidential status from decision authorisation, the prohibition on numerical scoring, the integrity statement, the shared architecture, the required documentation and the development status.
-- **Implementation-level methodological choices** were proposed during development with AI assistance. They are listed one by one as IC-1 to IC-12 in [METHODOLOGY.md](METHODOLOGY.md) for the author's review. They include the addition of *Warrant extension required* as a seventh classification, which comes from §7 of the manuscript.
+- **Implementation-level methodological choices** were proposed during development with AI assistance. They are listed one by one as IC-1 to IC-12 in [METHODOLOGY.md](METHODOLOGY.md) for the author's review. They include the addition of *Warrant extension required* as a seventh classification, which comes from §7 of the manuscript. The author approved this addition on 17 December 2026. The other choices await review.
 
 ## Implementation
 
