@@ -10,7 +10,7 @@ This document maps every question, rule and classification in Module 07 to its s
 Source codes:
 
 - **M** — Elden, Å. *What Is Formation? Toward a Philosophical Account of Human Formation.* Manuscript, supplied on 17 December 2026 as `04_JOPE_Clean.docx`. The theory used is in §4, §4.1, §4.2, §5, §6 and §7, and the definitions in §9. The file has no page numbers, so references are to sections. Venue and status **[CHECK]**: the file name suggests a submission to the *Journal of Philosophy of Education*; the developer has not assumed this.
-- **SC** — Elden, Å. Manuscript on structural curvature and Christian formation, supplied on 17 December 2026 as `ST_R3_Editor_Proofed1.docx`. **Title [CHECK]:** the extracted text begins at the abstract and the file metadata carry no title. Used: abstract, §1, §3.1, §3.2, §4, and §§5–9 for the optional theological layer.
+- **SC** — Elden, Å. *Mediated Formation and the Conditions of Transformation in Predictive Environments*. Manuscript on structural curvature and Christian formation, supplied on 17 December 2026 as `ST_R3_Editor_Proofed1.docx`. The title is the first line of the file. The author confirmed that the title exists only in English, so the Norwegian interface cites it in English. (An earlier note said the text began at the abstract; that was an extraction error.) Used: abstract, §1, §3.1, §3.2, §4, and §§5–9 for the optional theological layer.
 - **I** — the author's development instructions for Module 07 in the conversation of 17 December 2026.
 - **IC7-n** — an implementation choice, listed at the end; the author approved IC7-1 to IC7-13 on 17 December 2026.
 

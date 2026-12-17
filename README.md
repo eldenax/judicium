@@ -99,7 +99,7 @@ It is based on a philosophical account of human formation:
 
 > Elden, Å. *What Is Formation? Toward a Philosophical Account of Human Formation*. Manuscript.
 
-An optional layer examines the environment for structural curvature, a conjunction of recursive self-reference, anticipatory closure, teleological displacement and opacity of governance, from Elden's manuscript on structural curvature and Christian formation [title to be confirmed].
+An optional layer examines the environment for structural curvature, a conjunction of recursive self-reference, anticipatory closure, teleological displacement and opacity of governance, from Elden, Å., *Mediated Formation and the Conditions of Transformation in Predictive Environments*, manuscript.
 
 The user describes a practice and a domain, records a baseline, and assesses the four core conditions of formation (durability, integration, evaluative restructuring, generativity) with evidence and counterevidence for each. Further stages cover enactment, self-formation, autonomy, manipulation, the adequacy of the acquired judgement, an optional AI-specific assessment and optional structural curvature. Formation, enactment, self-formation and autonomy are reported side by side in a compass of four panels and never combined. Whether formation has occurred and whether it is desirable are assessed separately. Performance is recorded apart from formation, so the compass can show formation alongside declining performance, and improved performance alongside weakened formative capacities. Repeated assessments of one change are compared over time without any causal claim. Individual and educator modes word the questions in the first or third person.
 

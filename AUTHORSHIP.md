@@ -20,7 +20,7 @@ The theory implemented in Module 06 is set out in Elden, Å. (2026), *When envir
 
 ### Module 07
 
-The theory implemented in Module 07 is set out in Elden, Å., *What Is Formation? Toward a Philosophical Account of Human Formation*, manuscript: the definition of formation simpliciter, the four core conditions, enacted formation and self-formation, the three strands of autonomy deficiency, the developmental qualification, the two kinds of manipulation and the history lesson. The optional structural-curvature layer comes from Elden's manuscript on structural curvature and Christian formation (title to be confirmed). The developer worked from the full text of both manuscripts.
+The theory implemented in Module 07 is set out in Elden, Å., *What Is Formation? Toward a Philosophical Account of Human Formation*, manuscript: the definition of formation simpliciter, the four core conditions, enacted formation and self-formation, the three strands of autonomy deficiency, the developmental qualification, the two kinds of manipulation and the history lesson. The optional structural-curvature layer comes from Elden, Å., *Mediated Formation and the Conditions of Transformation in Predictive Environments*, manuscript. The developer worked from the full text of both manuscripts.
 
 ### Module 08
 
