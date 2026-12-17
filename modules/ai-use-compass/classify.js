@@ -32,9 +32,11 @@
     plan: [60, 50], lit: [70, 60], sum: [70, 50], idea: [60, 60], design: [75, 75],
     code: [75, 75], draft: [80, 85], lang: [50, 40], ref: [80, 50], resp: [70, 50],
   };
-  /* A published threshold becomes the level of the band that contains it (IC2-2). */
+  /* A published threshold becomes the lowest level whose whole band meets it: a threshold on a band boundary
+     converts exactly, one inside a band rounds up to the next level (IC2-2, the author's decision of
+     17 December 2026). Above 75 no stricter level exists, so the top level is used. */
   function bandOf(n) {
-    return n >= 75 ? 0 : n >= 50 ? 1 : n >= 25 ? 2 : 3;
+    return n > 50 ? 0 : n > 25 ? 1 : n > 0 ? 2 : 3;
   }
   A.NORMS = {};
   A.USES.forEach(function (id) {

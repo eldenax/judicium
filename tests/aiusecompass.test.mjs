@@ -52,10 +52,10 @@ test("levels: the four bands of each axis are ordered and named, highest first",
   assert.equal(A.rankOwn(""), -1);
 });
 
-test("norms: each published threshold becomes the band that contains it", () => {
+test("norms: each published threshold rounds up to the lowest level whose whole band meets it", () => {
   const table = SRC.slice(SRC.indexOf("## Norms table")).split("\n").filter((l) => /^\| [a-z]+ \| \d/.test(l));
   assert.equal(table.length, 10);
-  const band = (n) => (n >= 75 ? 0 : n >= 50 ? 1 : n >= 25 ? 2 : 3);
+  const band = (n) => (n > 50 ? 0 : n > 25 ? 1 : n > 0 ? 2 : 3);
   table.forEach((l) => {
     const [, id, own, trans] = l.split("|").map((s) => s.trim());
     assert.deepEqual(A.NORMS_PUBLISHED[id], [Number(own), Number(trans)], id);
@@ -64,6 +64,17 @@ test("norms: each published threshold becomes the band that contains it", () => 
   });
   // The published principle "ownership never goes below 50" holds at level precision.
   A.USES.forEach((id) => assert.ok(A.rankOwn(A.NORMS[id].own) >= 3, id));
+  // Rounding up: no level norm is more lenient than published, except inside the top band, where no stricter level exists.
+  const lower = [75, 50, 25, 0];
+  A.USES.forEach((id) => {
+    const [o, t] = A.NORMS_PUBLISHED[id];
+    const lo = lower[A.OWN.indexOf(A.NORMS[id].own)], lt = lower[A.TRANS.indexOf(A.NORMS[id].trans)];
+    assert.ok(lo >= o || lo === 75, id);
+    assert.ok(lt >= t || lt === 75, id);
+  });
+  assert.deepEqual(A.NORMS.plan, { own: "main", trans: "mostly" });
+  assert.deepEqual(A.NORMS.lang, { own: "substantial", trans: "mostly" });
+  assert.deepEqual(A.NORMS.draft, { own: "main", trans: "full" });
 });
 
 test("quadrants follow the published rule at the middle of each axis", () => {
@@ -77,7 +88,9 @@ test("quadrants follow the published rule at the middle of each axis", () => {
 test("norm check: below on one or both axes, met at or above", () => {
   assert.deepEqual(A.normCheck("draft", { own: "main", trans: "full" }), { met: true, ownBelow: false, transBelow: false });
   assert.deepEqual(A.normCheck("draft", { own: "substantial", trans: "mostly" }), { met: false, ownBelow: true, transBelow: true });
-  assert.deepEqual(A.normCheck("lang", { own: "substantial", trans: "partly" }), { met: true, ownBelow: false, transBelow: false });
+  assert.deepEqual(A.normCheck("lang", { own: "substantial", trans: "mostly" }), { met: true, ownBelow: false, transBelow: false });
+  // Published transparency 40 for language editing lies inside the "partly" band, so it rounds up to "mostly".
+  assert.deepEqual(A.normCheck("lang", { own: "substantial", trans: "partly" }), { met: false, ownBelow: false, transBelow: true });
   assert.equal(A.normCheck("lang", { own: "", trans: "" }), null);
 });
 

@@ -29,7 +29,7 @@ These are stated in the manuscript and carry over to the instrument.
 ## Module 02 · AI Use Compass
 
 - **It records the user's own account.** It cannot see how the user worked, which tools were used or what was disclosed. The log and declaration are true only if the placements are.
-- **Levels are coarser than the published sliders.** Eleven of the twenty published norm thresholds lie inside a band, so a use can meet the level norm where a slider position in the same band would have fallen below the published number (METHODOLOGY-02.md, IC2-2, [CHECK]).
+- **Levels are coarser than the published sliders.** Norms that lie inside a band are rounded up, so eight are stricter than published, and every use except language editing requires *Main responsibility*. Three thresholds lie inside the top band (ownership 80 for drafting and references, transparency 85 for drafting), where no stricter level exists; for these alone a use can meet the level norm where the published number would not be met (METHODOLOGY-02.md, IC2-2).
 - **The norms are suggestions.** As the published compass says, they are a starting point for discussion and must be checked against the guidelines of the institution and the journal. The module does not check those rules.
 - **The declaration is a draft.** Journals' requirements differ; the user must check the author guidelines and make every sentence true before submitting.
 - **Conceptual prototype.** No user testing or empirical validation.

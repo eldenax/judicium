@@ -241,7 +241,7 @@
     "about.source": "Kilde",
     "about.sourceText": "KI-kompasset som forfatteren har publisert (eldenax/ai-use-compass). Bruksformene og begrunnelsene, kvadrantene, refleksjonsspørsmålene, normene, advarslene og hver setning i loggen og erklæringen er hentet ordrett derfra. METHODOLOGY-02.md oppgir hvert avvik som et implementeringsvalg.",
     "about.levels": "Nivåer i stedet for tall",
-    "about.levelsText": "Det publiserte kompasset plasserer hver bruk på to skalaer fra 0 til 100 og leser dem i fire bånd. Denne modulen spør direkte etter båndet, som et navngitt nivå, og angir hver norm som båndet der den publiserte terskelen ligger. Der en publisert terskel ligger inne i et bånd, blir nivået grovere enn tallet; METHODOLOGY-02.md viser hvert tilfelle.",
+    "about.levelsText": "Det publiserte kompasset plasserer hver bruk på to skalaer fra 0 til 100 og leser dem i fire bånd. Denne modulen spør direkte etter båndet, som et navngitt nivå, og angir hver norm som det laveste nivået der hele båndet oppfyller den publiserte terskelen. En terskel inne i et bånd rundes opp, så noen normer er strengere enn publisert; over 75 finnes det ikke noe strengere nivå. METHODOLOGY-02.md viser hvert tilfelle.",
     "about.checks": "Hva de automatiske kontrollene gjør",
     "about.checksText": "De plasserer hver bruk i en kvadrant, sammenligner den med den foreslåtte normen for bruken, viser de publiserte advarslene og lister opp det som mangler. De vurderer ikke om plasseringen din er riktig.",
     "about.notdo": "Hva modulen ikke gjør",

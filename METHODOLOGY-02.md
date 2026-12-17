@@ -54,22 +54,24 @@ Each axis has four levels. Each level is one of the four bands the published pag
 
 ## Norms
 
-Each published minimum becomes the level whose band contains it (IC2-2).
+Each published minimum becomes the lowest level whose whole band meets it (IC2-2). A threshold on a band boundary converts exactly; one inside a band rounds up to the next level, by the author's decision of 17 December 2026.
 
 | Use | Published ownership ≥ | Level | Published transparency ≥ | Level |
 |---|---|---|---|---|
-| Planning, outlining and structuring | 60 | Substantial responsibility | 50 | Mostly documented |
-| Searching for literature and sources | 70 | Substantial responsibility | 60 | Mostly documented |
-| Summarising or explaining texts | 70 | Substantial responsibility | 50 | Mostly documented |
-| Generating ideas or research questions | 60 | Substantial responsibility | 60 | Mostly documented |
+| Planning, outlining and structuring | 60 | Main responsibility ↑ | 50 | Mostly documented |
+| Searching for literature and sources | 70 | Main responsibility ↑ | 60 | Fully disclosed ↑ |
+| Summarising or explaining texts | 70 | Main responsibility ↑ | 50 | Mostly documented |
+| Generating ideas or research questions | 60 | Main responsibility ↑ | 60 | Fully disclosed ↑ |
 | Design, method and approach | 75 | Main responsibility | 75 | Fully disclosed |
 | Data analysis or coding | 75 | Main responsibility | 75 | Fully disclosed |
-| Drafting text | 80 | Main responsibility | 85 | Fully disclosed |
-| Language editing or translation | 50 | Substantial responsibility | 40 | Partly documented |
-| References and citations | 80 | Main responsibility | 50 | Mostly documented |
-| Feedback on my own draft | 70 | Substantial responsibility | 50 | Mostly documented |
+| Drafting text | 80 | Main responsibility (top band) | 85 | Fully disclosed (top band) |
+| Language editing or translation | 50 | Substantial responsibility | 40 | Mostly documented ↑ |
+| References and citations | 80 | Main responsibility (top band) | 50 | Mostly documented |
+| Feedback on my own draft | 70 | Main responsibility ↑ | 50 | Mostly documented |
 
-**Precision lost.** Nine of the twenty thresholds lie on a band boundary (50 or 75) and carry over exactly. Eleven lie inside a band: ownership 60 (planning, ideas), 70 (literature, summarising, feedback) and 80 (drafting, references); transparency 60 (literature, ideas), 85 (drafting) and 40 (language editing). For these, a use placed in the band meets the level norm even where a slider position inside the same band would have fallen below the published number. The module therefore never reports "below" where the published page would report "meets", but it can report "meets" where the published page would report "below". The table above and IC2-2 make this visible to the user. **[CHECK]** with the author whether this is acceptable or whether the inside-band norms should instead round up to the next level, which would make several norms stricter than published (for example, planning would require *Main responsibility*).
+↑ rounded up: stricter than the published number. *Top band*: the threshold lies inside the highest band, so no stricter level exists.
+
+**Precision.** Nine of the twenty thresholds lie on a band boundary (50 or 75) and carry over exactly. Eleven lie inside a band. Eight of these round up and become stricter than published: ownership 60 (planning, ideas) and 70 (literature, summarising, feedback) require *Main responsibility*; transparency 60 (literature, ideas) requires *Fully disclosed*, and 40 (language editing) *Mostly documented*. A use can therefore fall below a level norm where a slider position just above the published number would have met it. Three lie inside the top band, where no stricter level exists: ownership 80 (drafting, references) and transparency 85 (drafting). For these alone the module can report "meets" where the published page would report "below". The author chose rounding up over the containing band on 17 December 2026. One consequence: every use except language editing now requires *Main responsibility*.
 
 ## Automatic checks and open questions
 
@@ -90,7 +92,7 @@ The report separates what the user entered (work, tools, placements, reflection 
 ## Implementation choices (awaiting the author's approval)
 
 - **IC2-1 · Level names.** The level labels are shortened from the band descriptions in AUC "How to read the numbers": *Main responsibility, output checked independently*; *Substantial responsibility*; *AI contributed materially*; *AI did much of the thinking*; *Fully disclosed*; *Mostly documented*; *Partly documented*; *Not documented*. Norwegian labels are shortened from the Norwegian band descriptions in the same way.
-- **IC2-2 · Norms as the containing band.** Each published minimum becomes the level whose band contains it (see *Precision lost*). The published numbers are kept in `classify.js` as `NORMS_PUBLISHED` and the test checks the conversion.
+- **IC2-2 · Norms rounded up.** Each published minimum becomes the lowest level whose whole band meets it: exact on a band boundary, rounded up inside a band, the top level above 75 (see *Precision*). Decided by the author on 17 December 2026, in place of the containing band first proposed. The published numbers are kept in `classify.js` as `NORMS_PUBLISHED` and the test checks the conversion.
 - **IC2-3 · Adapted texts that contained numbers.** Principle 1 "Ownership never goes below 50" becomes "never goes below substantial responsibility". Principle 5 "no score makes such use sustainable" becomes "no position on the axes makes such use sustainable". "How to read the numbers" becomes "How to read the levels" and names the levels without numbers. The norm line "ownership ≥ {own} · transparency ≥ {trans}" becomes "ownership at least “{level}” · transparency at least “{level}”". The gap text drops the published "(−n)". Column headings "Min. ownership" and "Min. transparency" become "Ownership at least" and "Transparency at least".
 - **IC2-4 · No count in the sustainability check.** The published summary "Sustainability check: {m} of {n} uses meet the suggested norm" is replaced by the names of the uses that meet the norm, those below it and those not yet placed, so that no tally can be read as a score.
 - **IC2-5 · Map as a grid.** The published scatter plot with coloured dots is replaced by a four-by-four grid of levels with the quadrants shaded. Each cell names its uses. A solid border marks a use that meets its norm, a dashed border one below it, and ⚠ a use involving special categories of personal data (published: a red ring). The legend is reworded accordingly.

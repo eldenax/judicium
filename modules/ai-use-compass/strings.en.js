@@ -241,7 +241,7 @@
     "about.source": "Source",
     "about.sourceText": "The AI Use Compass published by the author (eldenax/ai-use-compass). The uses, their reasons, the quadrants, the reflection questions, the norms, the warnings and every sentence of the log and the declaration are taken from it verbatim. METHODOLOGY-02.md lists each departure as an implementation choice.",
     "about.levels": "Levels instead of numbers",
-    "about.levelsText": "The published compass places each use on two scales from 0 to 100 and reads them in four bands. This module asks for the band directly, as a named level, and states each norm as the band that contains the published threshold. Where a published threshold lies inside a band, the level is coarser than the number; METHODOLOGY-02.md shows each case.",
+    "about.levelsText": "The published compass places each use on two scales from 0 to 100 and reads them in four bands. This module asks for the band directly, as a named level, and states each norm as the lowest level whose whole band meets the published threshold. A threshold inside a band is rounded up, so some norms are stricter than published; above 75 no stricter level exists. METHODOLOGY-02.md shows each case.",
     "about.checks": "What the automatic checks do",
     "about.checksText": "They assign each placed use to a quadrant, compare it with the suggested norm for that use, show the published warnings and list what is still missing. They do not judge whether your placement is accurate.",
     "about.notdo": "What it does not do",
