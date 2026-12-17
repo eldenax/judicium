@@ -64,7 +64,8 @@
   function ruleText(r) {
     var p = r.params || {};
     var q = {};
-    if (p.items) q.items = names(p.items, r.id === "S2" || r.id === "R1" ? "recursion." : "cond.");
+    if (p.items) q.items = names(p.items, r.id === "S2s" || r.id === "R1" ? "recursion." : "cond.");
+    if (p.form) q.form = names(p.form, "form.");
     if (p.claimed !== undefined) q.claimed = fmt(p.claimed);
     if (p.lr !== undefined) q.lr = fmt(p.lr);
     return t("rule." + r.id, q);
@@ -73,7 +74,7 @@
     var p = o.params || {};
     var q = {};
     if (p.rival) q.rival = rivalLabel(u, p.rival);
-    if (p.item) q.item = t((o.key === "out.enabling" ? "enabling." : "recursion.") + p.item);
+    if (p.item) q.item = t((o.key === "out.enabling" ? "enabling." : o.key === "out.form" ? "form." : "recursion.") + p.item);
     if (p.items) q.items = names(p.items, "enabling.");
     return t(o.key, q);
   }
@@ -256,6 +257,10 @@
       '<div class="j-dim"><p class="j-dim-name">' + esc(t("cond.uptake")) + "</p>" + cond3("decision.uptake", t("cond.uptakeQ")) + F.text("decision.uptakeNote", t("note.label"), null, { line: true }) + "</div>");
 
     var s8 = F.stage("s8", t("s8.title"), t("s8.intro"),
+      '<div class="j-dim"><p class="j-dim-name">' + esc(t("s8.formTitle")) + '</p><p class="j-hint">' + esc(t("s8.formIntro")) + "</p>" +
+      I.RECURSIVE_FORM.map(function (k) { return cond3("recursion.form." + k, t("form." + k), t("form." + k + "Q")); }).join("") +
+      F.text("recursion.formNote", t("note.label"), null, { rows: 2 }) + "</div>" +
+      '<p class="j-label">' + esc(t("s8.signsTitle")) + '</p><p class="j-hint">' + esc(t("s8.signsIntro")) + "</p>" +
       I.RECURSION.map(function (k) { return '<div class="j-cap">' + F.yesNo("recursion.items." + k, t("recursion." + k)) + "</div>"; }).join("") +
       F.text("recursion.lost", t("s8.lost"), null, { rows: 2 }));
 
@@ -399,6 +404,8 @@
     row(t("cond.uptake"), ans(u.decision.uptake) + (u.decision.uptakeNote ? " — " + u.decision.uptakeNote : ""));
     I.RECURSION.forEach(function (k) { row(t("recursion." + k), ans(u.recursion.items[k])); });
     row(t("s8.lost"), u.recursion.lost);
+    I.RECURSIVE_FORM.forEach(function (k) { row(t("form." + k), t("cond3." + (u.recursion.form[k] || "unresolved"))); });
+    row(t("note.label"), u.recursion.formNote);
     I.REVIEW.forEach(function (k) { row(t("s9." + k), u.review[k]); });
     row(t("s9.proceed"), ans(u.review.proceed) + (u.review.proceedRationale ? " — " + u.review.proceedRationale : ""));
     return rows.join("");

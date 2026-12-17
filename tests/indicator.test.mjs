@@ -149,8 +149,31 @@ test("Recursive self-confirmation needs self-confirmation; reinforcement alone d
   u.rivals[0].attribution = "supported";
   u.decision.uptake = "supported";
   const res2 = I.classify(u);
-  assert.equal(res2.rivals[0].institution.result, "recursive");
   assert.ok(!ids(res2).includes("R1"));
+  // Author's decision: signs alone never establish the recursive form (M §5.3, p. 13).
+  assert.equal(res2.rivals[0].institution.result, "selfConfirmation");
+  assert.ok(ids(res2.rivals[0].institution).includes("S2s") && ids(res2.rivals[0].institution).includes("S2u"));
+  assert.ok(res2.outstanding.some((o) => o.key === "out.form"));
+});
+
+test("Recursive form requires observation, a comparison of correction and influence on renewal (M §4.4, p. 10; §5.3, p. 13)", () => {
+  const u = use();
+  Object.assign(u.rivals[0], { mode: "qualitative", qual: "equal", reasons: "r", attribution: "supported" });
+  u.decision.uptake = "supported";
+  u.recursion.form = { observation: "supported", correction: "supported", renewal: "unresolved" };
+  assert.equal(first(u).institution.result, "selfConfirmation");
+  u.recursion.form.renewal = "contradicted";
+  const r1 = I.classify(u);
+  assert.equal(r1.rivals[0].institution.result, "selfConfirmation");
+  assert.ok(ids(r1.rivals[0].institution).includes("S2n"));
+  u.recursion.form.renewal = "supported";
+  const r2 = I.classify(u);
+  assert.equal(r2.rivals[0].institution.result, "recursive");
+  assert.ok(ids(r2.rivals[0].institution).includes("S2"));
+  assert.ok(!r2.outstanding.some((o) => o.key === "out.form"));
+  // With no self-confirmation, the recursive form never upgrades anything.
+  u.decision.uptake = "contradicted";
+  assert.equal(first(u).institution.result, "notEstablished");
 });
 
 test("Claim check: equivalence with any claimed gain is an overstatement; an unstated strength stays unresolved", () => {
@@ -247,12 +270,13 @@ test("Notices are verbatim", () => {
 
 test("Every key has strings in both languages", () => {
   assert.deepEqual(J.i18n.missing("nb"), []);
-  const rules = "C0 C0n C2n C2q C3n C3q C4n C4q C5 C5s C6 C7 C7n C7q C9 C9f O0 O1 O2 O3 O3f O4 O4f O5 O6 O7 S0 S1 S2 S3 S4 U1 U2 R1".split(" ");
+  const rules = "C0 C0n C2n C2q C3n C3q C4n C4q C5 C5s C6 C7 C7n C7q C9 C9f O0 O1 O2 O3 O3f O4 O4f O5 O6 O7 S0 S1 S2 S2n S2u S2s S3 S4 U1 U2 R1".split(" ");
   const keys = [
     ...rules.map((r) => `rule.${r}`),
     ...I.CLAIMS.map((k) => `claim.${k}`),
     ...I.ENABLING.map((k) => `enabling.${k}`),
     ...I.RECURSION.map((k) => `recursion.${k}`),
+    ...I.RECURSIVE_FORM.map((k) => `form.${k}`),
     ...I.EVIDENCE.map((k) => `ev.${k}`),
     ...I.CLAIM_RESULTS.map((k) => `cl.${k}`),
     ...I.INSTITUTION.map((k) => `inst.${k}`),

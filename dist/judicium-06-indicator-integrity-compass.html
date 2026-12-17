@@ -1288,6 +1288,8 @@ details > summary { cursor: pointer; }
   I.USE_CLAIMS = ["adequacy", "continued", "expansion", "safeguards", "replaceIndependent", "automation"];
   I.ENABLING = ["eligibility", "selection", "population", "monitoring", "verification", "expert", "context", "practices"];
   I.RECURSION = ["discontinued", "alternatives", "funding", "aiTraining", "narrowed", "challenge"];
+  /* The narrower recursive form (author's decision, 17 December 2026): M §4.4 (p. 10) and §5.3 (p. 13). */
+  I.RECURSIVE_FORM = ["observation", "correction", "renewal"];
   I.REVIEW = ["consequences", "reversibility", "cost", "risk", "independentCheck", "reviewer", "trigger"];
 
   I.EVIDENCE = ["support", "equivalence", "rivalFavoured", "indeterminate"];
@@ -1373,6 +1375,10 @@ details > summary { cursor: pointer; }
           return "";
         }),
         lost: "",
+        form: mapKeys(I.RECURSIVE_FORM, function () {
+          return "";
+        }),
+        formNote: "",
       },
       review: {
         consequences: "",
@@ -1538,11 +1544,25 @@ details > summary { cursor: pointer; }
     });
     if (contradicted.length) return { result: "notEstablished", conditions: cond, rules: [{ id: "S3", params: { items: contradicted } }] };
     if (unresolved.length) return { result: "unresolved", conditions: cond, rules: [{ id: "S4", params: { items: unresolved } }] };
-    var rec = I.RECURSION.filter(function (k) {
+    var form = use.recursion.form || {};
+    var formBy = function (state) {
+      return I.RECURSIVE_FORM.filter(function (k) {
+        return (form[k] || "unresolved") === state;
+      });
+    };
+    var signs = I.RECURSION.filter(function (k) {
       return use.recursion.items[k] === "yes";
     });
-    if (rec.length) return { result: "recursive", conditions: cond, rules: [{ id: "S1" }, { id: "S2", params: { items: rec } }] };
-    return { result: "selfConfirmation", conditions: cond, rules: [{ id: "S1" }] };
+    var rules = [{ id: "S1" }];
+    if (formBy("supported").length === I.RECURSIVE_FORM.length) {
+      rules.push({ id: "S2" });
+      return { result: "recursive", conditions: cond, form: form, rules: rules };
+    }
+    var no = formBy("contradicted");
+    if (no.length) rules.push({ id: "S2n", params: { form: no } });
+    else rules.push({ id: "S2u", params: { form: formBy("unresolved") } });
+    if (signs.length) rules.push({ id: "S2s", params: { items: signs } });
+    return { result: "selfConfirmation", conditions: cond, form: form, rules: rules };
   };
 
   I.classify = function (use) {
@@ -1615,6 +1635,11 @@ details > summary { cursor: pointer; }
     I.RECURSION.forEach(function (k) {
       if (open(use.recursion.items[k])) outstanding.push({ key: "out.recursion", params: { item: k } });
     });
+    if (anySelf)
+      I.RECURSIVE_FORM.forEach(function (k) {
+        var v = (use.recursion.form || {})[k];
+        if (v !== "supported" && v !== "contradicted") outstanding.push({ key: "out.form", params: { item: k } });
+      });
 
     var flagged = rivals.some(function (x) {
       return x.claim.result === "overstatement" || x.institution.result === "selfConfirmation" || x.institution.result === "recursive";
@@ -1993,7 +2018,21 @@ details > summary { cursor: pointer; }
     "rule.O7": "The institution claims no evidential gain from the achievement.",
     "rule.S0": "Attribution requires a credible, decision-relevant rival.",
     "rule.S1": "Attribution, equivalence and uptake are all supported for this comparison and decision (§4.4).",
-    "rule.S2": "Continued reliance also restricts later correction: {items} (§5).",
+    "s8.formTitle": "Recursive form (§4.4, p. 10; §5.3, p. 13)",
+    "s8.formIntro": "Self-confirmation is recursive only when all three are supported. If the new arrangement improved access to the decisive evidence, that would count against the recursive diagnosis even if the original inference was mistaken (§8.3, p. 20).",
+    "form.observation": "The decision also determines what the institution will subsequently be able to observe",
+    "form.observationQ": "§4.4 (p. 10): for example, the grant now pays for canopy measurement alone, and each new report cites the series as evidence for the grant rule.",
+    "form.correction": "A comparison shows that a specified feature of the arrangement reduced the opportunity for correction",
+    "form.correctionQ": "§5.3 (p. 13). Name the feature and the comparison. A procurement decision, a model performance chart or a decline in field expenditure in isolation cannot establish this.",
+    "form.renewal": "The resulting record influenced renewal",
+    "form.renewalQ": "§5.3 (p. 13): evidence that the record produced under the arrangement entered the renewal decision.",
+    "s8.signsTitle": "Signs of reinforcement",
+    "s8.signsIntro": "Recorded as observations. On their own they never establish the recursive form.",
+    "rule.S2": "Recursive form supported: the decision also determines what can later be observed, a comparison shows that a specified feature reduced the opportunity for correction, and the resulting record influenced renewal (§4.4, p. 10; §5.3, p. 13).",
+    "rule.S2n": "Recursive form not established: {form} contradicted (§4.4; §5.3).",
+    "rule.S2u": "Recursive form neither made nor excluded: {form} unresolved (§4.4; §5.3).",
+    "rule.S2s": "Signs of reinforcement recorded ({items}) do not by themselves establish the recursive form (§5.3, p. 13).",
+    "out.form": "Establish whether: {item}.",
     "rule.S3": "Contradicted: {items}. The strict diagnosis does not apply.",
     "rule.S4": "Unresolved: {items}. The strict diagnosis is neither made nor excluded.",
     "rule.U1": "No credible rival has been identified. Comparative support stays unresolved; this does not establish that the indicator is adequate.",
@@ -2391,7 +2430,21 @@ details > summary { cursor: pointer; }
     "rule.O7": "Institusjonen hevder ingen gevinst i belegg fra måloppnåelsen.",
     "rule.S0": "Tilskriving krever en troverdig konkurrerende forklaring som er relevant for beslutningen.",
     "rule.S1": "Tilskriving, likeverdighet og opptak er alle underbygd for denne sammenligningen og beslutningen (§4.4).",
-    "rule.S2": "Fortsatt tillit begrenser også senere korrigering: {items} (§5).",
+    "s8.formTitle": "Rekursiv form (§4.4, s. 10; §5.3, s. 13)",
+    "s8.formIntro": "Selvbekreftelsen er rekursiv bare når alle tre er støttet. Hvis den nye ordningen ga bedre tilgang til det avgjørende belegget, taler det mot den rekursive diagnosen, selv om den opprinnelige slutningen var feil (§8.3, s. 20).",
+    "form.observation": "Beslutningen bestemmer også hva institusjonen senere vil kunne observere",
+    "form.observationQ": "§4.4 (s. 10): for eksempel betaler tilskuddet nå bare for måling av kronedekke, og hver ny rapport viser til serien som belegg for tilskuddsregelen.",
+    "form.correction": "En sammenligning viser at et bestemt trekk ved ordningen reduserte muligheten for korrigering",
+    "form.correctionQ": "§5.3 (s. 13). Angi trekket og sammenligningen. En anskaffelsesbeslutning, et diagram over modellytelse eller en nedgang i feltutgifter kan ikke alene fastslå dette.",
+    "form.renewal": "Registreringene som fulgte, påvirket fornyelsen",
+    "form.renewalQ": "§5.3 (s. 13): belegg for at registreringene fra ordningen inngikk i beslutningen om fornyelse.",
+    "s8.signsTitle": "Tegn på selvforsterkning",
+    "s8.signsIntro": "Registreres som observasjoner. Alene fastslår de aldri den rekursive formen.",
+    "rule.S2": "Rekursiv form støttet: beslutningen bestemmer også hva som senere kan observeres, en sammenligning viser at et bestemt trekk reduserte muligheten for korrigering, og registreringene som fulgte, påvirket fornyelsen (§4.4, s. 10; §5.3, s. 13).",
+    "rule.S2n": "Rekursiv form ikke fastslått: {form} motsagt (§4.4; §5.3).",
+    "rule.S2u": "Rekursiv form verken fastslått eller utelukket: {form} uavklart (§4.4; §5.3).",
+    "rule.S2s": "Registrerte tegn på selvforsterkning ({items}) fastslår ikke alene den rekursive formen (§5.3, s. 13).",
+    "out.form": "Fastslå om: {item}.",
     "rule.S3": "Motsagt: {items}. Den strenge diagnosen gjelder ikke.",
     "rule.S4": "Uavklart: {items}. Den strenge diagnosen verken stilles eller utelukkes.",
     "rule.U1": "Ingen troverdig konkurrerende forklaring er identifisert. Den sammenlignende støtten forblir uavklart; dette viser ikke at indikatoren er egnet.",
@@ -2957,7 +3010,8 @@ details > summary { cursor: pointer; }
   function ruleText(r) {
     var p = r.params || {};
     var q = {};
-    if (p.items) q.items = names(p.items, r.id === "S2" || r.id === "R1" ? "recursion." : "cond.");
+    if (p.items) q.items = names(p.items, r.id === "S2s" || r.id === "R1" ? "recursion." : "cond.");
+    if (p.form) q.form = names(p.form, "form.");
     if (p.claimed !== undefined) q.claimed = fmt(p.claimed);
     if (p.lr !== undefined) q.lr = fmt(p.lr);
     return t("rule." + r.id, q);
@@ -2966,7 +3020,7 @@ details > summary { cursor: pointer; }
     var p = o.params || {};
     var q = {};
     if (p.rival) q.rival = rivalLabel(u, p.rival);
-    if (p.item) q.item = t((o.key === "out.enabling" ? "enabling." : "recursion.") + p.item);
+    if (p.item) q.item = t((o.key === "out.enabling" ? "enabling." : o.key === "out.form" ? "form." : "recursion.") + p.item);
     if (p.items) q.items = names(p.items, "enabling.");
     return t(o.key, q);
   }
@@ -3149,6 +3203,10 @@ details > summary { cursor: pointer; }
       '<div class="j-dim"><p class="j-dim-name">' + esc(t("cond.uptake")) + "</p>" + cond3("decision.uptake", t("cond.uptakeQ")) + F.text("decision.uptakeNote", t("note.label"), null, { line: true }) + "</div>");
 
     var s8 = F.stage("s8", t("s8.title"), t("s8.intro"),
+      '<div class="j-dim"><p class="j-dim-name">' + esc(t("s8.formTitle")) + '</p><p class="j-hint">' + esc(t("s8.formIntro")) + "</p>" +
+      I.RECURSIVE_FORM.map(function (k) { return cond3("recursion.form." + k, t("form." + k), t("form." + k + "Q")); }).join("") +
+      F.text("recursion.formNote", t("note.label"), null, { rows: 2 }) + "</div>" +
+      '<p class="j-label">' + esc(t("s8.signsTitle")) + '</p><p class="j-hint">' + esc(t("s8.signsIntro")) + "</p>" +
       I.RECURSION.map(function (k) { return '<div class="j-cap">' + F.yesNo("recursion.items." + k, t("recursion." + k)) + "</div>"; }).join("") +
       F.text("recursion.lost", t("s8.lost"), null, { rows: 2 }));
 
@@ -3292,6 +3350,8 @@ details > summary { cursor: pointer; }
     row(t("cond.uptake"), ans(u.decision.uptake) + (u.decision.uptakeNote ? " — " + u.decision.uptakeNote : ""));
     I.RECURSION.forEach(function (k) { row(t("recursion." + k), ans(u.recursion.items[k])); });
     row(t("s8.lost"), u.recursion.lost);
+    I.RECURSIVE_FORM.forEach(function (k) { row(t("form." + k), t("cond3." + (u.recursion.form[k] || "unresolved"))); });
+    row(t("note.label"), u.recursion.formNote);
     I.REVIEW.forEach(function (k) { row(t("s9." + k), u.review[k]); });
     row(t("s9.proceed"), ans(u.review.proceed) + (u.review.proceedRationale ? " — " + u.review.proceedRationale : ""));
     return rows.join("");

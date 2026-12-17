@@ -1,6 +1,6 @@
 # Methodology · Module 06 · Indicator Integrity Compass
 
-This document maps every question, rule and finding in Module 06 to its source, and lists the software's own assumptions separately (IC6-1 to IC6-16).
+This document maps every question, rule and finding in Module 06 to its source, and lists the software's own assumptions separately (IC6-1 to IC6-17).
 
 Source codes used below:
 
@@ -31,9 +31,14 @@ The developer first received the brief (B) under the manuscript's file name, twi
 - **Added:** the third account H₃ of §4.4 (poor tree survival; priors 0.40/0.10/0.50, likelihoods 0.90/0.90/0.10). It shows confidence in the indicator rising, from 0.40 to 0.72, while the odds of H₁ against H₂ stay at four to one.
 - **Added:** the near-equality example now carries the prior of 0.581 and the 7/12 decision threshold from §4.4 (p. 10).
 
-**Points for the author's decision** (behaviour unchanged until decided):
+**Points for the author's decision:**
 
-1. **Recursion signs.** The six signs of Stage 8 come from B and I, not M. M's recursive form (§4.4, p. 10) is narrower: the decision also determines what the institution will later be able to observe. Rule S2 upgrades established self-confirmation to *recursive* when any sign is recorded *yes*. §5.3 (p. 13) says the claim that AI introduces self-confirmation "exceeds the argument". Evidence of reinforcement needs a comparison showing that a specified feature of deployment reduced the opportunity for correction, and evidence that the record influenced renewal. So the AI-training sign on its own may be too weak to upgrade a finding. The Stage 8 introduction now quotes §5.3 as a caution. Whether S2 should require the narrower condition is for the author to decide.
+1. **Recursion signs. Decided 17 December 2026: the narrower condition applies.** The six signs of Stage 8 come from B and I, not M. M's recursive form is narrower. It needs three things:
+   - the decision also determines what the institution will subsequently be able to observe (§4.4, p. 10);
+   - a comparison showing that a specified feature of the arrangement reduced the opportunity for correction (§5.3, p. 13);
+   - evidence that the resulting record influenced renewal (§5.3, p. 13).
+
+   Rule S2 now requires all three, each recorded as supported. The six signs are kept as observations, and on their own they never upgrade a finding (rule S2s). Before this decision, any sign recorded *yes* upgraded established self-confirmation to *recursive*.
 2. **Value of information (§7.3, pp. 17–18).** M gives a worked calculation:
    - expected value of perfect information: 28 child-minutes;
    - value of a 90%-accurate count: 7.2;
@@ -80,7 +85,7 @@ Implemented in `I.compare` in `classify.js`.
 | 5 · Specify credible rivals | Account, basis, relevance, potential to change the decision, tolerance; several rivals | I §4; B |
 | 6 · Compare the evidence | Numeric or qualitative comparison; plausible range; priors; separating observation; whether collected; excluded evidence; full record | I §4, §6; B |
 | 7 · Trace the decision | Owner, decision, passage, role; attribution per rival; equivalence from Stage 6; uptake | M §4.4 (p. 10); B |
-| 8 · Recursive reinforcement | Six signs; information lost | Signs: B, I §4. Recursive form: M §4.4 (p. 10), §5.3 (p. 13) |
+| 8 · Recursive reinforcement | Recursive form: three conditions, each supported / contradicted / unresolved, with a note. Six signs, recorded as observations; information lost | Signs: B, I §4. Recursive form: M §4.4 (p. 10), §5.3 (p. 13) |
 | 9 · Proportionate review | Consequences, reversibility, cost, risk, independent check, reviewer, trigger; proceeding under acknowledged uncertainty | M §8.1 (pp. 18–19); I §4; B "Safeguards" |
 
 ## Findings
@@ -91,7 +96,7 @@ Every rival gets three findings, which are kept apart and never combined (B, "Do
 |---|---|---|
 | Comparative evidence | Discriminatory support (with the user's stated strength) · Evidential equivalence · Rival account favoured · Indeterminate | I §3, §5; B |
 | Claimed support | Evidential overstatement · Claim within the evidence · Unresolved · Not assessed | I §5, §6; B |
-| Institutional self-confirmation | Institutional self-confirmation · Recursive self-confirmation · Not established · Unresolved · Not assessed | M §4.4 (p. 10); recursion: B, I, see "Points for the author's decision" |
+| Institutional self-confirmation | Institutional self-confirmation · Recursive self-confirmation · Not established · Unresolved · Not assessed | M §4.4 (p. 10); recursive form: M §4.4 (p. 10), §5.3 (p. 13), as decided by the author |
 
 The seven classifications proposed in I §5 all appear. *Indeterminate* is used for the evidence dimension; the other two dimensions use *Unresolved* and *Not assessed* for their open states (IC6-12). I §3 also asks the software to distinguish *weak discriminatory evidence*. This appears as *Discriminatory support · slight*, from the user's own judgement of strength, because no source gives a numerical cut-off between weak and strong support (IC6-8).
 
@@ -145,7 +150,10 @@ The three conditions are recorded for each rival:
 | S3 | Any condition contradicted | Not established |
 | S4 | Otherwise, any condition unresolved | Unresolved |
 | S1 | All three supported | Institutional self-confirmation |
-| S2 | S1 and any sign of recursive reinforcement recorded *yes* | Recursive self-confirmation (B; I §4 stage 8; see point 1 above) |
+| S2 | S1, and all three conditions of the recursive form supported | Recursive self-confirmation (M §4.4, p. 10; §5.3, p. 13; author's decision, point 1 above) |
+| S2n | S1, and any condition of the recursive form contradicted | Stays *institutional self-confirmation* (same sources) |
+| S2u | S1, and no condition contradicted but not all supported | Stays *institutional self-confirmation*; each open condition becomes an open question (same sources) |
+| S2s | Signs of reinforcement recorded *yes* where S2 does not apply | Reported; the signs do not by themselves establish the recursive form (M §5.3, p. 13) |
 
 This keeps the distinction I §6 requires. With LR = 1.0125, equivalence is contradicted, so the strict diagnosis does not apply, while a claimed doubling is still reported as an overstatement.
 
@@ -192,7 +200,7 @@ The other module's classification is recomputed and shown for reference, but nev
 
 ## Implementation choices
 
-**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers the choices as listed here. It does not settle the two points under "Points for the author's decision", or the readings marked [CHECK].
+**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers IC6-1 to IC6-16 as listed here. IC6-17 was added later. The approval does not settle the remaining point under "Points for the author's decision", or the readings marked [CHECK].
 
 - **IC6-1** Unit: one proposed use per item; several items per record file.
 - **IC6-2** Rival credibility requires all three criteria in B; an explicit *no* to relevance or decision impact makes the rival not decision-relevant.
@@ -207,6 +215,7 @@ The other module's classification is recomputed and shown for reference, but nev
 - **IC6-11** Attribution is recorded per rival; uptake once per decision.
 - **IC6-12** *Unresolved* and *Not assessed* are used as open states for the claim and institutional dimensions.
 - **IC6-13** Recursive reinforcement upgrades a finding only where self-confirmation is already established; otherwise rule R1 applies.
+- **IC6-17** (added after the author's decision of 17 December 2026; awaiting review) The three conditions of the recursive form are recorded once per proposed use, each as supported, contradicted or unresolved. §5.3 speaks of "a specified feature of deployment" in the context of AI. The interface says "a specified feature of the arrangement", so the condition also covers non-algorithmic arrangements. §4.4 describes the recursive form for a committee as well. The counter-evidence of §8.3 (p. 20) is shown as guidance and not computed. If the new arrangement improved access to the decisive evidence, that counts against the recursive diagnosis.
 - **IC6-14** Stage 9 produces no finding. Its independent check, reviewer and trigger become open questions when an overstatement or self-confirmation is found.
 - **IC6-15** Colours: *Discriminatory support* is shown with the "ok" tone, *Evidential equivalence* with "warning", *Rival favoured*, *Overstatement* and both self-confirmation findings with "serious", and open states neutral. Each carries a symbol and a label, never colour alone.
 - **IC6-16** The likelihood chart shows the user's two estimates as bars, with any plausible range as a bracket. The colours are validated categorical slots, labelled H₁ and H₂, with values printed beside them.

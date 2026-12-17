@@ -17,6 +17,8 @@
   I.USE_CLAIMS = ["adequacy", "continued", "expansion", "safeguards", "replaceIndependent", "automation"];
   I.ENABLING = ["eligibility", "selection", "population", "monitoring", "verification", "expert", "context", "practices"];
   I.RECURSION = ["discontinued", "alternatives", "funding", "aiTraining", "narrowed", "challenge"];
+  /* The narrower recursive form (author's decision, 17 December 2026): M §4.4 (p. 10) and §5.3 (p. 13). */
+  I.RECURSIVE_FORM = ["observation", "correction", "renewal"];
   I.REVIEW = ["consequences", "reversibility", "cost", "risk", "independentCheck", "reviewer", "trigger"];
 
   I.EVIDENCE = ["support", "equivalence", "rivalFavoured", "indeterminate"];
@@ -102,6 +104,10 @@
           return "";
         }),
         lost: "",
+        form: mapKeys(I.RECURSIVE_FORM, function () {
+          return "";
+        }),
+        formNote: "",
       },
       review: {
         consequences: "",
@@ -267,11 +273,25 @@
     });
     if (contradicted.length) return { result: "notEstablished", conditions: cond, rules: [{ id: "S3", params: { items: contradicted } }] };
     if (unresolved.length) return { result: "unresolved", conditions: cond, rules: [{ id: "S4", params: { items: unresolved } }] };
-    var rec = I.RECURSION.filter(function (k) {
+    var form = use.recursion.form || {};
+    var formBy = function (state) {
+      return I.RECURSIVE_FORM.filter(function (k) {
+        return (form[k] || "unresolved") === state;
+      });
+    };
+    var signs = I.RECURSION.filter(function (k) {
       return use.recursion.items[k] === "yes";
     });
-    if (rec.length) return { result: "recursive", conditions: cond, rules: [{ id: "S1" }, { id: "S2", params: { items: rec } }] };
-    return { result: "selfConfirmation", conditions: cond, rules: [{ id: "S1" }] };
+    var rules = [{ id: "S1" }];
+    if (formBy("supported").length === I.RECURSIVE_FORM.length) {
+      rules.push({ id: "S2" });
+      return { result: "recursive", conditions: cond, form: form, rules: rules };
+    }
+    var no = formBy("contradicted");
+    if (no.length) rules.push({ id: "S2n", params: { form: no } });
+    else rules.push({ id: "S2u", params: { form: formBy("unresolved") } });
+    if (signs.length) rules.push({ id: "S2s", params: { items: signs } });
+    return { result: "selfConfirmation", conditions: cond, form: form, rules: rules };
   };
 
   I.classify = function (use) {
@@ -344,6 +364,11 @@
     I.RECURSION.forEach(function (k) {
       if (open(use.recursion.items[k])) outstanding.push({ key: "out.recursion", params: { item: k } });
     });
+    if (anySelf)
+      I.RECURSIVE_FORM.forEach(function (k) {
+        var v = (use.recursion.form || {})[k];
+        if (v !== "supported" && v !== "contradicted") outstanding.push({ key: "out.form", params: { item: k } });
+      });
 
     var flagged = rivals.some(function (x) {
       return x.claim.result === "overstatement" || x.institution.result === "selfConfirmation" || x.institution.result === "recursive";

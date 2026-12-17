@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Module 06: following the author's decision, recursive self-confirmation now requires the narrower condition of M §4.4 (p. 10) and §5.3 (p. 13). The decision must also determine what can later be observed, a comparison must show that a specified feature reduced the opportunity for correction, and the resulting record must have influenced renewal. Stage 8 signs alone no longer upgrade a finding (rules S2, S2n, S2u, S2s; IC6-17).
 - Recorded the author's approval of Module 06 implementation choices IC6-1 to IC6-16 (METHODOLOGY-06.md, AUTHORSHIP.md). The two decision points and the [CHECK] readings remain open.
 - Module 08 · Research Question Genealogy 0.1.0 (conceptual prototype): four stages and a decision (retain, reformulate, divide, retire); five relationship types with their evidence requirements; "earliest located in this search"; search log and journal view; five findings; no inferred gap and no novelty score; transfers to Modules 01 and 04; worked example and the five acceptance tests of the brief.
 - Module 09 · Peer Review Second Opinion 0.1.0 (conceptual prototype): author, reviewer and editor workspaces; objection reconstruction with splitting and the strongest defensible reading; seven checks; five separate finding dimensions; version comparison by location; editor recommendations side by side; allowlisted author-facing export; transfers to Modules 04, 03 and 08; demonstration case and the six acceptance tests of the brief.
