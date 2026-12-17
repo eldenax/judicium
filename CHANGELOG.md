@@ -4,7 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
-- Module 07: the structural-curvature manuscript is now cited by its title, *Mediated Formation and the Conditions of Transformation in Predictive Environments*, taken from the first line of the manuscript file. It is cited in English in both languages, as the title exists only in English (README, CITATION.cff, AUTHORSHIP.md, METHODOLOGY-07.md, interface).
+- Module 07: the structural-curvature manuscript is now cited by its title, *Mediated Formation and the Conditions of Transformation in Predictive Environments*, taken from the first line of the manuscript file and confirmed by the author. It is cited in English in both languages, as the title exists only in English (README, CITATION.cff, AUTHORSHIP.md, METHODOLOGY-07.md, interface).
 - Module 07, Norwegian interface: *formation* is now rendered *danning* rather than *formasjon* (Danningskompass, selvdanning, utøvd danning), and *formative* as *dannende* (Dannende miljø, Dannende endring i emning), as the author decided.
 - Recorded the author's confirmation of the condition statuses in the Module 07 history-lesson example (METHODOLOGY-07.md, AUTHORSHIP.md, examples).
 - Recorded the author's approval of Module 04 implementation choices IC-1 to IC-12 (METHODOLOGY.md, AUTHORSHIP.md). Every implementation choice in Modules 04 to 09 is now approved. The Norwegian text in all six modules still awaits review.
