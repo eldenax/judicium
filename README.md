@@ -19,7 +19,7 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 | 03 | Editor Compass | Inferential answerability | Not yet in this repository |
 | **04** | **Warrant Continuity Checker** | **Warrant Continuity Principle** | **Functional research prototype — empirical validation pending** |
 | **05** | **Institutional Answerability Audit** | **Elden & Trncik (2026); Constitutive Answerability Theory (developing synthesis)** | **Functional research prototype — empirical validation pending** |
-| 06 | Indicator Integrity Compass | Indicator Non-Self-Validation | Planned |
+| **06** | **Indicator Integrity Compass** | **Principle of Indicator Non-Self-Validation (Elden, 2026)** | **Functional research prototype — empirical validation pending** |
 | 07 | Formation Compass | Human formation | Planned |
 | 08 | Research Question Genealogy | Historical and epistemological reconstruction | Planned |
 | 09 | Peer Review Second Opinion | Reciprocal epistemic answerability | Planned |
@@ -46,7 +46,7 @@ Five examples are built in. The public-benefit example follows the hypothetical 
 
 | File | Contents |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) · [METHODOLOGY-05.md](METHODOLOGY-05.md) | Modules 04 and 05: every question, rule and classification mapped to its source, with implementation choices listed separately |
+| [METHODOLOGY.md](METHODOLOGY.md) · [METHODOLOGY-05.md](METHODOLOGY-05.md) · [METHODOLOGY-06.md](METHODOLOGY-06.md) | Modules 04, 05 and 06: every question, rule and classification mapped to its source, with implementation choices listed separately |
 | [LIMITATIONS.md](LIMITATIONS.md) | What the instrument cannot do |
 | [VALIDATION.md](VALIDATION.md) | What has been tested and how validity could be studied |
 | [AUTHORSHIP.md](AUTHORSHIP.md) | Theoretical authorship, methodological design, implementation and testing, including AI assistance |
@@ -74,6 +74,18 @@ The user audits one or more **decision domains**, each a class of determinations
 There is no score. Strength in one condition does not make up for the absence of another. The audit can import a record from the Warrant Continuity Checker and turn each transition into an audit.
 
 Open **[`dist/judicium-05-institutional-answerability-audit.html`](dist/judicium-05-institutional-answerability-audit.html)**. It works the same way as Module 04: one file, offline, English and Norwegian Bokmål. Its sources and rules are mapped in [METHODOLOGY-05.md](METHODOLOGY-05.md). Of its three examples, one follows the article's discussion of the Dutch childcare-benefits case, with three audits, the third being the article's own hypothetical counterfactual. The other two are illustrative.
+
+## Module 06: Indicator Integrity Compass
+
+The compass asks: does successful performance against an indicator provide sufficient grounds for the confidence subsequently placed in that indicator? It is based on the Principle of Indicator Non-Self-Validation:
+
+> Success under an indicator gives no additional support to its proposed use over a credible rival account that predicts the success equally well under the conditions in which it was achieved. (§4.2)
+
+> Elden, Å. (2026). *When environmental targets are met: What success tells us about sustainability indicators*. Research manuscript, revision 5. NLA University College.
+
+For each proposed use of an indicator, the user records the indicator, the achievement and the inference drawn from it. They then name one or more credible rival accounts and compare what each account predicts. An optional likelihood-ratio calculator is available for users with estimates they can defend; the software never supplies probabilities. Each rival gets three separate findings: comparative evidence, whether the institution's claimed support is overstated, and the strict diagnosis of institutional self-confirmation from §4.4, including its recursive form. There is no integrity score. The compass can import claims and evidence from Module 04 and decision ownership from Module 05.
+
+Open **[`dist/judicium-06-indicator-integrity-compass.html`](dist/judicium-06-indicator-integrity-compass.html)**. Sources and rules are mapped in [METHODOLOGY-06.md](METHODOLOGY-06.md). The three hypothetical cases of §6 of the manuscript are not yet built in: they will be added from the manuscript text.
 
 ## Develop
 

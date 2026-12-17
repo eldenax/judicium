@@ -29,9 +29,19 @@ These are stated in the manuscript and carry over to the instrument.
 - **The theoretical synthesis is still developing.** Constitutive Answerability Theory is not yet set out in its own manuscript, and propositions P1–P5 are tied to passages of the published article rather than to a standalone statement of the theory (METHODOLOGY-05.md).
 - **No scores, by design.** The audit does not rank institutions or say how far a domain is from the threshold.
 
+## Module 06 · Indicator Integrity Compass
+
+- **It depends on the user's estimates and judgements.** The likelihoods, the plausible ranges, the strength of support and the three conditions are all the user's. The software checks their consequences, not their truth.
+- **It cannot establish indicator validity, causal effectiveness or institutional misconduct.** *Institutional self-confirmation* is a diagnosis of a pattern of reasoning in a decision, on the user's evidence.
+- **The principle is restricted.** It concerns the comparison with a credible rival that predicts the success equally well. It does not say that successful indicators cannot support their own adequacy. Success may be genuine evidence of achievement, and *Discriminatory support* is reported whenever the comparison favours the proposed use.
+- **Rivals have to be found by the user.** If none is found, comparative support stays unresolved, which is not evidence that the indicator is adequate.
+- **Strength is not graded by number.** The software sets no threshold between slight and substantial support.
+- **Not yet checked against the manuscript.** Section references come from the author's development brief, and the three cases of §6 are missing (METHODOLOGY-06.md).
+- **The extensions are untested.** The six applications beyond sustainability are illustrative and require domain-specific evaluation.
+
 ## Of the software
 
 - Data is kept in the browser's local storage on one device. Clearing browser data deletes it. Export to JSON to keep a copy.
 - Printing and PDF output depend on the browser's print dialogue.
-- The Norwegian interfaces of both modules are working translations awaiting review. The examples are in English only.
+- The Norwegian interfaces of all three modules are working translations awaiting review. The examples are in English only.
 - Accessibility has been built in at a basic level but has not been tested with assistive technology.

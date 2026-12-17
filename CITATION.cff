@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, together with the manuscript on which it is based."
-title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 04: Warrant Continuity Checker; Module 05: Institutional Answerability Audit"
+title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 04: Warrant Continuity Checker; Module 05: Institutional Answerability Audit; Module 06: Indicator Integrity Compass"
 version: 0.1.0
 date-released: 2026-12-17
 type: software
@@ -17,6 +17,8 @@ abstract: >-
   Module 05 audits whether an institution has constituted an answerable bearer for a
   class of AI-mediated decisions, and separately whether a constituted bearer can
   reach the grounds of a particular determination (Elden and Trncik, 2026).
+  Module 06 examines whether success under an indicator supports its proposed use
+  over a credible rival account (Principle of Indicator Non-Self-Validation).
   Status: functional research prototype; empirical validation pending.
 keywords:
   - epistemic warrant
@@ -27,6 +29,8 @@ keywords:
   - warrant continuity
   - institutional answerability
   - institutional agency
+  - indicators
+  - evidential support
 references:
   - type: unpublished
     title: "The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance"
@@ -46,3 +50,10 @@ references:
     volume: 11
     year: 2026
     notes: "Issue, article number and DOI to be confirmed."
+  - type: unpublished
+    title: "When environmental targets are met: What success tells us about sustainability indicators"
+    authors:
+      - family-names: Elden
+        given-names: Åke
+    year: 2026
+    notes: "Research manuscript, revision 5. NLA University College."

@@ -1,6 +1,6 @@
 # Validation
 
-**Status of Modules 04 and 05: functional research prototype — empirical validation pending.**
+**Status of Modules 04, 05 and 06: functional research prototype — empirical validation pending.**
 
 This document separates what has been checked from what has not.
 
@@ -36,3 +36,9 @@ No such study has been conducted. The status label will change only when one has
 Checked in the same way as Module 04: automated tests of every rule (`tests/answerability.test.mjs`), including tests that strength in other conditions never makes up for an impaired or displaced one, that proxies never change a classification, that the cognitive route is deferred until a bearer is constituted, and that it reports *possible* inaccessibility only when every route is closed; a source mapping (METHODOLOGY-05.md); and browser checks at desktop and phone widths, including import of a Module 04 record.
 
 Not checked: whether auditors using it reach the same classification for the same institution; whether its results agree with expert judgments of answerability; whether it helps identify non-constitution that existing audits miss. The article itself names the evidence that matters: organisational evidence about the practices through which reasons are taken up, not outcome measures (§3). A first study could have independent auditors apply the audit to documented cases, such as the Dutch childcare-benefits case, using the parliamentary documents and the Dutch Data Protection Authority report the article cites, and compare their classifications and reasons.
+
+## Module 06
+
+Checked: automated tests (`tests/indicator.test.mjs`) of every rule, including the three acceptance tests in the author's brief (equal predictions, near equality with LR = 1.0125, missing evidence); that equality is never inferred from rounded or missing values; that self-confirmation requires all three conditions; that recursive reinforcement alone never establishes self-confirmation; and that findings are never aggregated. Browser checks covered the calculator, live findings, several rivals, imports from Modules 04 and 05, both languages, the report and PDF output, with no errors or network requests.
+
+Not checked: whether reviewers using the compass agree on findings for the same case; whether their likelihood estimates are calibrated; whether the compass helps institutions notice overstatement or self-confirmation that existing indicator reviews miss. The manuscript has its own empirical research agenda, which a validation study should follow once the manuscript text is available [SOURCE NEEDED: manuscript section].

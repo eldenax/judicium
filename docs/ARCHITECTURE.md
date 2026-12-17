@@ -21,6 +21,7 @@ modules/
     examples.js           example records
     app.js                user interface
   answerability-audit/    Module 05 (same file roles; uses core/form.js)
+  indicator-integrity/    Module 06 (same file roles, plus iic.css for its likelihood chart)
 scripts/build.mjs         inlines each module into one HTML file in dist/
 dist/                     generated standalone applications (do not edit by hand)
 tests/                    Node test runner tests
@@ -65,6 +66,8 @@ The shared format is the basis for exchange between modules. A module exports a 
 Implemented so far:
 
 - **04 → 05.** The Institutional Answerability Audit imports a Warrant Continuity Checker record. Each warrant-transition event becomes one audit, and the Module 04 classification is shown for reference but never enters a Module 05 rule (METHODOLOGY-05.md). Module 05 loads Module 04's pure `classify.js` to recompute that classification, because `derived` is never read from a file.
+
+- **04 → 06 and 05 → 06.** The Indicator Integrity Compass imports claims and evidence from a Warrant Continuity Checker record and decision ownership from an Institutional Answerability Audit record (METHODOLOGY-06.md). It loads both modules' pure `classify.js` files to show their classifications for reference only.
 
 Planned: the claims built in the Academic Claim Builder (01) could become original claims of warrant-transition events in Module 04.
 

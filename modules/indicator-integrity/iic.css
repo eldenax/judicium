@@ -1,0 +1,26 @@
+/* JUDICIUM · Module 06 · likelihood comparison and findings.
+   Series colours: default categorical slots 1 and 2, validated with the dataviz validator on the suite's light (#fffdf9) and dark (#1e2330) card surfaces. */
+:root { --iic-h1: #257de0; --iic-h2: #f47230; }
+@media (prefers-color-scheme: dark) { :root { --iic-h1: #338ced; --iic-h2: #e76624; } }
+.iic-chart { margin: 0.75rem 0 0.25rem; }
+.iic-row { display: grid; grid-template-columns: 2.5rem 1fr 4.5rem; align-items: center; gap: 0.5rem; margin: 0.35rem 0; }
+.iic-label, .iic-val { font-variant-numeric: tabular-nums; color: var(--ink); }
+.iic-val { text-align: right; }
+.iic-track { position: relative; height: 14px; background: var(--paper-2); border-radius: 4px; }
+.iic-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+.iic-h1 { background: var(--iic-h1); }
+.iic-h2 { background: var(--iic-h2); }
+.iic-range { position: absolute; top: 50%; height: 0; border-top: 2px solid var(--ink); }
+.iic-range::before, .iic-range::after { content: ""; position: absolute; top: -6px; height: 10px; border-left: 2px solid var(--ink); }
+.iic-range::before { left: 0; }
+.iic-range::after { right: 0; }
+.iic-calc { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem; margin: 0.5rem 0; font-variant-numeric: tabular-nums; }
+.iic-calc dt { color: var(--ink-2); }
+.iic-calc dd { margin: 0; font-weight: 600; }
+.iic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0 0.75rem; }
+.iic-calcbox { border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.5rem 0.75rem; margin: 0.75rem 0; }
+.iic-findings { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.75rem; align-items: start; margin: 0.5rem 0; }
+.iic-findings dt { color: var(--ink-2); font-size: 0.9rem; }
+.iic-findings dd { margin: 0; }
+.iic-rival { border-left: 3px solid var(--rule); padding-left: 0.75rem; }
+@media print { .iic-bar, .iic-range { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

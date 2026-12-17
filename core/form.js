@@ -57,7 +57,7 @@
           );
         },
         showIf: function (path, value, inner) {
-          var on = val(path) === value;
+          var on = String(val(path)) === String(value);
           return '<div data-show-path="' + path + '" data-show-val="' + value + '"' + (on ? "" : " hidden") + ">" + inner + "</div>";
         },
         stage: function (id, title, intro, body) {

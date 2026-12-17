@@ -1,0 +1,180 @@
+# Methodology · Module 06 · Indicator Integrity Compass
+
+This document maps every question, rule and finding in Module 06 to its source, and lists the software's own assumptions separately (IC6-1 to IC6-16).
+
+Source codes used below:
+
+- **M** — Elden, Å. (2026). *When environmental targets are met: What success tells us about sustainability indicators*. Research manuscript, revision 5. NLA University College. The theory is in §4.1–§4.4, §5, §7 and §8; §6 holds three hypothetical cases.
+- **B** — *JUDICIUM / Module 06 software specification: Indicator Integrity Compass. Development brief* (3 pages), supplied by the author on 17 December 2026 under the file name `Sustainability_Indicators_Rev5.docx`.
+- **I** — the author's development instructions for Module 06 in the conversation of 17 December 2026.
+- **IC6-n** — an implementation choice, listed at the end.
+
+## Status of the sources
+
+**The manuscript itself (M) has not been seen by the developer.** The file supplied as the manuscript was the development brief (B). Every section and page reference below to M is taken from B or I, not checked against M. **[CHECK]** them against revision 5 when the manuscript is supplied.
+
+What this means in practice:
+
+- The principle is quoted as given in both B and I, which agree word for word. B gives its location as §4.2, p. 8.
+- The two worked calculations (equal predictions, near equality) are taken from B's acceptance tests, which cite §4.3 and §4.4.
+- The three hypothetical cases of §6 are **not yet built**. B and I name them (protected area coverage and ecosystem representation; phosphorus reduction and ecological recovery; tree canopy expansion and reduction of human heat exposure), but neither describes them. Building them from the names alone would mean inventing the manuscript's cases.
+
+## Where B and I differ
+
+1. **Module notice.** I says to "include the following statement": *"The Indicator Integrity Compass is a research-based analytical prototype grounded in the Principle of Indicator Non-Self-Validation. Its assessments depend on the information and assumptions supplied by users. … Its diagnostic implementation remains subject to empirical validation."* B gives a shorter version: *"The Indicator Integrity Compass is a research prototype. Findings depend on the information and judgements supplied by users. … Its diagnostic implementation awaits empirical validation."* The software uses the wording from I, alongside the suite's integrity statement. **The author should confirm which to keep.**
+2. **Self-confirmation conditions.** I describes them as assessments; B says to record each as *supported*, *contradicted* or *unresolved*, with reasons. The software follows B.
+3. **Exchange.** I asks for structured exchange with Modules 04 and 05. B specifies what is exchanged: claims and evidence with 04, decision ownership with 05. The software follows B.
+4. **Unit.** B says to create a separate record for each proposed use. The software makes each proposed use a separate item, and a record file can hold several (IC6-1).
+
+## The principle (M §4.2, p. 8; B; I)
+
+> Success under an indicator gives no additional support to its proposed use over a credible rival account that predicts the success equally well under the conditions in which it was achieved.
+
+Shown verbatim in English. The Norwegian interface shows a working translation and states that the English wording governs.
+
+**Scope (I §11; B).** The restriction applies to the comparison between two accounts. The same achievement may be genuine evidence of achievement and may count against a third explanation (B). The software never generalises the principle into a claim that successful indicators cannot support their own adequacy: it shows *Discriminatory support* whenever the comparison favours H₁, and the Method tab says what the principle does not claim.
+
+## The comparison (M §4.2–§4.4; B; I)
+
+E is the recorded achievement, D the original design, H₁ the account supporting the proposed use, H₂ a credible rival that could change the decision. For positive priors and likelihoods:
+
+posterior odds (H₁ : H₂ | E, D) = prior odds (H₁ : H₂ | D) × P(E | H₁, D) / P(E | H₂, D)
+
+Implemented in `I.compare` in `classify.js`.
+
+- Numbers are optional, and the software never supplies them (I; B). Missing or invalid estimates give *Indeterminate* (rule C7n).
+- Equality is decided on the values entered, never on the rounded display (B, "Never infer equality from missing values or rounded displays"; IC6-6).
+- Priors are optional. Posterior odds are shown only when both prior weights are given (IC6-7). The interface reminds the user to count information from the design only once (B).
+- A reasoned qualitative comparison is accepted (B, stage 6). Without reasons, it is *Indeterminate* (rule C6; B, "Missing evidence").
+
+## Stages
+
+| Stage | Questions | Source |
+|---|---|---|
+| 1 · Define the indicator | Measure, calculation, objective, success criterion, who set it | I §4; B |
+| 2 · Establish the achievement | Result, target, whether met, evidence, conditions (D), independent assessment of the outcome and its finding | I §4; B |
+| 3 · Identify the proposed inference | Eight inferences, multiple selection; H₁; where stated; claimed strength and optional factor | I §4; B. Claimed strength: IC6-9 |
+| 4 · Examine enabling conditions | Eight conditions; whether each remains; why the measure stays useful | I §4; B |
+| 5 · Specify credible rivals | Account, basis, relevance, potential to change the decision, tolerance; several rivals | I §4; B |
+| 6 · Compare the evidence | Numeric or qualitative comparison; plausible range; priors; separating observation; whether collected; excluded evidence; full record | I §4, §6; B |
+| 7 · Trace the decision | Owner, decision, passage, role; attribution per rival; equivalence from Stage 6; uptake | M §4.4 (via B and I); B |
+| 8 · Recursive reinforcement | Six signs; information lost | M §5 (via B); I §4 |
+| 9 · Proportionate review | Consequences, reversibility, cost, risk, independent check, reviewer, trigger; proceeding under acknowledged uncertainty | M §8 (via B); I §4; B "Safeguards" |
+
+## Findings
+
+Every rival gets three findings, which are kept apart and never combined (B, "Do not combine them into an integrity score"; I §5).
+
+| Dimension | Findings | Source |
+|---|---|---|
+| Comparative evidence | Discriminatory support (with the user's stated strength) · Evidential equivalence · Rival account favoured · Indeterminate | I §3, §5; B |
+| Claimed support | Evidential overstatement · Claim within the evidence · Unresolved · Not assessed | I §5, §6; B |
+| Institutional self-confirmation | Institutional self-confirmation · Recursive self-confirmation · Not established · Unresolved · Not assessed | M §4.4, §5 (via B, I) |
+
+The seven classifications proposed in I §5 all appear. *Indeterminate* is used for the evidence dimension; the other two dimensions use *Unresolved* and *Not assessed* for their open states (IC6-12). I §3 also asks the software to distinguish *weak discriminatory evidence*. This appears as *Discriminatory support · slight*, from the user's own judgement of strength, because no source gives a numerical cut-off between weak and strong support (IC6-8).
+
+## Decision rules
+
+### Rival credibility (B, stage 5; I §4, stage 5)
+
+A rival is *credible* when it has an account, a basis, applies to the decision (yes) and could change it beyond the tolerance (yes). If either of the last two is *no*, it is *not decision-relevant as recorded* (rule C0n). Otherwise its credibility is unresolved (rule C0). Comparisons are made only with credible rivals.
+
+### Comparative evidence
+
+| Rule | Condition | Finding | Source |
+|---|---|---|---|
+| C2n / C2q | Estimates equal / judged equal with reasons | Evidential equivalence | M §4.2; B |
+| C3n / C3q | LR > 1 / H₁ judged stronger | Discriminatory support | I §3 |
+| C4n / C4q | LR < 1 / rival judged stronger | Rival account favoured | I §3 |
+| C5 | Plausible range puts LR on both sides of one | Annotation: direction not robust | B, near equality ("check whether plausible variation reverses the result"); IC6-5 |
+| C5s | Direction holds across the range | Annotation | IC6-5 |
+| C6 | Qualitative comparison without reasons | Indeterminate | B, missing evidence |
+| C7 / C7n / C7q | No comparison, missing estimates, no qualitative choice | Indeterminate | B; I §3 |
+| C9 / C9f | Informative evidence excluded / full record not considered | Annotation | I §4 stage 6; B stage 6 |
+
+A note after slight support says that a small update can legitimately change a close decision (I §6; B, citing §4.4). After equivalence, the software asks for an observation that could separate the accounts, and flags one that was named but not collected (B, §4.3 acceptance test).
+
+### Claimed support (I §6; B)
+
+| Rule | Condition | Finding |
+|---|---|---|
+| O0 | No claim recorded | Not assessed |
+| O7 | The institution claims no gain | Claim within the evidence |
+| O5 | Comparison indeterminate | Unresolved |
+| O1 / O2 | A claimed factor (for example 2 for "doubled") exceeds / does not exceed the LR, or the top of the plausible range | Overstatement / within |
+| O3 | Claimed strength exceeds the supported strength (equivalence supports no gain; rival favoured supports less than none) | Overstatement |
+| O3f | A claimed increase where the qualitative comparison supports no gain for H₁ | Overstatement |
+| O4 / O4f | Strength of a favourable comparison not stated, or a factor against a qualitative comparison | Unresolved |
+| O6 | Otherwise | Claim within the evidence |
+
+The ordering *none < slight < substantial < decisive* is an implementation choice (IC6-9).
+
+### Institutional self-confirmation (M §4.4 via B and I)
+
+The three conditions are recorded for each rival:
+
+- **Attribution**: recorded by the user for each rival.
+- **Equivalence**: taken from the Stage 6 comparison. Equivalence gives *supported*, any other definite result gives *contradicted*, and indeterminate gives *unresolved* (IC6-10). B: "Mere compatibility is insufficient", so the qualitative option reads "predicted equally well … (not merely compatible with both)".
+- **Uptake**: recorded once for the decision under review.
+
+| Rule | Condition | Finding |
+|---|---|---|
+| S0 | Rival not credible | Not assessed |
+| S3 | Any condition contradicted | Not established |
+| S4 | Otherwise, any condition unresolved | Unresolved |
+| S1 | All three supported | Institutional self-confirmation |
+| S2 | S1 and any sign of recursive reinforcement recorded *yes* | Recursive self-confirmation (M §5 via B; I §4 stage 8) |
+
+This keeps the distinction I §6 requires. With LR = 1.0125, equivalence is contradicted, so the strict diagnosis does not apply, while a claimed doubling is still reported as an overstatement.
+
+### Rules about the proposed use as a whole
+
+| Rule | Condition | Source |
+|---|---|---|
+| U1 | No credible rival: comparative support stays unresolved, and this does not establish adequacy | I §4 stage 5; B stage 5 |
+| U2 | Decision proceeds under acknowledged uncertainty: recorded separately from any claim of validation | B, "Safeguards" |
+| R1 | Reinforcement recorded without established self-confirmation: it cannot establish the institution's reasoning | B, citing M §7.2 |
+
+The notes say when the target was not met, when the outcome was not independently assessed, when only achievement (not reliance) is claimed, and which enabling conditions will not remain (I §4, §11; B).
+
+## Demonstrations
+
+| Example | Source | Expected findings |
+|---|---|---|
+| Equal predictions: school routes and shade | B, acceptance test citing §4.3. Numbers (600, 120 and 400 child-minutes; tolerance 50) are B's. Framing H₁ as high use and H₂ as low use of the new path is the developer's reading of B **[CHECK]** | Evidential equivalence; asks for a count on the new path |
+| Near equality: LR = 1.0125 | B, acceptance test citing §4.4; I §6 | Discriminatory support · slight; claimed doubling is an overstatement; self-confirmation not established |
+| Six illustrative extensions | Named in B and I. Indicator–objective pairs are from B and I. The H₁ and rival texts were written for the software. Unvalidated, and require domain-specific evaluation | Indeterminate (whether each rival would change the decision is left open) |
+| Three §6 cases | Pending the manuscript | — |
+
+## Exchange with Modules 04 and 05 (B; I §8)
+
+| From | Field | Into |
+|---|---|---|
+| 04 | Transition title | Use title |
+| 04 | Original claim, its evidence, its conditions | Result obtained, evidence, conditions (D) |
+| 04 | Subsequent claim | Where the inference is stated |
+| 04 | Subsequent decision; named owner, else subsequent owner | What was decided; decision owner |
+| 05 | Audit title; class of decisions; bearer | Use title; what was decided; decision owner |
+
+The other module's classification is recomputed and shown for reference, but never enters a Module 06 rule. An imported use starts as *Indeterminate*.
+
+## Implementation choices
+
+- **IC6-1** Unit: one proposed use per item; several items per record file.
+- **IC6-2** Rival credibility requires all three criteria in B; an explicit *no* to relevance or decision impact makes the rival not decision-relevant.
+- **IC6-3** The user chooses the comparison mode (numeric or qualitative) for each rival, so the two cannot conflict.
+- **IC6-4** Probabilities must be greater than 0 and at most 1. A decimal comma is accepted.
+- **IC6-5** The plausible range is optional, needs all four bounds, and must contain the point estimates. LR bounds are low/high and high/low.
+- **IC6-6** Displayed values are rounded to six significant figures; classification uses the values entered.
+- **IC6-7** Prior odds are entered as two relative weights; posterior odds are shown only when both are given.
+- **IC6-8** The strength of support (slight or substantial) is the user's judgement; the software sets no numerical threshold.
+- **IC6-9** Claimed strength uses the ordered scale none < slight < substantial < decisive, plus an optional claimed odds factor.
+- **IC6-10** Evidential equivalence in Stage 7 is derived from Stage 6, not entered twice.
+- **IC6-11** Attribution is recorded per rival; uptake once per decision.
+- **IC6-12** *Unresolved* and *Not assessed* are used as open states for the claim and institutional dimensions.
+- **IC6-13** Recursive reinforcement upgrades a finding only where self-confirmation is already established; otherwise rule R1 applies.
+- **IC6-14** Stage 9 produces no finding. Its independent check, reviewer and trigger become open questions when an overstatement or self-confirmation is found.
+- **IC6-15** Colours: *Discriminatory support* is shown with the "ok" tone, *Evidential equivalence* with "warning", *Rival favoured*, *Overstatement* and both self-confirmation findings with "serious", and open states neutral. Each carries a symbol and a label, never colour alone.
+- **IC6-16** The likelihood chart shows the user's two estimates as bars, with any plausible range as a bracket. The colours are validated categorical slots, labelled H₁ and H₂, with values printed beside them.
+
+No integrity score, total or weighting is computed anywhere. The tests check this.

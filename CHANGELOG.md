@@ -8,6 +8,21 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 - Recorded the author's approval of the three additional cognitive-route states in Module 05: *not assessed*, *deferred* and *no reach concern identified* (METHODOLOGY-05.md, AUTHORSHIP.md).
 - Recorded the author's approval of the seven-class scheme, including *Warrant extension required* (METHODOLOGY.md, AUTHORSHIP.md).
 
+## Module 06 · Indicator Integrity Compass 0.1.0 · 2026-12-17
+
+First functional research prototype. Empirical validation is pending.
+
+- Nine-stage assessment of proposed uses of an indicator, based on the Principle of Indicator Non-Self-Validation (Elden, 2026, §4.2).
+- Several rival accounts per use, compared numerically (optional likelihood ratio, plausible range and prior odds) or qualitatively with reasons. Missing values are never read as equality, and no probabilities are supplied.
+- Three separate findings per rival: comparative evidence, claimed support (evidential overstatement) and institutional self-confirmation (§4.4), including recursive self-confirmation (§5). No integrity score.
+- Import of claims and evidence from Module 04 and decision ownership from Module 05.
+- Two worked examples from the author's development brief (§4.3, §4.4) and six illustrative extensions. The three cases of §6 await the manuscript.
+- Automated tests, including the brief's three acceptance tests.
+
+## Shared core 0.2.1 · 2026-12-17
+
+- Fixed: a conditional form block compared its value differently on first display and on refresh.
+
 ## Module 05 · Institutional Answerability Audit 0.1.0 · 2026-12-17
 
 First functional research prototype. Empirical validation is pending.
