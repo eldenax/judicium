@@ -2,6 +2,7 @@
  * JUDICIUM · Modul 04 · Norsk bokmål.
  * Arbeidsoversettelse utarbeidet med KI-assistanse. Må gjennomgås av forfatteren før offentlig bruk
  * (se AUTHORSHIP.md). Den engelske teksten er autoritativ.
+ * Forfatteren godkjente 11 rettelser 17. desember 2026; full gjennomgang av resten av teksten gjenstår.
  */
 (function (root) {
   "use strict";
@@ -42,7 +43,7 @@
     "rec.versionNotePrompt": "Et kort notat om denne versjonen (valgfritt):",
     "rec.restoredNote": "Automatisk kopi før gjenoppretting",
     "rec.examples": "Eksempler",
-    "rec.examplesHint": "Last inn et eksempel for å se hvordan verktøyet virker. Eksemplene er foreløpig bare på engelsk.",
+    "rec.examplesHint": "Last inn et eksempel for å se hvordan verktøyet virker. Eksemplene er på engelsk.",
     "rec.loadExample": "Last inn",
     "rec.confirmReplace": "Erstatte dokumentet du arbeider med? Eksporter det først hvis du vil beholde det.",
     "rec.versionSaved": "Versjonen er lagret.",
@@ -95,7 +96,7 @@
     "s2.consequences": "Hvilke konsekvenser kan følge, og for hvem?",
     "s2.record": "Blir en godkjenning, signatur eller gjennomgangslogg brukt som evidens for den senere påstanden, og ikke bare som autorisasjon?",
     "s2.recordHint":
-      "§7 (kontroll av godkjenningsloggen): En godkjenningslogg viser at en autorisasjon fant sted. Om den viser reell gjennomgang eller uavhengig bekreftelse, avhenger av hva som ble undersøkt og av en selvstendig evidensvei.",
+      "§7 (kontroll av påstand mot logg): En godkjenningslogg viser at en autorisasjon fant sted. Om den viser reell gjennomgang eller uavhengig bekreftelse, avhenger av hva som ble undersøkt og av en selvstendig evidensvei.",
 
     "s3.title": "Trinn 3 · Vesentlighet",
     "s3.intro":
@@ -103,7 +104,7 @@
     "s3.changed": "Er dette endret mellom den opprinnelige og den senere påstanden?",
     "s3.material": "Kan endringen påvirke hva den opprinnelige evidensen støtter, eller beslutningen?",
     "dim.proposition": "Selve påstanden",
-    "dim.propositionHint": "Besvares et annet spørsmål, f.eks. presisjon i uthenting av opplysninger kontra rett til ytelse (§4, §7)?",
+    "dim.propositionHint": "Besvares et annet spørsmål, f.eks. nøyaktighet i uthenting av opplysninger kontra rett til ytelse (§4, §7)?",
     "dim.purpose": "Formål",
     "dim.purposeHint": "Brukes resultatet til å besvare et annet spørsmål eller tjene et annet formål (§4)?",
     "dim.population": "Populasjon",
@@ -130,7 +131,7 @@
     "s4.forms": "Hvilken ytterligere begrunnelse finnes?",
     "form.validation": "Uavhengig empirisk validering av den nye påstanden",
     "form.analysis": "Ytterligere analyse",
-    "form.expert": "Relevant ekspertvurdering",
+    "form.expert": "Relevant ekspertuttalelse",
     "form.legal": "Juridisk analyse",
     "form.theory": "Begrunnet teoretisk argument",
     "form.applicability": "Påvist anvendbarhet i den nye sammenhengen",
@@ -145,7 +146,7 @@
 
     "s5.title": "Trinn 5 · Kriteriets egnethet",
     "s5.intro":
-      "Et system kan bestå alle godkjente mål mens målene besvarer feil spørsmål. Den som vurderer, må kunne undersøke om kriteriet passer beslutningen, ikke bare om systemet besto det (§6, §7).",
+      "Et system kan bestå alle godkjente metrikker mens metrikkene besvarer feil spørsmål. Den som vurderer, må kunne undersøke om kriteriet passer beslutningen, ikke bare om systemet besto det (§6, §7).",
     "s5.original": "Hvilket kriterium ble den opprinnelige vurderingen målt mot?",
     "s5.adequate": "Tester kriteriet det den senere beslutningen krever?",
     "s5.adequateHint": "Svar Nei hvis kriteriet utelater noe beslutningen avhenger av, f.eks. et lovbestemt unntak (§7).",
@@ -179,7 +180,7 @@
     "s7.uncertaintyIntro":
       "En beslutning om å akseptere restrisiko er ikke evidens for at den omstridte påstanden har blitt sann (§6). Registrer beslutningen slik at den ikke kan forveksles med bevis.",
     "s7.u.gap": "Hva er det nøyaktig som ikke er fastslått?",
-    "s7.u.justification": "Hvorfor må beslutningen tas før gapet kan lukkes, og på hvilket lovlig grunnlag?",
+    "s7.u.justification": "Hvorfor må beslutningen tas før gapet kan lukkes, og på hvilket rettslig grunnlag?",
     "s7.u.safeguards": "Hvilke begrensninger og sikringstiltak gjelder?",
     "s7.u.safeguardsHint": "Eksempel fra §7: Anbefalingene er bare rådgivende, unntakssaker sendes til spesialistvurdering, og grensene for modellstøtten opplyses.",
     "s7.u.reassessment": "Hva utløser ny vurdering, og når?",
@@ -214,8 +215,8 @@
     "dim.responsibilityLabel": "Ansvar for beslutningen",
     "ev.covered": "Eksisterende evidens dekker påstanden",
     "ev.bridged": "Gapet er dekket av ytterligere begrunnelse",
-    "ev.restricted": "Påstanden er begrenset til det belagte området",
-    "ev.gapAcknowledged": "Evidensielt gap gjenstår og er erklært",
+    "ev.restricted": "Påstanden er begrenset til området evidensen dekker",
+    "ev.gapAcknowledged": "Evidensielt gap gjenstår og er oppgitt som gap",
     "ev.gapOpen": "Evidensielt gap er funnet, ingen vei er valgt",
     "ev.gapUnacknowledged": "Evidensielt gap gjenstår og er ikke erkjent",
     "ev.undetermined": "Ikke fastslått",
@@ -239,9 +240,9 @@
     "rule.G": "Vesentlige gap: {gaps}. En vesentlig annerledes anvendelse krever en evidensbro, en snevrere påstand eller en uttrykkelig begrunnet beslutning under usikkerhet (§4).",
     "rule.R3": "Påstanden er snevret inn og er oppgitt å ligge innenfor det opprinnelige gyldighetsområdet (§4).",
     "rule.R3b": "En innsnevret påstand er valgt, men den er ikke formulert, eller det er ikke fastslått at den ligger innenfor det opprinnelige området.",
-    "rule.R4": "Hvert vesentlige gap er oppgitt som dekket av en gyldig bro, og det er forklart hvordan broen gjelder den nye påstanden (§6).",
+    "rule.R4": "Hvert vesentlige gap er oppgitt som dekket av en bro som kvalifiserer, og det er forklart hvordan broen gjelder den nye påstanden (§6).",
     "rule.R5":
-      "Gapet er uavklart, men institusjonen har registrert en uttrykkelig begrunnet beslutning under usikkerhet, med sikringstiltak, et vilkår for ny vurdering og en ansvarlig beslutningstaker (§4, §6, §7).",
+      "Gapet er uavklart, men institusjonen har registrert en uttrykkelig begrunnet beslutning under usikkerhet, med sikringstiltak, en utløser for ny vurdering og en ansvarlig beslutningstaker (§4, §6, §7).",
     "rule.R5b": "Handling under usikkerhet er valgt, men begrunnelsen er ufullstendig. Alle fem feltene i trinn 7 må fylles ut (§4).",
     "rule.R6a":
       "Institusjonen bygger på godkjenning på tvers av et vesentlig gap. Godkjenning kan ikke erstatte valget mellom bro, snevrere påstand og begrunnet beslutning under usikkerhet (§4).",
@@ -317,7 +318,7 @@
       "Berettigelsesovergangen: øyeblikket der en tidligere vurdering tas i bruk for å støtte en vesentlig annerledes påstand (§1, §5). Verktøyet registrerer én overgang per overlevering og lar overganger kobles i en kjede.",
     "about.not": "Hva verktøyet ikke gjør",
     "about.notText":
-      "Det beregner ikke poeng, prosenter eller vekter. Det verifiserer ikke evidens, vurderer ikke om et system er trygt og avgjør ikke lovlighet: Berettigelse er ikke lovlighet (§6). Det krever ingen ny gjennomgang der eksisterende sikringsdokumentasjon eller forvaltningsmessig gjennomgang allerede gjør jobben (§8). Hver klassifisering følger av brukerens egne svar, og begrunnelsen vises sammen med den.",
+      "Det beregner ikke skårer, prosenter eller vekter. Det verifiserer ikke evidens, vurderer ikke om et system er trygt og avgjør ikke lovlighet: Berettigelse er ikke lovlighet (§6). Det krever ingen ny gjennomgang der eksisterende sikringsdokumentasjon eller forvaltningsmessig gjennomgang allerede gjør jobben (§8). Hver klassifisering følger av brukerens egne svar, og begrunnelsen vises sammen med den.",
     "about.status": "Utviklingsstatus",
     "about.statusText":
       "Funksjonell forskningsprototyp. Virkningen på beslutninger er ikke testet empirisk. §9 i manuskriptet beskriver hvordan en slik test kan gjennomføres.",

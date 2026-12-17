@@ -207,7 +207,7 @@ Exported JSON keeps the user's data in `data` and the software's output in `deri
 
 ## Implementation choices
 
-**The author approved IC-1 to IC-12 on 17 December 2026.** Approving IC-12 approves how the translation is labelled. The Norwegian text itself still awaits the author's review.
+**The author approved IC-1 to IC-12 on 17 December 2026.** Approving IC-12 approves how the translation is labelled. The Norwegian text itself still awaits a full review; the author approved 11 corrections to it on 17 December 2026 (see CHANGELOG.md).
 
 | ID | Choice | Why |
 |---|---|---|
