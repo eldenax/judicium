@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Recorded the author's confirmation of the label *Autonomy-compromising formation* in Module 07, with the manuscript's term *heteronomous in the relevant respect* quoted in its description (METHODOLOGY-07.md).
 - Recorded the author's approval of Module 05 implementation choices IC5-1 to IC5-14 and of the correspondences between propositions P1–P5 and the article (METHODOLOGY-05.md, AUTHORSHIP.md).
 - Recorded the author's approval of the three additional cognitive-route states in Module 05: *not assessed*, *deferred* and *no reach concern identified* (METHODOLOGY-05.md, AUTHORSHIP.md).
 - Recorded the author's approval of the seven-class scheme, including *Warrant extension required* (METHODOLOGY.md, AUTHORSHIP.md).

@@ -38,7 +38,7 @@ Source codes:
 
 ## Terminology
 
-- **"Autonomy-compromising" and "heteronomous."** M §1 and §9 use *autonomy-conducive* and *heteronomous* ("give grounds for judging it heteronomous in the relevant respect"). I uses *autonomy-compromising formation*. The interface uses I's label and, in the class description, quotes M's term. **The author should confirm the label.**
+- **"Autonomy-compromising" and "heteronomous."** M §1 and §9 use *autonomy-conducive* and *heteronomous* ("give grounds for judging it heteronomous in the relevant respect"). I uses *autonomy-compromising formation*. The interface uses I's label and, in the class description, quotes M's term. **The author confirmed I's label on 17 December 2026.**
 - **"Formasjon" in Norwegian.** M §1 distinguishes the English *formation* from *Bildung*, whose usual Norwegian rendering is *danning*. The Norwegian interface uses *formasjon* to keep that distinction. **[CHECK]**
 - **Definition in Norwegian.** The definition is quoted verbatim in English; the Norwegian interface shows a working translation. The English wording governs.
 
