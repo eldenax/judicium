@@ -8,10 +8,18 @@ This document separates theoretical authorship, methodological design, implement
 
 The theory implemented in Module 04 is set out in Elden, Å. (2026), *The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance*, research manuscript. That includes the principle, the warrant-transition event, the materiality condition, the decision pathways, the role of the decision owner and the worked public-benefit case. The manuscript's own declaration states that generative AI was used in drafting, structural revision and language editing, and that the author is responsible for reviewing the argument and verifying sources.
 
+### Module 05
+
+The theory implemented in Module 05 is set out in Elden, Å., & Trncik, V. (2026), *When Institutions Cannot Answer: Two Routes to AI-Mediated Unanswerability*, *Philosophies*, 11. **Viktor Trncik is co-author of this source**, including the two routes, the seven background conditions, the non-constitution threshold, the burden of proof for failure of reach, the sequencing rule and the remedies. He was not involved in developing the software.
+
+Module 05 also draws on Constitutive Answerability Theory (CAT), Åke Elden's developing theoretical synthesis. It is not yet established in its own manuscript. The author's CAT notes (23 November 2026) were supplied only in summary; propositions P1–P5 come from them.
+
 ## Methodological design
 
 - **Åke Elden** specified the operationalisation in *JUDICIUM – Development instructions* (17 December 2026): the seven assessment stages and their questions, the six proposed classifications, the separation of evidential status from decision authorisation, the prohibition on numerical scoring, the integrity statement, the shared architecture, the required documentation and the development status.
 - **Implementation-level methodological choices** were proposed during development with AI assistance. They are listed one by one as IC-1 to IC-12 in [METHODOLOGY.md](METHODOLOGY.md) for the author's review. They include the addition of *Warrant extension required* as a seventh classification, which comes from §7 of the manuscript. The author approved this addition on 17 December 2026. The other choices await review.
+
+- For Module 05, **Åke Elden** specified the operationalisation in the development instructions of 17 December 2026: the seven conditions with their diagnostic questions, propositions P1–P5, the two routes with the cognitive route reported separately, the proposed classifications, the non-compensation rule, the central diagnostic question and the exchange with Module 04. Implementation choices IC5-1 to IC5-14, and three Route B states not in the proposed list, are set out in [METHODOLOGY-05.md](METHODOLOGY-05.md) for the author's review.
 
 ## Implementation
 
@@ -22,10 +30,11 @@ Specific points for review:
 - **Norwegian interface.** This is a working translation drafted by AI and has not yet been reviewed by a Norwegian-speaking author. The English formulation of the principle is shown as authoritative.
 - **Illustrative examples.** The academic research, healthcare, education and organisational governance examples were written for the software. They are not drawn from the manuscript or from real cases.
 - **Public-benefit example.** This follows §5.1 and §7 of the manuscript. Details that the manuscript leaves open are marked *[illustrative]*.
+- **Module 05.** Claude drafted the source mapping in METHODOLOGY-05.md, including the correspondences between P1–P5 and passages of the article (marked [CHECK]), the Norwegian interface text and the two illustrative examples (building permits, university admissions). The childcare-benefits example follows the article; condition statuses the article does not describe are left *not known*.
 
 ## Testing
 
-- Automated tests (`tests/classify.test.mjs`) were written and run by Claude. They cover every decision rule, the expected outcome of every example, the absence of numerical scores, the completeness of both string tables, the verbatim text of the principle and integrity statement, and the record format.
+- Automated tests (`tests/classify.test.mjs` for Module 04, `tests/answerability.test.mjs` for Module 05) were written and run by Claude. They cover every decision rule, the expected outcome of every example, the absence of numerical scores, the completeness of both string tables, the verbatim text of the principle and integrity statement, and the record format.
 - Browser checks were run by Claude in headless Chromium at desktop and phone widths. They covered loading examples, editing, live classification, adding linked transitions, switching language, the report view, reload persistence, PDF output and the absence of network requests.
 - **No user testing or empirical validation has been carried out.** See [VALIDATION.md](VALIDATION.md).
 

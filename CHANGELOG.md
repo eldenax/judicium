@@ -6,6 +6,25 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 - Recorded the author's approval of the seven-class scheme, including *Warrant extension required* (METHODOLOGY.md, AUTHORSHIP.md).
 
+## Module 05 · Institutional Answerability Audit 0.1.0 · 2026-12-17
+
+First functional research prototype. Empirical validation is pending.
+
+- Audit of decision domains based on Elden & Trncik (2026), *When Institutions Cannot Answer*, with Constitutive Answerability Theory identified as a developing synthesis.
+- Seven background conditions of institutional grasp, the non-constitution threshold (including distributed grasp) and the proxies relied on.
+- The institutional route and the optional, conditional cognitive route, reported separately and never merged. The cognitive route is assessed only once a bearer is constituted.
+- No additive score: any impaired or displaced condition rules out *Answerability supported*.
+- Import from the Warrant Continuity Checker (Module 04).
+- Report that labels user-supplied information, software-generated classifications and open questions, with the responses the article associates with each result.
+- One example from the article's discussion of the Dutch childcare-benefits case (three audits, including the article's hypothetical counterfactual), and two illustrative examples.
+- Automated tests for every rule, the examples, the exchange with Module 04 and both string tables.
+
+## Shared core 0.2.0 · 2026-12-17
+
+- Added `core/form.js`, shared form-field builders.
+- Moved Module 04's layout stylesheet to `core/layout.css` so that every module can use it.
+- Fixed: elements marked `hidden` could stay visible when a layout rule set their `display`.
+
 ## Shared core 0.1.0 · 2026-12-17
 
 - Added the shared record format (`judicium-record`, format version 1) with JSON export and import, named versions, restore, and browser-local storage.

@@ -1,6 +1,6 @@
 # Validation
 
-**Status of Module 04: functional research prototype — empirical validation pending.**
+**Status of Modules 04 and 05: functional research prototype — empirical validation pending.**
 
 This document separates what has been checked from what has not.
 
@@ -30,3 +30,9 @@ The manuscript itself states what would count as evidence of added value (§9). 
 4. **Instrument-level studies** that come before the comparative study: inter-rater agreement on the seven classifications for a fixed case set, and think-aloud sessions to find questions that users misread.
 
 No such study has been conducted. The status label will change only when one has been.
+
+## Module 05
+
+Checked in the same way as Module 04: automated tests of every rule (`tests/answerability.test.mjs`), including tests that strength in other conditions never makes up for an impaired or displaced one, that proxies never change a classification, that the cognitive route is deferred until a bearer is constituted, and that it reports *possible* inaccessibility only when every route is closed; a source mapping (METHODOLOGY-05.md); and browser checks at desktop and phone widths, including import of a Module 04 record.
+
+Not checked: whether auditors using it reach the same classification for the same institution; whether its results agree with expert judgments of answerability; whether it helps identify non-constitution that existing audits miss. The article itself names the evidence that matters: organisational evidence about the practices through which reasons are taken up, not outcome measures (§3). A first study could have independent auditors apply the audit to documented cases, such as the Dutch childcare-benefits case, using the parliamentary documents and the Dutch Data Protection Authority report the article cites, and compare their classifications and reasons.

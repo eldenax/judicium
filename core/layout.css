@@ -1,4 +1,4 @@
-/* JUDICIUM · Module 04 · layout specific to the Warrant Continuity Checker */
+/* JUDICIUM core · shared page layout: assessment grid, live panel, item list, report tables */
 .j-intro-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
 @media (min-width: 900px) { .j-intro-grid { grid-template-columns: 1fr 1.3fr; align-items: start; } }
 .j-intro-grid .j-notice { margin: 0; }

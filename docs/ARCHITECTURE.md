@@ -10,15 +10,17 @@ core/                     shared by every module
   i18n.js                 English / Norwegian Bokmål strings, with English fallback
   record.js               the shared record format: create, version, export, import, local storage
   ui.js                   small DOM helpers
+  form.js                 form-field builders (text, choice, yes/no, checkbox, conditional block, stage)
+  layout.css              shared page layout: assessment grid, live panel, item list, report tables
 modules/
   warrant-continuity/     Module 04
     index.html            page template (development entry point)
-    wcc.css               module layout
     classify.js           pure decision rules (no DOM; tested in Node)
     strings.en.js         English strings
     strings.nb.js         Norwegian strings
     examples.js           example records
     app.js                user interface
+  answerability-audit/    Module 05 (same file roles; uses core/form.js)
 scripts/build.mjs         inlines each module into one HTML file in dist/
 dist/                     generated standalone applications (do not edit by hand)
 tests/                    Node test runner tests
@@ -58,11 +60,17 @@ There are no runtime dependencies and no build dependencies beyond Node.js. Each
 
 ## How modules will exchange information
 
-The shared format is the basis for exchange between modules. It is not yet implemented, because only one module exists. The intended mechanism: a module exports a record, and another module offers *Import from …* for the formats it understands, mapping fields explicitly. For example, the claims built in the Academic Claim Builder (01) could become original claims of warrant-transition events in Module 04. Each mapping will be documented in the receiving module's METHODOLOGY section, so that a field is never silently reinterpreted.
+The shared format is the basis for exchange between modules. A module exports a record, and another module offers *Import from …* for the formats it understands, mapping fields explicitly. Each mapping is documented in the receiving module's methodology, so that a field is never silently reinterpreted. Every module also runs on its own.
+
+Implemented so far:
+
+- **04 → 05.** The Institutional Answerability Audit imports a Warrant Continuity Checker record. Each warrant-transition event becomes one audit, and the Module 04 classification is shown for reference but never enters a Module 05 rule (METHODOLOGY-05.md). Module 05 loads Module 04's pure `classify.js` to recompute that classification, because `derived` is never read from a file.
+
+Planned: the claims built in the Academic Claim Builder (01) could become original claims of warrant-transition events in Module 04.
 
 ## Adding a module
 
-1. Create `modules/<id>/` with the same file roles as Module 04.
+1. Create `modules/<id>/` with the same file roles as Module 04. Build forms with `core/form.js` and lay out the page with `core/layout.css`. (Module 04 predates `form.js` and still has its own field builders; it can be migrated later.)
 2. Write the decision rules in a pure `classify.js` (or equivalent) with tests, and map each rule to its source.
 3. Register English and Norwegian strings. The string-completeness test must pass.
 4. Add the module to `scripts/build.mjs`, to the README table and to CHANGELOG.md.

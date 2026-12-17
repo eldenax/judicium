@@ -6,7 +6,10 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const modules = [{ dir: "modules/warrant-continuity", out: "dist/judicium-04-warrant-continuity-checker.html" }];
+const modules = [
+  { dir: "modules/warrant-continuity", out: "dist/judicium-04-warrant-continuity-checker.html" },
+  { dir: "modules/answerability-audit", out: "dist/judicium-05-institutional-answerability-audit.html" },
+];
 
 for (const m of modules) {
   const base = join(root, m.dir);

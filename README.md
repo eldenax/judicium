@@ -18,7 +18,7 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 | 02 | AI Use Compass | Epistemic ownership and transparency | Not yet in this repository |
 | 03 | Editor Compass | Inferential answerability | Not yet in this repository |
 | **04** | **Warrant Continuity Checker** | **Warrant Continuity Principle** | **Functional research prototype — empirical validation pending** |
-| 05 | Institutional Answerability Audit | Constitutive Answerability Theory | Planned |
+| **05** | **Institutional Answerability Audit** | **Elden & Trncik (2026); Constitutive Answerability Theory (developing synthesis)** | **Functional research prototype — empirical validation pending** |
 | 06 | Indicator Integrity Compass | Indicator Non-Self-Validation | Planned |
 | 07 | Formation Compass | Human formation | Planned |
 | 08 | Research Question Genealogy | Historical and epistemological reconstruction | Planned |
@@ -46,13 +46,34 @@ Five examples are built in. The public-benefit example follows the hypothetical 
 
 | File | Contents |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Every question, rule and classification mapped to its source, with implementation choices listed separately |
+| [METHODOLOGY.md](METHODOLOGY.md) · [METHODOLOGY-05.md](METHODOLOGY-05.md) | Modules 04 and 05: every question, rule and classification mapped to its source, with implementation choices listed separately |
 | [LIMITATIONS.md](LIMITATIONS.md) | What the instrument cannot do |
 | [VALIDATION.md](VALIDATION.md) | What has been tested and how validity could be studied |
 | [AUTHORSHIP.md](AUTHORSHIP.md) | Theoretical authorship, methodological design, implementation and testing, including AI assistance |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The shared core and how further modules plug into it |
 | [CITATION.cff](CITATION.cff) | How to cite the software |
+
+## Module 05: Institutional Answerability Audit
+
+The audit asks one question (the author's formulation):
+
+> When an affected person asks the institution to justify what it has done, does an institutionally authorised and practically capable bearer exist that can understand the relevant grounds, respond to objections and revise the determination where warranted?
+
+It is based on:
+
+> Elden, Å., & Trncik, V. (2026). *When Institutions Cannot Answer: Two Routes to AI-Mediated Unanswerability*. *Philosophies*, 11. [CHECK: issue, article number and DOI]
+
+It also draws on Constitutive Answerability Theory, Åke Elden's developing theoretical synthesis, which has not yet been established in its own manuscript.
+
+The user audits one or more **decision domains**, each a class of determinations made by one institution. Each audit records the seven background conditions of institutional grasp, the threshold for non-constitution and the proxies the institution relies on. Optionally, it also records whether a constituted bearer can reach the grounds of one particular determination. The two routes to unanswerability are reported separately and never merged:
+
+- the **institutional route**, which asks whether an answerable bearer is constituted at all
+- the **cognitive route**, which is conditional and is assessed only once a bearer exists
+
+There is no score. Strength in one condition does not make up for the absence of another. The audit can import a record from the Warrant Continuity Checker and turn each transition into an audit.
+
+Open **[`dist/judicium-05-institutional-answerability-audit.html`](dist/judicium-05-institutional-answerability-audit.html)**. It works the same way as Module 04: one file, offline, English and Norwegian Bokmål. Its sources and rules are mapped in [METHODOLOGY-05.md](METHODOLOGY-05.md). Of its three examples, one follows the article's discussion of the Dutch childcare-benefits case, with three audits, the third being the article's own hypothetical counterfactual. The other two are illustrative.
 
 ## Develop
 
@@ -66,7 +87,7 @@ npm test
 npm run build
 ```
 
-`npm run build` regenerates the standalone file in `dist/` from `core/` and `modules/`. Do not edit files in `dist/` by hand. During development, `modules/warrant-continuity/index.html` can be served from any static web server at the repository root.
+`npm run build` regenerates the standalone files in `dist/` from `core/` and `modules/`. Do not edit files in `dist/` by hand. During development, each module's `index.html` (for example `modules/warrant-continuity/index.html`) can be served from any static web server at the repository root.
 
 ## Licence
 
