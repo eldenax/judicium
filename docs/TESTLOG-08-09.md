@@ -2,7 +2,7 @@
 
 Date: 17 December 2026. Tests were run by Claude (Anthropic), an AI system, in this repository's development container: Node.js test runner and headless Chromium (Playwright).
 
-**Status of both modules: conceptual prototype.** The software checks below passed. The label stays until the author decides whether to change it. **No empirical validation has been undertaken.** That would need studies with real users and is reported separately in VALIDATION.md.
+**Status of both modules: conceptual prototype.** The software checks below passed. The author decided on 17 December 2026 to keep this label. **No empirical validation has been undertaken.** That would need studies with real users and is reported separately in VALIDATION.md.
 
 ## Automated tests (`npm test`)
 

@@ -1,6 +1,6 @@
 # Validation
 
-**Status of Modules 04, 05, 06 and 07: functional research prototype — empirical validation pending. Modules 08 and 09: conceptual prototype.**
+**Status of Modules 04, 05, 06 and 07: functional research prototype — empirical validation pending. Modules 08 and 09: conceptual prototype (label kept by the author's decision of 17 December 2026).**
 
 This document separates what has been checked from what has not.
 
