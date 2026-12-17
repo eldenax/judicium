@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Recorded the author's approval of the three additional cognitive-route states in Module 05: *not assessed*, *deferred* and *no reach concern identified* (METHODOLOGY-05.md, AUTHORSHIP.md).
 - Recorded the author's approval of the seven-class scheme, including *Warrant extension required* (METHODOLOGY.md, AUTHORSHIP.md).
 
 ## Module 05 · Institutional Answerability Audit 0.1.0 · 2026-12-17

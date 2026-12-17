@@ -126,7 +126,7 @@ The author proposed five classifications (I). The software uses them as follows:
 | Possible cognitive inaccessibility | Route B: *possible* |
 | Insufficient evidence for assessment | Route A: *insufficient*; Route B: *insufficient* |
 
-Route B has three further states, which describe its position in the sequence rather than a finding: *not assessed*, *deferred* (no bearer constituted yet) and *no reach concern identified*. This follows from the instruction that Route B is conditional and reported separately (I) and from the sequencing rule (A §5). **The author has not yet approved these three states.**
+Route B has three further states, which describe its position in the sequence rather than a finding: *not assessed*, *deferred* (no bearer constituted yet) and *no reach concern identified*. This follows from the instruction that Route B is conditional and reported separately (I) and from the sequencing rule (A §5). **The author approved these three states on 17 December 2026.**
 
 ## Reconciliations between the instructions and the article
 
