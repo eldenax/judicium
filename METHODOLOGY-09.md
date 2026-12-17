@@ -1,6 +1,6 @@
 # Methodology · Module 09 · Peer Review Second Opinion
 
-This document maps every prompt, check and finding in Module 09 to its source. The software's own assumptions are listed separately, as IC9-1 to IC9-18.
+This document maps every prompt, check and finding in Module 09 to its source. The software's own assumptions are listed separately, as IC9-1 to IC9-18; the author approved them on 17 December 2026.
 
 ## Sources
 
@@ -127,6 +127,8 @@ These flag missing or incompatible entries. **No check selects a finding.**
   - **Modules 03, 04 and 08 cannot yet read these files**, and Module 03 does not exist in this repository.
 
 ## Implementation choices
+
+**The author approved IC9-1 to IC9-18 on 17 December 2026.**
 
 - **IC9-1** The mode is fixed per workspace. *Change workspace* starts a new, empty workspace. Saved copies are kept per mode.
 - **IC9-2** *Clear session* deletes the saved copies of all three modes as well as the open workspace.

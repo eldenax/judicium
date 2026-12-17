@@ -41,7 +41,7 @@ The theory behind Module 09 is set out in Elden, Å., *What Peer Review Can Esta
 
 - For Module 07, **Åke Elden** specified the operationalisation in the development instructions of 17 December 2026: the central question, the four dimensions and the rule that they are never combined, the seven stages with their diagnostic questions, the five response categories, the structural-curvature layer and its limits, the eight AI domains, the classifications, the longitudinal intervals, the demonstration cases, the visual design, the two assessment modes, the deletion control and the notice. Implementation choices IC7-1 to IC7-13 are set out in [METHODOLOGY-07.md](METHODOLOGY-07.md) for the author's review.
 
-- For Modules 08 and 09, **Åke Elden** specified the operationalisation in development briefs of 17 December 2026: the central questions, stages, relationship types, checks, finding dimensions, acceptance tests, demonstration cases, transfers, notices and delivery requirements. Implementation choices IC8-1 to IC8-16 and IC9-1 to IC9-18 are set out in [METHODOLOGY-08.md](METHODOLOGY-08.md) and [METHODOLOGY-09.md](METHODOLOGY-09.md) for the author's review.
+- For Modules 08 and 09, **Åke Elden** specified the operationalisation in development briefs of 17 December 2026: the central questions, stages, relationship types, checks, finding dimensions, acceptance tests, demonstration cases, transfers, notices and delivery requirements. Implementation choices IC8-1 to IC8-16 are set out in [METHODOLOGY-08.md](METHODOLOGY-08.md) for the author's review. Implementation choices IC9-1 to IC9-18 are set out in [METHODOLOGY-09.md](METHODOLOGY-09.md); the author approved them on 17 December 2026.
 
 ## Implementation
 
