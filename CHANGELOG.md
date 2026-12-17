@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Recorded the author's approval of Module 06 implementation choices IC6-17 and IC6-18 (METHODOLOGY-06.md, AUTHORSHIP.md). All Module 06 implementation choices are now approved; the readings marked [CHECK] remain open.
 - Module 06: optional value-of-information calculator in Stage 9, following the author's decision. It covers two actions and two states and shows the expected value of each action, the value of perfect information, the value of an imperfect check, and how that value compares with its cost. The four cautions of §7.3 are shown with it. The §4.3 example reproduces the manuscript's figures (552, 28, 0.18, 7.2; forgo at 10). The calculator never enters a finding (IC6-18).
 - Module 06: following the author's decision, recursive self-confirmation now requires the narrower condition of M §4.4 (p. 10) and §5.3 (p. 13). The decision must also determine what can later be observed, a comparison must show that a specified feature reduced the opportunity for correction, and the resulting record must have influenced renewal. Stage 8 signs alone no longer upgrade a finding (rules S2, S2n, S2u, S2s; IC6-17).
 - Recorded the author's approval of Module 06 implementation choices IC6-1 to IC6-16 (METHODOLOGY-06.md, AUTHORSHIP.md). The two decision points and the [CHECK] readings remain open.

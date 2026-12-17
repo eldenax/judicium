@@ -216,7 +216,7 @@ The other module's classification is recomputed and shown for reference, but nev
 
 ## Implementation choices
 
-**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers IC6-1 to IC6-16 as listed here. IC6-17 and IC6-18 were added later. The approval does not settle the remaining point under "Points for the author's decision", or the readings marked [CHECK].
+**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers IC6-1 to IC6-16 as listed here. IC6-17 and IC6-18 were added later and approved by the author on 17 December 2026. The approval does not settle the remaining point under "Points for the author's decision", or the readings marked [CHECK].
 
 - **IC6-1** Unit: one proposed use per item; several items per record file.
 - **IC6-2** Rival credibility requires all three criteria in B; an explicit *no* to relevance or decision impact makes the rival not decision-relevant.
@@ -231,10 +231,10 @@ The other module's classification is recomputed and shown for reference, but nev
 - **IC6-11** Attribution is recorded per rival; uptake once per decision.
 - **IC6-12** *Unresolved* and *Not assessed* are used as open states for the claim and institutional dimensions.
 - **IC6-13** Recursive reinforcement upgrades a finding only where self-confirmation is already established; otherwise rule R1 applies.
-- **IC6-17** (added after the author's decision of 17 December 2026; awaiting review) The three conditions of the recursive form are recorded once per proposed use, each as supported, contradicted or unresolved. §5.3 speaks of "a specified feature of deployment" in the context of AI. The interface says "a specified feature of the arrangement", so the condition also covers non-algorithmic arrangements. §4.4 describes the recursive form for a committee as well. The counter-evidence of §8.3 (p. 20) is shown as guidance and not computed. If the new arrangement improved access to the decisive evidence, that counts against the recursive diagnosis.
+- **IC6-17** (added after the author's decision of 17 December 2026; approved by the author the same day) The three conditions of the recursive form are recorded once per proposed use, each as supported, contradicted or unresolved. §5.3 speaks of "a specified feature of deployment" in the context of AI. The interface says "a specified feature of the arrangement", so the condition also covers non-algorithmic arrangements. §4.4 describes the recursive form for a committee as well. The counter-evidence of §8.3 (p. 20) is shown as guidance and not computed. If the new arrangement improved access to the decisive evidence, that counts against the recursive diagnosis.
 - **IC6-14** Stage 9 produces no finding. Its independent check, reviewer and trigger become open questions when an overstatement or self-confirmation is found.
 - **IC6-15** Colours: *Discriminatory support* is shown with the "ok" tone, *Evidential equivalence* with "warning", *Rival favoured*, *Overstatement* and both self-confirmation findings with "serious", and open states neutral. Each carries a symbol and a label, never colour alone.
 - **IC6-16** The likelihood chart shows the user's two estimates as bars, with any plausible range as a bracket. The colours are validated categorical slots, labelled H₁ and H₂, with values printed beside them.
 
 No integrity score, total or weighting is computed anywhere. The tests check this.
-- **IC6-18** (added after the author's decision of 17 December 2026; awaiting review) The value-of-information calculator is limited to two actions and two states, as in §7.3. The accuracy of the check is entered separately for each state, and the cost is in the same unit as the values. Ties are reported as such. The calculator is optional, is never used in a finding, and reports no threshold of its own beyond comparing cost with value.
+- **IC6-18** (added after the author's decision of 17 December 2026; approved by the author the same day) The value-of-information calculator is limited to two actions and two states, as in §7.3. The accuracy of the check is entered separately for each state, and the cost is in the same unit as the values. Ties are reported as such. The calculator is optional, is never used in a finding, and reports no threshold of its own beyond comparing cost with value.
