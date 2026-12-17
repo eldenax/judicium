@@ -180,7 +180,7 @@
     "condHint.durability":
       "Varighet er kontrafaktisk: ville den omorganiserte strukturen tåle vanlige forstyrrelser og at den opprinnelige påvirkningen faller bort? Nylig danning kan telle (§ 4.2).",
     "condHint.integration":
-      "Se etter endringer i hvordan forpliktelser virker inn på hverandre, f.eks. å oppleve en kontroll som en avgjørelse om to forpliktelser. Konflikt kan være evidens. Rekkevidde inn i andre domener er et eget spørsmål (§ 4.2).",
+      "Se etter endringer i hvordan forpliktelser virker inn på hverandre, f.eks. å oppleve det å sjekke en venns historie som en avgjørelse om både nøyaktighet og lojalitet. Konflikt kan være evidens. Rekkevidde inn i andre domener er et eget spørsmål (§ 4.2).",
     "condHint.restructuring":
       "En standard kan erstattes, utvides, innsnevres eller bekreftes. Bekreftelse teller når den endrer den rollen et prinsipp spiller i vurderingen. Gjentatt tilslutning, uansett hvor sikker, er ikke nok (§ 4.2).",
     "condHint.generativity":
@@ -376,7 +376,7 @@
     "cv.unresolved": "Strukturell krumning uavklart",
     "cv.notAssessed": "Ikke vurdert",
 
-    "frDesc.supported": "Alle fire kjernebetingelsene er støttet. Sier ingenting om hvorvidt danningen er god.",
+    "frDesc.supported": "Alle fire kjernebetingelsene er støttet. Dette sier ingenting om hvorvidt danningen er god.",
     "frDesc.emerging": "Minst én betingelse er støttet eller delvis støttet; ingen er motsagt; minst én er åpen.",
     "frDesc.localAdaptation": "Atferden har endret seg, og evidensen motsier evaluerende omstrukturering.",
     "frDesc.notSupported": "Minst én betingelse er motsagt. Fordi betingelsene er sammen konstitutive, kan de andre ikke veie opp.",
@@ -432,8 +432,8 @@
     "rule.K1": "K1 · Alle fire betingelsene for strukturell krumning er støttet (SC § 3.1).",
     "rule.K2": "K2 · Ikke oppfylt: {items}. Konjunksjonen svikter (SC § 3.1).",
     "rule.K3": "K3 · Ennå ikke støttet: {items}.",
-    "rule.K4": "K4 · Omfang, varighet og fortrengning er alle registrert: mønsteret er betydningsfullt for danning (SC § 4).",
-    "rule.K4o": "K4o · Omfang, varighet og fortrengning er ikke alle registrert, så betydningen for danning er ikke fastslått (SC § 4).",
+    "rule.K4": "K4 · Omfang, varighet og fortrengning er alle oppgitt å være til stede. Dette er de tre vilkårene for at mønsteret blir betydningsfullt for danning (SC § 4).",
+    "rule.K4o": "K4o · Omfang, varighet og fortrengning er ikke alle oppgitt å være til stede, så betydningen for danning er ikke fastslått (SC § 4).",
     "rule.K5": "K5 · Ingen krumningsverdi beregnes. Det ville kreve empiriske overgangsdata og en begrunnet modell (SC § 3.2).",
     "rule.K6": "K6 · Miljøet legger også til rette for: {items}.",
     "rule.X1": "X1 · Andre beskrivelser av endringen er fortsatt mulige: {items} (§ 3).",

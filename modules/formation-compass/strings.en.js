@@ -183,7 +183,7 @@
     "condHint.durability":
       "Durability is counterfactual: would the reorganised structure withstand ordinary perturbation and the removal of the original stimulus? Recent formation can count (§4.2).",
     "condHint.integration":
-      "Look for changes in how commitments bear on one another, e.g. experiencing a check as a decision about two obligations. Conflict can be evidence. Reach into other domains is a separate matter (§4.2).",
+      "Look for changes in how commitments bear on one another, e.g. experiencing checking a friend's story as a decision about both accuracy and loyalty. Conflict can be evidence. Reach into other domains is a separate matter (§4.2).",
     "condHint.restructuring":
       "A standard can be replaced, extended, narrowed or confirmed. Confirmation counts when it changes the part a principle plays in judgement. Repeated assent, however confident, is not enough (§4.2).",
     "condHint.generativity":
@@ -379,7 +379,7 @@
     "cv.unresolved": "Structural curvature unresolved",
     "cv.notAssessed": "Not assessed",
 
-    "frDesc.supported": "All four core conditions are supported. Says nothing about whether the formation is good.",
+    "frDesc.supported": "All four core conditions are supported. This says nothing about whether the formation is good.",
     "frDesc.emerging": "At least one condition is supported or partly supported; none is contradicted; at least one remains open.",
     "frDesc.localAdaptation": "Behaviour has changed, and the evidence contradicts evaluative restructuring.",
     "frDesc.notSupported": "At least one condition is contradicted. Because the conditions are jointly constitutive, the others cannot compensate.",
@@ -435,8 +435,8 @@
     "rule.K1": "K1 · All four conditions of structural curvature are supported (SC §3.1).",
     "rule.K2": "K2 · Not satisfied: {items}. The conjunction fails (SC §3.1).",
     "rule.K3": "K3 · Not yet supported: {items}.",
-    "rule.K4": "K4 · Scope, duration and displacement are all recorded: the pattern is significant for formation (SC §4).",
-    "rule.K4o": "K4o · Scope, duration and displacement are not all recorded, so significance for formation is not established (SC §4).",
+    "rule.K4": "K4 · Scope, duration and displacement are all reported as present. These are the three conditions under which the pattern becomes significant for formation (SC §4).",
+    "rule.K4o": "K4o · Scope, duration and displacement are not all reported as present, so significance for formation is not established (SC §4).",
     "rule.K5": "K5 · No curvature value is computed. That would need empirical transition data and a justified model (SC §3.2).",
     "rule.K6": "K6 · The environment also facilitates: {items}.",
     "rule.X1": "X1 · Other descriptions of the change remain possible: {items} (§3).",
