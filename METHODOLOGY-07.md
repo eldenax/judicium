@@ -196,7 +196,7 @@ Only this context is carried over, with a link to the source record. Every judge
 
 ## Implementation choices
 
-**The author approved IC7-1 to IC7-13 on 17 December 2026.** The approval covers the choices listed here. The status chosen for each condition in the history-lesson example is a separate reading, still marked for the author's review.
+**The author approved IC7-1 to IC7-13 on 17 December 2026.** The approval covers the choices listed here. The status chosen for each condition in the history-lesson example was a separate reading; the author confirmed these readings on the same day.
 
 - **IC7-1 · Unit.** One assessment is one change, in one domain, at one point in time. Several assessments of one change share a series name.
 - **IC7-2 · "Formation not supported".** Not in I's list. Added because a contradicted condition makes formation simpliciter fail by M §4.2, and *Indeterminate* would misdescribe that.

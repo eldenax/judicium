@@ -3,7 +3,7 @@
  *
  * "history" follows the history lesson of the manuscript (§1, §6.3, §7). Where the manuscript gives no
  * detail, the field is left empty or marked unresolved. The status chosen for each condition is the
- * software author's reading of the text and should be checked by the author of the manuscript.
+ * software author's reading of the text; the author of the manuscript confirmed these readings on 17 December 2026.
  *
  * The five other records were written for the software. They are illustrative, unvalidated, and describe
  * no real person. Case 5 shows constructive mediation: AI dialogue that strengthens a researcher's own capacities.
