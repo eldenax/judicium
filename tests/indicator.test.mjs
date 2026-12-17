@@ -194,6 +194,21 @@ test("Examples classify as documented", () => {
   assert.equal(near.evidence.result, "support");
   assert.equal(near.claim.result, "overstatement");
   assert.equal(byId.extensions.record.uses.length, 6);
+  // §4.4: H₃ (poor survival) is separated from H₁ while H₂ is not.
+  const h3 = I.classify(byId.equal.record.uses[0]).rivals[1];
+  assert.equal(h3.evidence.result, "support");
+  assert.equal(h3.evidence.lr, 9);
+  assert.equal(school.claim.result, "overstatement");
+  // §6: three distinct mechanisms, each leaving the decisive rival undistinguished.
+  for (const id of ["protected", "phosphorus", "canopy"]) {
+    assert.equal(I.classify(byId[id].record.uses[0]).rivals[0].evidence.result, "equivalence", id);
+  }
+  // §6.2 counterexample: the verified fall in load counts against the third model.
+  assert.equal(I.classify(byId.phosphorus.record.uses[0]).rivals[1].evidence.result, "support");
+  // §6.3: the council cites the totals and acts on them; all three conditions are recorded.
+  assert.equal(I.classify(byId.canopy.record.uses[0]).rivals[0].institution.result, "selfConfirmation");
+  // §6.1: whether the fund relies on the claim is left open by the manuscript.
+  assert.equal(I.classify(byId.protected.record.uses[0]).rivals[0].institution.result, "unresolved");
   for (const e of I.EXAMPLES) for (const u of e.record.uses) I.classify(u);
 });
 

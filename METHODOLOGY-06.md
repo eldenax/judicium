@@ -4,24 +4,46 @@ This document maps every question, rule and finding in Module 06 to its source, 
 
 Source codes used below:
 
-- **M** — Elden, Å. (2026). *When environmental targets are met: What success tells us about sustainability indicators*. Research manuscript, revision 5. NLA University College. The theory is in §4.1–§4.4, §5, §7 and §8; §6 holds three hypothetical cases.
+- **M** — Elden, Å. (2026). *When environmental targets are met: What success tells us about sustainability indicators*. Research manuscript, revision 5 (23 pages). NLA University College. Supplied as `Elden_Indicator_Integrity_Full_Manuscript_Rev5.pdf` on 17 December 2026. The theory is in §4.1–§4.4, §5, §7 and §8; §6 holds three hypothetical cases.
 - **B** — *JUDICIUM / Module 06 software specification: Indicator Integrity Compass. Development brief* (3 pages), supplied by the author on 17 December 2026 under the file name `Sustainability_Indicators_Rev5.docx`.
 - **I** — the author's development instructions for Module 06 in the conversation of 17 December 2026.
 - **IC6-n** — an implementation choice, listed at the end.
 
 ## Status of the sources
 
-**The manuscript itself (M) has not been seen by the developer.** The file supplied as the manuscript was the development brief (B). Every section and page reference below to M is taken from B or I, not checked against M. **[CHECK]** them against revision 5 when the manuscript is supplied.
+The developer first received the brief (B) under the manuscript's file name, twice. The full manuscript (M) arrived later the same day as a 23-page PDF, and the references below have been checked against it.
 
-What this means in practice:
+**Page table.** The instructions give §4.1 pp. 7–8; §4.2 p. 8; §4.3 p. 9; §4.4 pp. 9–10; §5 pp. 11–13; §6.1 pp. 13–14; §6.2 pp. 14–15; §6.3 pp. 15–16; §6.4 p. 16; §7 pp. 16–18; §8 pp. 18–20. Checked against the page footers of the PDF, every range is correct except one: **§8 runs pp. 18–21**, because the last sentence of §8.3 falls on p. 21. §9 is on p. 21.
 
-- The principle is quoted as given in both B and I, which agree word for word. B gives its location as §4.2, p. 8.
-- The two worked calculations (equal predictions, near equality) are taken from B's acceptance tests, which cite §4.3 and §4.4.
-- The three hypothetical cases of §6 are **not yet built**. B and I name them (protected area coverage and ecosystem representation; phosphorus reduction and ecological recovery; tree canopy expansion and reduction of human heat exposure), but neither describes them. Building them from the names alone would mean inventing the manuscript's cases.
+**What the check confirmed.**
+
+- The principle (§4.2, p. 8) matches B and I word for word.
+- Both calculations are confirmed:
+  - Table 1 (§4.3, p. 9): 600/400 and 120/400 child-minutes, tolerance 50.
+  - LR = 1.0125 against a claimed doubling (§4.4, p. 10).
+- The three conditions of self-confirmation are confirmed (§4.4, p. 10).
+- The three credibility criteria for a rival are confirmed (§7.2, p. 17): a defensible basis, application to the options, and the ability to alter the choice by more than the tolerance.
+- The factors for proportionate review are confirmed (§8.1, pp. 18–19): consequences of error, difficulty of reversal and cost of learning, plus naming the accepted uncertainty, who bears the risk and what would prompt fresh inquiry.
+
+**What the check corrected.**
+
+- **The §4.3 example.** It had been built from B's acceptance test, and the developer's reading of it was wrong. It treated the indicator as a pedestrian screening rule. In M the indicator is canopy, and screening is the eligibility condition that made canopy informative (§1, p. 1). The example has been rebuilt from M.
+- **Added:** the third account H₃ of §4.4 (poor tree survival; priors 0.40/0.10/0.50, likelihoods 0.90/0.90/0.10). It shows confidence in the indicator rising, from 0.40 to 0.72, while the odds of H₁ against H₂ stay at four to one.
+- **Added:** the near-equality example now carries the prior of 0.581 and the 7/12 decision threshold from §4.4 (p. 10).
+
+**Points for the author's decision** (behaviour unchanged until decided):
+
+1. **Recursion signs.** The six signs of Stage 8 come from B and I, not M. M's recursive form (§4.4, p. 10) is narrower: the decision also determines what the institution will later be able to observe. Rule S2 upgrades established self-confirmation to *recursive* when any sign is recorded *yes*. §5.3 (p. 13) says the claim that AI introduces self-confirmation "exceeds the argument". Evidence of reinforcement needs a comparison showing that a specified feature of deployment reduced the opportunity for correction, and evidence that the record influenced renewal. So the AI-training sign on its own may be too weak to upgrade a finding. The Stage 8 introduction now quotes §5.3 as a caution. Whether S2 should require the narrower condition is for the author to decide.
+2. **Value of information (§7.3, pp. 17–18).** M gives a worked calculation:
+   - expected value of perfect information: 28 child-minutes;
+   - value of a 90%-accurate count: 7.2;
+   - forgo the count when it displaces ten.
+
+   It also gives the bound argument of §4.3 (a lower bound of sixty passages suffices). The software records proportionate review in words and computes neither. Adding them would be a new feature, not a correction.
 
 ## Where B and I differ
 
-1. **Module notice.** I says to "include the following statement": *"The Indicator Integrity Compass is a research-based analytical prototype grounded in the Principle of Indicator Non-Self-Validation. Its assessments depend on the information and assumptions supplied by users. … Its diagnostic implementation remains subject to empirical validation."* B gives a shorter version: *"The Indicator Integrity Compass is a research prototype. Findings depend on the information and judgements supplied by users. … Its diagnostic implementation awaits empirical validation."* The software uses the wording from I, alongside the suite's integrity statement. **The author should confirm which to keep.**
+1. **Module notice. Decided: the I version is kept** (the author's forwarded instructions of 17 December 2026 say to retain it in the app and in exported reports). I says to "include the following statement": *"The Indicator Integrity Compass is a research-based analytical prototype grounded in the Principle of Indicator Non-Self-Validation. Its assessments depend on the information and assumptions supplied by users. … Its diagnostic implementation remains subject to empirical validation."* B gives a shorter version: *"The Indicator Integrity Compass is a research prototype. Findings depend on the information and judgements supplied by users. … Its diagnostic implementation awaits empirical validation."* The software uses the wording from I, alongside the suite's integrity statement.
 2. **Self-confirmation conditions.** I describes them as assessments; B says to record each as *supported*, *contradicted* or *unresolved*, with reasons. The software follows B.
 3. **Exchange.** I asks for structured exchange with Modules 04 and 05. B specifies what is exchanged: claims and evidence with 04, decision ownership with 05. The software follows B.
 4. **Unit.** B says to create a separate record for each proposed use. The software makes each proposed use a separate item, and a record file can hold several (IC6-1).
@@ -57,9 +79,9 @@ Implemented in `I.compare` in `classify.js`.
 | 4 · Examine enabling conditions | Eight conditions; whether each remains; why the measure stays useful | I §4; B |
 | 5 · Specify credible rivals | Account, basis, relevance, potential to change the decision, tolerance; several rivals | I §4; B |
 | 6 · Compare the evidence | Numeric or qualitative comparison; plausible range; priors; separating observation; whether collected; excluded evidence; full record | I §4, §6; B |
-| 7 · Trace the decision | Owner, decision, passage, role; attribution per rival; equivalence from Stage 6; uptake | M §4.4 (via B and I); B |
-| 8 · Recursive reinforcement | Six signs; information lost | M §5 (via B); I §4 |
-| 9 · Proportionate review | Consequences, reversibility, cost, risk, independent check, reviewer, trigger; proceeding under acknowledged uncertainty | M §8 (via B); I §4; B "Safeguards" |
+| 7 · Trace the decision | Owner, decision, passage, role; attribution per rival; equivalence from Stage 6; uptake | M §4.4 (p. 10); B |
+| 8 · Recursive reinforcement | Six signs; information lost | Signs: B, I §4. Recursive form: M §4.4 (p. 10), §5.3 (p. 13) |
+| 9 · Proportionate review | Consequences, reversibility, cost, risk, independent check, reviewer, trigger; proceeding under acknowledged uncertainty | M §8.1 (pp. 18–19); I §4; B "Safeguards" |
 
 ## Findings
 
@@ -69,13 +91,13 @@ Every rival gets three findings, which are kept apart and never combined (B, "Do
 |---|---|---|
 | Comparative evidence | Discriminatory support (with the user's stated strength) · Evidential equivalence · Rival account favoured · Indeterminate | I §3, §5; B |
 | Claimed support | Evidential overstatement · Claim within the evidence · Unresolved · Not assessed | I §5, §6; B |
-| Institutional self-confirmation | Institutional self-confirmation · Recursive self-confirmation · Not established · Unresolved · Not assessed | M §4.4, §5 (via B, I) |
+| Institutional self-confirmation | Institutional self-confirmation · Recursive self-confirmation · Not established · Unresolved · Not assessed | M §4.4 (p. 10); recursion: B, I, see "Points for the author's decision" |
 
 The seven classifications proposed in I §5 all appear. *Indeterminate* is used for the evidence dimension; the other two dimensions use *Unresolved* and *Not assessed* for their open states (IC6-12). I §3 also asks the software to distinguish *weak discriminatory evidence*. This appears as *Discriminatory support · slight*, from the user's own judgement of strength, because no source gives a numerical cut-off between weak and strong support (IC6-8).
 
 ## Decision rules
 
-### Rival credibility (B, stage 5; I §4, stage 5)
+### Rival credibility (M §7.2, p. 17; B, stage 5; I §4, stage 5)
 
 A rival is *credible* when it has an account, a basis, applies to the decision (yes) and could change it beyond the tolerance (yes). If either of the last two is *no*, it is *not decision-relevant as recorded* (rule C0n). Otherwise its credibility is unresolved (rule C0). Comparisons are made only with credible rivals.
 
@@ -109,7 +131,7 @@ A note after slight support says that a small update can legitimately change a c
 
 The ordering *none < slight < substantial < decisive* is an implementation choice (IC6-9).
 
-### Institutional self-confirmation (M §4.4 via B and I)
+### Institutional self-confirmation (M §4.4, p. 10)
 
 The three conditions are recorded for each rival:
 
@@ -123,7 +145,7 @@ The three conditions are recorded for each rival:
 | S3 | Any condition contradicted | Not established |
 | S4 | Otherwise, any condition unresolved | Unresolved |
 | S1 | All three supported | Institutional self-confirmation |
-| S2 | S1 and any sign of recursive reinforcement recorded *yes* | Recursive self-confirmation (M §5 via B; I §4 stage 8) |
+| S2 | S1 and any sign of recursive reinforcement recorded *yes* | Recursive self-confirmation (B; I §4 stage 8; see point 1 above) |
 
 This keeps the distinction I §6 requires. With LR = 1.0125, equivalence is contradicted, so the strict diagnosis does not apply, while a claimed doubling is still reported as an overstatement.
 
@@ -139,12 +161,22 @@ The notes say when the target was not met, when the outcome was not independentl
 
 ## Demonstrations
 
-| Example | Source | Expected findings |
-|---|---|---|
-| Equal predictions: school routes and shade | B, acceptance test citing §4.3. Numbers (600, 120 and 400 child-minutes; tolerance 50) are B's. Framing H₁ as high use and H₂ as low use of the new path is the developer's reading of B **[CHECK]** | Evidential equivalence; asks for a count on the new path |
-| Near equality: LR = 1.0125 | B, acceptance test citing §4.4; I §6 | Discriminatory support · slight; claimed doubling is an overstatement; self-confirmation not established |
-| Six illustrative extensions | Named in B and I. Indicator–objective pairs are from B and I. The H₁ and rival texts were written for the software. Unvalidated, and require domain-specific evaluation | Indeterminate (whether each rival would change the decision is left open) |
-| Three §6 cases | Pending the manuscript | — |
+Examples are written from M. Fields that M leaves open stay open. Where the example adds a reading, it is marked **[CHECK]** in the record itself.
+
+| Example | Source in M | Mechanism | Expected findings |
+|---|---|---|---|
+| Equal predictions | §1 (p. 1), §4.3–§4.4 (pp. 9–10), §8.2 (p. 19) | Eligibility rule; route use of a path outside the programme | H₂: evidential equivalence (LR = 1; odds stay 4 : 1); claimed gain overstated. H₃: discriminatory support (LR = 9) |
+| Near equality | §4.4 (p. 10) | Small likelihood difference, close decision | Support · slight; claimed doubling is an overstatement; self-confirmation not established |
+| Protected areas | §6.1 (pp. 13–14) | **Selection**: removal of the eligibility restriction | Equivalence; self-confirmation unresolved (attribution and uptake are not stated in M) |
+| Phosphorus | §6.2 (pp. 14–15) | **Timing**: monitoring ended before predictions diverge | H₂ (internal loading): equivalence. H₃ (external offset): support; this is M's counterexample to an overly broad principle |
+| Urban canopy | §6.3 (pp. 15–16) | **Aggregation**: 680 against 520 child-minutes with identical totals | Equivalence; the council cites the totals and ends mapping, so institutional self-confirmation |
+| Six illustrative extensions | Named in B and I; texts written for the software; unvalidated | — | Indeterminate |
+
+Readings added by the developer **[CHECK]**:
+
+- The claimed strength *slight* in the equal-predictions, protected-areas and urban-canopy examples. M reports that each authority cites the success; it does not grade the claim.
+- *Substantial* for H₃ in §4.4.
+- That the external-offset model of §6.2 would change the decision.
 
 ## Exchange with Modules 04 and 05 (B; I §8)
 

@@ -1,4 +1,4 @@
-/* JUDICIUM · Module 06 · English strings. Section references are to Elden (2026), as cited in the author's development brief. */
+/* JUDICIUM · Module 06 · English strings. Section references are to Elden (2026), revision 5, checked against the 23-page PDF supplied on 17 December 2026. */
 (function (root) {
   "use strict";
   root.JUDICIUM.i18n.register("en", {
@@ -48,7 +48,7 @@
     "rec.restoredNote": "Automatic snapshot before restoring",
     "rec.examples": "Examples",
     "rec.examplesHint":
-      "Two follow the acceptance tests in the author's development brief. The third holds six illustrative extensions, which are unvalidated. The three cases of §6 will be added from the manuscript.",
+      "Five follow the manuscript (§4.3–§4.4 and the three cases of §6). The last holds six illustrative extensions, which are unvalidated.",
     "rec.loadExample": "Load",
     "rec.confirmReplace": "This replaces the current record in this browser. Export it first if you want to keep it. Continue?",
     "rec.versionSaved": "Version saved.",
@@ -218,7 +218,7 @@
 
     "s8.title": "8 · Check for recursive reinforcement",
     "s8.intro":
-      "Does continued reliance on the indicator change the institution's future capacity to discover that it is inadequate (§5)? This alone cannot establish the institution's reasoning (§7.2).",
+      "Does the decision also determine what the institution will be able to observe later (§4.4, p. 10; §5)? Recursion means that later rounds of evidence depend on past decisions; it does not imply a closed system. A procurement decision, a model performance chart or a decline in field expenditure, taken in isolation, cannot establish reinforcement (§5.3, p. 13), and this stage alone cannot establish the institution's reasoning (§7.2).",
     "recursion.discontinued": "Independent measurements are discontinued",
     "recursion.alternatives": "Alternative evaluation criteria disappear",
     "recursion.funding": "Funding becomes conditional on indicator performance",
@@ -388,7 +388,7 @@
       "It computes no integrity score, and never combines comparative evidence, the institution's claim and future monitoring into one verdict. It does not supply probabilities. It cannot establish indicator validity, causal effectiveness or institutional misconduct.",
     "about.examples": "Examples",
     "about.examplesText":
-      "Two examples follow the acceptance tests in the author's development brief (§4.3, §4.4). The six extensions beyond sustainability are illustrative, unvalidated and require domain-specific evaluation. The three hypothetical cases of §6 (protected area coverage, phosphorus reduction, tree canopy expansion) will be added once the manuscript text is available.",
+      "Five examples follow the manuscript: the equal-prediction and near-equality calculations of §4.3–§4.4 (pp. 9–10), and the three hypothetical cases of §6, which vary the reason why success may be uninformative: selection of sites (protected areas, §6.1), timing of review (phosphorus, §6.2) and aggregation (urban canopy, §6.3). Fields the manuscript leaves open stay open. The six extensions beyond sustainability are illustrative, unvalidated and require domain-specific evaluation.",
     "about.status": "Development status",
     "about.statusText": "Functional research prototype. It has not been tested empirically.",
     "about.docs": "METHODOLOGY-06.md maps every question, rule and finding to its source and lists the software's own assumptions.",

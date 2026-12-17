@@ -85,7 +85,7 @@ The compass asks: does successful performance against an indicator provide suffi
 
 For each proposed use of an indicator, the user records the indicator, the achievement and the inference drawn from it. They then name one or more credible rival accounts and compare what each account predicts. An optional likelihood-ratio calculator is available for users with estimates they can defend; the software never supplies probabilities. Each rival gets three separate findings: comparative evidence, whether the institution's claimed support is overstated, and the strict diagnosis of institutional self-confirmation from §4.4, including its recursive form. There is no integrity score. The compass can import claims and evidence from Module 04 and decision ownership from Module 05.
 
-Open **[`dist/judicium-06-indicator-integrity-compass.html`](dist/judicium-06-indicator-integrity-compass.html)**. Sources and rules are mapped in [METHODOLOGY-06.md](METHODOLOGY-06.md). The three hypothetical cases of §6 of the manuscript are not yet built in: they will be added from the manuscript text.
+Open **[`dist/judicium-06-indicator-integrity-compass.html`](dist/judicium-06-indicator-integrity-compass.html)**. Sources and rules are mapped in [METHODOLOGY-06.md](METHODOLOGY-06.md). The examples include the three hypothetical cases of §6 of the manuscript (selection, timing, aggregation), checked against the 23-page revision 5.
 
 ## Module 07: Formation Compass
 

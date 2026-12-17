@@ -36,7 +36,7 @@ These are stated in the manuscript and carry over to the instrument.
 - **The principle is restricted.** It concerns the comparison with a credible rival that predicts the success equally well. It does not say that successful indicators cannot support their own adequacy. Success may be genuine evidence of achievement, and *Discriminatory support* is reported whenever the comparison favours the proposed use.
 - **Rivals have to be found by the user.** If none is found, comparative support stays unresolved, which is not evidence that the indicator is adequate.
 - **Strength is not graded by number.** The software sets no threshold between slight and substantial support.
-- **Not yet checked against the manuscript.** Section references come from the author's development brief, and the three cases of §6 are missing (METHODOLOGY-06.md).
+- **Checked against the manuscript; two points await the author.** Whether recursive reinforcement should require the narrower condition of §4.4 and §5.3, and whether to add the value-of-information calculation of §7.3 (METHODOLOGY-06.md, "Points for the author's decision").
 - **The extensions are untested.** The six applications beyond sustainability are illustrative and require domain-specific evaluation.
 
 ## Module 07 · Formation Compass

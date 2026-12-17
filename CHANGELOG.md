@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Module 06: checked against the full manuscript (revision 5, 23 pages). Added the three hypothetical cases of §6: protected areas (selection), phosphorus (timing of review) and urban canopy (aggregation). The §4.3 example has been rebuilt, because its earlier reading of the brief was wrong: the indicator is canopy, not the screening rule. Added the third account of §4.4. The forwarded page table is verified except that §8 runs to p. 21. The I-version notice is retained, as the author decided. Two points await the author's decision (METHODOLOGY-06.md).
 - Recorded the author's confirmation of the label *Autonomy-compromising formation* in Module 07, with the manuscript's term *heteronomous in the relevant respect* quoted in its description (METHODOLOGY-07.md).
 - Recorded the author's approval of Module 05 implementation choices IC5-1 to IC5-14 and of the correspondences between propositions P1–P5 and the article (METHODOLOGY-05.md, AUTHORSHIP.md).
 - Recorded the author's approval of the three additional cognitive-route states in Module 05: *not assessed*, *deferred* and *no reach concern identified* (METHODOLOGY-05.md, AUTHORSHIP.md).

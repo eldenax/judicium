@@ -48,7 +48,7 @@
     "rec.restoredNote": "Automatisk øyeblikksbilde før gjenoppretting",
     "rec.examples": "Eksempler",
     "rec.examplesHint":
-      "To følger akseptansetestene i forfatterens utviklingsnotat. Det tredje inneholder seks illustrerende utvidelser som ikke er validert. De tre tilfellene i §6 legges til fra manuskriptet.",
+      "Fem følger manuskriptet (§4.3–§4.4 og de tre tilfellene i §6). Det siste inneholder seks illustrerende utvidelser som ikke er validert.",
     "rec.loadExample": "Last inn",
     "rec.confirmReplace": "Dette erstatter gjeldende registrering i denne nettleseren. Eksporter den først hvis du vil beholde den. Fortsette?",
     "rec.versionSaved": "Versjonen er lagret.",
@@ -218,7 +218,7 @@
 
     "s8.title": "8 · Undersøk selvforsterkning",
     "s8.intro":
-      "Endrer fortsatt tillit til indikatoren institusjonens fremtidige evne til å oppdage at den ikke er egnet (§5)? Dette alene kan ikke fastslå institusjonens resonnement (§7.2).",
+      "Avgjør beslutningen også hva institusjonen senere vil kunne observere (§4.4, s. 10; §5)? Rekursjon betyr at senere runder med evidens avhenger av tidligere beslutninger; det innebærer ikke et lukket system. En anskaffelsesbeslutning, et diagram over modellens ytelse eller lavere utgifter til feltarbeid kan ikke hver for seg fastslå forsterkning (§5.3, s. 13), og dette trinnet alene kan ikke fastslå institusjonens resonnement (§7.2).",
     "recursion.discontinued": "Uavhengige målinger avsluttes",
     "recursion.alternatives": "Alternative evalueringskriterier forsvinner",
     "recursion.funding": "Finansiering gjøres avhengig av resultater på indikatoren",
@@ -388,7 +388,7 @@
       "Det beregner ingen integritetsskår og slår aldri sammen sammenlignende belegg, institusjonens påstand og fremtidig overvåking til én dom. Det fyller ikke inn sannsynligheter. Det kan ikke fastslå at en indikator er gyldig, at tiltak har årsaksvirkning eller at en institusjon har opptrådt kritikkverdig.",
     "about.examples": "Eksempler",
     "about.examplesText":
-      "To eksempler følger akseptansetestene i forfatterens utviklingsnotat (§4.3, §4.4). De seks utvidelsene utenfor bærekraftsfeltet er illustrerende, ikke validert og krever fagspesifikk vurdering. De tre hypotetiske tilfellene i §6 (andel vernet areal, fosforreduksjon, utvidelse av trekroner) legges til når manuskriptteksten er tilgjengelig.",
+      "Fem eksempler følger manuskriptet: beregningene med like forutsigelser og nesten likhet i §4.3–§4.4 (s. 9–10), og de tre hypotetiske tilfellene i §6, som varierer grunnen til at suksess kan være lite informativ: utvalg av områder (verneområder, §6.1), tidspunkt for gjennomgang (fosfor, §6.2) og aggregering (bytrær, §6.3). Felt manuskriptet lar stå åpne, står åpne. Eksemplene vises på engelsk. De seks utvidelsene utenfor bærekraftsfeltet er illustrerende, ikke validert og krever fagspesifikk vurdering.",
     "about.status": "Utviklingsstatus",
     "about.statusText": "Funksjonell forskningsprototyp. Den er ikke testet empirisk.",
     "about.docs": "METHODOLOGY-06.md knytter hvert spørsmål, hver regel og hvert funn til kilden og lister programmets egne forutsetninger.",
