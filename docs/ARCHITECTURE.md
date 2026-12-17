@@ -14,6 +14,7 @@ core/                     shared by every module
   layout.css              shared page layout: assessment grid, live panel, item list, report tables
   workspace.js            in-memory workspaces (Modules 08, 09): explicit save, clear, export metadata, validated import, stale marking
 modules/
+  claim-builder/          Module 01 (same file roles as Module 08, plus acb.css)
   ai-use-compass/         Module 02 (same file roles as Module 08, plus auc.css)
   warrant-continuity/     Module 04
     index.html            page template (development entry point)
@@ -73,7 +74,7 @@ There are no runtime dependencies and no build dependencies beyond Node.js. Each
 
 Two further file formats are written:
 
-- **`judicium-transfer`.** These files go from Module 08 to Modules 01 and 04, and from Module 09 to Modules 04, 03 and 08. Each carries `from`, `to`, `caseId` and only the fields the brief names, and the user sees a preview before saving. **No module reads these files yet.**
+- **`judicium-transfer`.** These files go from Module 08 to Modules 01 and 04, and from Module 09 to Modules 04, 03 and 08. Each carries `from`, `to`, `caseId` and only the fields the brief names, and the user sees a preview before saving. Module 01 reads the file Module 08 writes for it; no other module reads these files yet.
 - **`judicium-author-facing`.** This file is written by Module 09 from an allowlist. It holds claims, objection wording, responses and verified revisions. It never includes confidential notes, report labels, the reasons for findings or the version history.
 
 ## How modules will exchange information

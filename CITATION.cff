@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, together with the manuscript on which it is based."
-title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 02: AI Use Compass; Module 04: Warrant Continuity Checker; Module 05: Institutional Answerability Audit; Module 06: Indicator Integrity Compass; Module 07: Formation Compass; Module 08: Research Question Genealogy; Module 09: Peer Review Second Opinion"
+title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 01: Academic Claim Builder; Module 02: AI Use Compass; Module 04: Warrant Continuity Checker; Module 05: Institutional Answerability Audit; Module 06: Indicator Integrity Compass; Module 07: Formation Compass; Module 08: Research Question Genealogy; Module 09: Peer Review Second Opinion"
 version: 0.1.0
 date-released: 2026-12-17
 type: software
@@ -11,7 +11,8 @@ authors:
     orcid: "https://orcid.org/0009-0003-0965-7666"
 repository-code: "https://github.com/eldenax/judicium"
 abstract: >-
-  Browser-local research instruments. Module 02 brings the author's AI Use Compass into
+  Browser-local research instruments. Module 01 is a worksheet built on the
+  author's claim-builder skills: thesis, argument, contribution and claim–source map. Module 02 brings the author's AI Use Compass into
   the suite, with named levels in place of numerical scales. Module 04 operationalises the Warrant Continuity
   Principle: institutional authorisation may confer authority to act, but cannot,
   by itself, extend the epistemic warrant of the claims on which action relies.

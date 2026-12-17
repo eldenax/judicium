@@ -19,6 +19,13 @@ These are stated in the manuscript and carry over to the instrument.
 - The proposed value is narrower: to name a particular cross-team inference and assign it an owner where existing arrangements leave that unclear (§5.2). Whether this improves decisions is an open empirical question (§9).
 - The public-benefit case is hypothetical and illustrates the distinction. It is not evidence of effectiveness (§7).
 
+## Module 01 · Academic Claim Builder
+
+- **It cannot judge the argument.** It checks that the worksheet follows the skills' rules, not whether the premises are true, the inference valid or the contribution new.
+- **It cannot check sources.** *Covered* means the user says they have seen the source; the module does not look anything up.
+- **Sentence counts are approximate** (IC1-5).
+- **Conceptual prototype.** No user testing or empirical validation.
+
 ## Module 02 · AI Use Compass
 
 - **It records the user's own account.** It cannot see how the user worked, which tools were used or what was disclosed. The log and declaration are true only if the placements are.

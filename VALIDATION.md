@@ -1,6 +1,6 @@
 # Validation
 
-**Status of Modules 04, 05, 06 and 07: functional research prototype — empirical validation pending. Modules 08 and 09: conceptual prototype (label kept by the author's decision of 17 December 2026). Module 02: conceptual prototype.**
+**Status of Modules 04, 05, 06 and 07: functional research prototype — empirical validation pending. Modules 08 and 09: conceptual prototype (label kept by the author's decision of 17 December 2026). Modules 01 and 02: conceptual prototype.**
 
 This document separates what has been checked from what has not.
 
@@ -48,6 +48,12 @@ Not checked: whether reviewers using the compass agree on findings for the same 
 Checked: automated tests (`tests/formation.test.mjs`) of every rule, including that the four core conditions never compensate for one another; that latent formation is distinguished from formation that is not enacted; that practical ownership is distinguished from reflective appropriation; that one autonomy deficiency is reported without being offset by the others and that developmental dependence is never a deficiency; that formation can be supported, enacted and owned while autonomy is compromised; that restricted information never establishes manipulation without recorded evidence of intention; that structural curvature requires all four conditions and produces no value; that formation is recognised alongside declining performance and improved performance alongside weakened capacities; that lower unassisted performance is not counted as deterioration; that the longitudinal view makes no causal claim; and that the history-lesson examples give the results the manuscript describes. Browser checks covered all six examples, live classification, the compass, the curvature diagram, the longitudinal table, both modes, adding and deleting assessments, deleting all stored records, imports from Modules 04, 05 and 06, both languages, the report and PDF output, at desktop and phone widths, with no errors or network requests.
 
 Not checked: whether users in individual and educator mode reach the same findings for the same change; whether the diagnostic questions elicit the evidence the conditions require; whether findings agree with expert judgements of formation; whether repeated use over time is feasible. A first study could have educators and learners independently assess the same documented changes (for instance, coursework from several points in a course) and compare their findings and reasons, and could use think-aloud sessions to find questions that are misread. The manuscript itself proposes no validation design; it notes that a teacher who suspected a lasting change would need evidence from new cases over time (§7).
+
+## Module 01
+
+Checked: automated tests (`tests/claimbuilder.test.mjs`) of every check, the status rules of the claim–source map, counts and priority, the transfer from Module 08, and that the laid-out argument contains no word the user did not enter apart from labels, numbering and the skills' markers. Browser checks of both languages, the example, a transfer import and the report.
+
+Not checked: whether the worksheet helps users state sharper theses or find unsupported claims; whether two users mapping the same text assign the same types and statuses. A first study could compare claim–source maps of the same manuscript made with and without the worksheet.
 
 ## Module 02
 

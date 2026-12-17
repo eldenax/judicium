@@ -115,7 +115,7 @@ The status is one of *insufficient coverage*, *findings recorded by the research
 | Module 04 (Warrant Continuity Checker) | Relationships under review: type, endpoints, passage, reason | Everything else |
 
 - Each transfer is previewed in full before download. Nothing is sent automatically.
-- **Modules 01 and 04 cannot yet read these files.** Module 01 does not exist yet, and Module 04's import does not accept them. The format is `judicium-transfer` (docs/ARCHITECTURE.md).
+- **Module 01 reads the transfer written for it** (METHODOLOGY-01.md). Module 04's import does not yet accept transfer files. The format is `judicium-transfer` (docs/ARCHITECTURE.md).
 
 ## Delivery requirements (B8 *Delivery*)
 
