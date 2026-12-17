@@ -1,27 +1,27 @@
 /* JUDICIUM · Module 07 · Norwegian Bokmål strings. Machine-assisted translation; to be reviewed by the author.
-   "formation" is rendered as "formasjon" to keep it apart from "danning" (Bildung), as the manuscript keeps the two apart (§1). [CHECK] */
+   "formation" is rendered as "danning", as the author decided on 17 December 2026. */
 (function (root) {
   "use strict";
   root.JUDICIUM.i18n.register("nb", {
     "lang.name": "Norsk",
     "app.suite": "JUDICIUM",
     "app.suiteFull": "Forskningsverktøy for epistemisk ansvar og menneskelig dømmekraft",
-    "app.title": "Formasjonskompass",
+    "app.title": "Danningskompass",
     "app.module": "Modul 07",
     "status.prototype": "Funksjonell forskningsprototyp — empirisk validering gjenstår",
     "status.theory":
-      "Teoretisk grunnlag: Elden, What Is Formation? Toward a Philosophical Account of Human Formation (manuskript), §§ 4–7 og 9; strukturell krumning fra Eldens manuskript om strukturell krumning og kristen formasjon, §§ 3–4.",
+      "Teoretisk grunnlag: Elden, What Is Formation? Toward a Philosophical Account of Human Formation (manuskript), §§ 4–7 og 9; strukturell krumning fra Eldens manuskript om strukturell krumning og kristen danning, §§ 3–4.",
     disclaimer:
       "JUDICIUM er et forskningsbasert refleksjons- og analyseverktøy. Vurderingene bygger på opplysninger brukeren selv oppgir. Verktøyet fastslår ikke selvstendig om påstander er sanne, verifiserer ikke belegg, avgjør ikke om noe er i samsvar med lov og erstatter ikke faglig skjønn.",
     notice:
-      "Formasjonskompasset er en forskningsbasert refleksjonsprototyp forankret i en filosofisk redegjørelse for menneskelig formasjon. Det støtter en strukturert undersøkelse av endringer i evaluerende dømmekraft, handling, praktisk eierskap og autonomi. Det er ikke en validert psykologisk test, et klinisk diagnoseverktøy eller et mål på moralsk verdi. Vurderingene bygger på belegget brukerne oppgir og må fortsatt valideres empirisk.",
-    "definition.label": "Formasjon simpliciter (§ 9)",
+      "Danningskompasset er en forskningsbasert refleksjonsprototyp forankret i en filosofisk redegjørelse for menneskelig danning. Det støtter en strukturert undersøkelse av endringer i evaluerende dømmekraft, handling, praktisk eierskap og autonomi. Det er ikke en validert psykologisk test, et klinisk diagnoseverktøy eller et mål på moralsk verdi. Vurderingene bygger på belegget brukerne oppgir og må fortsatt valideres empirisk.",
+    "definition.label": "Danning simpliciter (§ 9)",
     "definition.text":
-      "Formasjon simpliciter er prosessen der de strukturene en person oppfatter, tolker og bedømmer det som betyr noe gjennom, gjennomgår en varig, integrert og generativ omorganisering.",
+      "Danning simpliciter er prosessen der de strukturene en person oppfatter, tolker og bedømmer det som betyr noe gjennom, gjennomgår en varig, integrert og generativ omorganisering.",
     "question.text":
       "Hvordan endrer gjentatt deltakelse i en bestemt praksis det en person legger merke til, verdsetter, bedømmer og blir i stand til å gjøre?",
     keep:
-      "Formasjon holdes atskilt fra prestasjon, læring, atferdsendring, moralsk forbedring og teknologisk assistanse. Om formasjon har funnet sted, og om den er ønskelig, vurderes hver for seg (§ 6). De fire dimensjonene rapporteres side om side og slås aldri sammen til en skår.",
+      "Danning holdes atskilt fra prestasjon, læring, atferdsendring, moralsk forbedring og teknologisk assistanse. Om danning har funnet sted, og om den er ønskelig, vurderes hver for seg (§ 6). De fire dimensjonene rapporteres side om side og slås aldri sammen til en skår.",
     local: "Alt du skriver inn, blir i denne nettleseren. Ingenting sendes noe sted.",
     skip: "Hopp til vurderingen",
     "tab.assess": "Vurdering",
@@ -29,8 +29,8 @@
     "tab.about": "Metode og kilder",
 
     "mode.heading": "Hvem vurderer?",
-    "mode.individual": "Jeg undersøker min egen formasjon",
-    "mode.educator": "Jeg er lærer eller veileder og undersøker en lærendes formasjon",
+    "mode.individual": "Jeg undersøker min egen danning",
+    "mode.educator": "Jeg er lærer eller veileder og undersøker en lærendes danning",
     "mode.hint": "Modusen endrer ordlyden i spørsmålene. Betingelsene og klassifikasjonene er de samme.",
 
     "rec.heading": "Registrering",
@@ -157,16 +157,16 @@
 
     "s3.title": "3 · Fire kjernebetingelser",
     "s3.intro":
-      "Formasjon simpliciter krever alle fire betingelsene (§ 4.2). De er sammen konstitutive: styrke i én veier ikke opp for fravær av en annen. Hver av dem kan foreligge i ulik grad, og begrenset rekkevidde rapporteres atskilt fra usikker oppnåelse (§ 4).",
+      "Danning simpliciter krever alle fire betingelsene (§ 4.2). De er sammen konstitutive: styrke i én veier ikke opp for fravær av en annen. Hver av dem kan foreligge i ulik grad, og begrenset rekkevidde rapporteres atskilt fra usikker oppnåelse (§ 4).",
     "s3.altHeading": "Andre beskrivelser av endringen",
-    "s3.altIntro": "Disse kan følge med formasjon uten å være tilstrekkelige for den (§ 3). Kryss av for dem som kan beskrive endringen i stedet for, eller i tillegg til, formasjon.",
+    "s3.altIntro": "Disse kan følge med danning uten å være tilstrekkelige for den (§ 3). Kryss av for dem som kan beskrive endringen i stedet for, eller i tillegg til, danning.",
     "alt.learning": "Læring eller kunnskapstilegnelse uten omorganisert dømmekraft",
     "alt.socialization": "Sosialisering inn i en gruppes forventninger",
     "alt.reinforcement": "Forsterkning av atferd gjennom belønning eller sanksjon",
     "alt.habituation": "Tilvenning eller rutine",
     "alt.information": "Tilgang til ny informasjon",
     "alt.optimization": "Optimalisering av prestasjon på et mål",
-    "alt.moral": "Moralsk forbedring (en vurdering av verdi, ikke av formasjon)",
+    "alt.moral": "Moralsk forbedring (en vurdering av verdi, ikke av danning)",
     "alt.assistance": "Teknologisk assistanse (evnen ligger i verktøyet)",
     "alt.note": "Hvorfor disse kan gjelde",
     "cond.durability": "Varighet",
@@ -178,7 +178,7 @@
     "condQ.restructuring": "Har personen endret hvordan de avgjør hva som betyr noe, eller hva som teller som en grunn?",
     "condQ.generativity": "Gir den tilegnede orienteringen opphav til vurderinger i ukjente situasjoner?",
     "condHint.durability":
-      "Varighet er kontrafaktisk: ville den omorganiserte strukturen tåle vanlige forstyrrelser og at den opprinnelige påvirkningen faller bort? Nylig formasjon kan telle (§ 4.2).",
+      "Varighet er kontrafaktisk: ville den omorganiserte strukturen tåle vanlige forstyrrelser og at den opprinnelige påvirkningen faller bort? Nylig danning kan telle (§ 4.2).",
     "condHint.integration":
       "Se etter endringer i hvordan forpliktelser virker inn på hverandre, f.eks. å oppleve en kontroll som en avgjørelse om to forpliktelser. Konflikt kan være belegg. Rekkevidde inn i andre domener er et eget spørsmål (§ 4.2).",
     "condHint.restructuring":
@@ -199,7 +199,7 @@
 
     "s4.title": "4 · Utøvelse",
     "s4.intro":
-      "Formasjon er utøvd når en tilegnet standard kommer til uttrykk i vanlig persepsjon, overveielse eller handling (§ 5.1). Den kan være latent: fravær av utøvelse er noe annet enn fravær av anledning.",
+      "Danning er utøvd når en tilegnet standard kommer til uttrykk i vanlig persepsjon, overveielse eller handling (§ 5.1). Den kan være latent: fravær av utøvelse er noe annet enn fravær av anledning.",
     "site.perception": "Persepsjon: hva som blir lagt merke til",
     "site.deliberation": "Overveielse",
     "site.decisions": "Beslutninger",
@@ -212,7 +212,7 @@
     "sst.unknown": "Ukjent",
     "s4.evidence": "Belegg for utøvelse, eller for at anledning mangler",
 
-    "s5.title": "5 · Selvformasjon",
+    "s5.title": "5 · Selvdanning",
     "s5.intro":
       "Praktisk eierskap betyr at standarden har praktisk autoritet i første person: brudd på den teller som en grunn til å stå til ansvar for, rette eller forsvare egen vurdering, også når ingen andre har krav på det (§ 5.2). Refleksiv tilegnelse – å vurdere og slutte seg til standardens plass i ens liv – er en ytterligere prestasjon. Verken en erklæring eller en følelse av fortrolighet avgjør noen av dem.",
     "own.reasons": "Ser jeg disse standardene som grunner jeg kan handle ut fra?",
@@ -323,7 +323,7 @@
     "curvHint.opacity":
       "Begrenset innsyn i disse ordningsprosessene (SC § 3.1). Velg «Støttet» når personen ikke kan forstå eller utfordre organiseringen, altså når ugjennomsiktigheten er til stede.",
     "s10.evidence": "Belegg",
-    "s10.sigHeading": "Når blir mønsteret betydningsfullt for formasjon? (SC § 4)",
+    "s10.sigHeading": "Når blir mønsteret betydningsfullt for danning? (SC § 4)",
     "sig.scope": "Omfang: går mønsteret gjennom personens hverdagslige formative miljøer som helhet?",
     "sig.duration": "Varighet: er eksponeringen vedvarende heller enn episodisk?",
     "sig.displacement": "Fortrengning: har slike miljøer blitt de primære og fortrengt fellesskapsmessige, liturgiske eller institusjonelle alternativer?",
@@ -343,28 +343,28 @@
     "s10.theologyHint":
       "For lesere som arbeider innenfor kristen teologi (SC §§ 5–9). Teksten rapporteres som din tolkning. Verktøyet måler ikke helliggjørelse, hellighet, synd eller guddommelig nåde.",
 
-    "dim.formation": "Formasjon simpliciter",
-    "dim.enactment": "Utøvd formasjon",
-    "dim.ownership": "Selvformasjon",
+    "dim.formation": "Danning simpliciter",
+    "dim.enactment": "Utøvd danning",
+    "dim.ownership": "Selvdanning",
     "dim.autonomy": "Autonomi",
     "dim.manipulation": "Manipulasjon",
     "dim.curvature": "Strukturell krumning",
     "dim.adequacy": "Holdbarheten i den tilegnede vurderingen",
-    "fr.supported": "Formasjon støttet",
+    "fr.supported": "Danning støttet",
     "fr.emerging": "Formativ endring i emning",
     "fr.localAdaptation": "Lokal atferdstilpasning",
-    "fr.notSupported": "Formasjon ikke støttet",
+    "fr.notSupported": "Danning ikke støttet",
     "fr.indeterminate": "Ubestemt",
-    "en.enacted": "Utøvd formasjon",
+    "en.enacted": "Utøvd danning",
     "en.latent": "Latent: ingen anledning ennå",
     "en.notEnacted": "Ikke utøvd",
     "en.unresolved": "Utøvelse uavklart",
-    "ow.selfFormation": "Selvformasjon (praktisk eierskap)",
+    "ow.selfFormation": "Selvdanning (praktisk eierskap)",
     "ow.notOwned": "Ikke eid",
     "ow.unresolved": "Eierskap uavklart",
     "ow.reflective": "Refleksiv tilegnelse er også påvist",
-    "au.conducive": "Autonomifremmende formasjon",
-    "au.compromising": "Autonomisvekkende formasjon",
+    "au.conducive": "Autonomifremmende danning",
+    "au.compromising": "Autonomisvekkende danning",
     "au.unresolved": "Autonomi uavklart",
     "mp.notIndicated": "Ingen manipulasjon påvist",
     "mp.influenceOnly": "Påvirkning registrert; manipulasjon ikke fastslått",
@@ -376,13 +376,13 @@
     "cv.unresolved": "Strukturell krumning uavklart",
     "cv.notAssessed": "Ikke vurdert",
 
-    "frDesc.supported": "Alle fire kjernebetingelsene er støttet. Sier ingenting om hvorvidt formasjonen er god.",
+    "frDesc.supported": "Alle fire kjernebetingelsene er støttet. Sier ingenting om hvorvidt danningen er god.",
     "frDesc.emerging": "Minst én betingelse er støttet eller delvis støttet; ingen er motsagt; minst én er åpen.",
     "frDesc.localAdaptation": "Atferden har endret seg, og belegget motsier evaluerende omstrukturering.",
     "frDesc.notSupported": "Minst én betingelse er motsagt. Fordi betingelsene er sammen konstitutive, kan de andre ikke veie opp.",
     "frDesc.indeterminate": "Ingen betingelse er ennå støttet, heller ikke delvis, og ingen er motsagt.",
     "enDesc.enacted": "Standarden kommer til uttrykk i minst én av persepsjon, overveielse, beslutning, atferd, ukjente tilfeller eller konflikter.",
-    "enDesc.latent": "Det har ennå ikke vært anledning til å handle ut fra standarden. Fravær av utøvelse er ikke belegg mot formasjon.",
+    "enDesc.latent": "Det har ennå ikke vært anledning til å handle ut fra standarden. Fravær av utøvelse er ikke belegg mot danning.",
     "enDesc.notEnacted": "Alle steder er undersøkt, anledninger oppsto, og standarden kom ikke til uttrykk.",
     "enDesc.unresolved": "Det er ikke registrert nok til å si noe.",
     "owDesc.selfFormation": "Standardene oppfattes som grunner og ville beholde sin autoritet uten ytre forsterkning.",
@@ -408,7 +408,7 @@
     "rule.F4": "F4 · En formativ endring er i emning; fortsatt åpent: {items}.",
     "rule.F5": "F5 · Ingen kjernebetingelse er ennå støttet, heller ikke delvis.",
     "rule.E1": "E1 · Kommer til uttrykk i: {items} (§ 5.1).",
-    "rule.E2": "E2 · Det har ikke vært anledning til utøvelse. Formasjonen kan være latent (§ 5.1).",
+    "rule.E2": "E2 · Det har ikke vært anledning til utøvelse. Danningen kan være latent (§ 5.1).",
     "rule.E3": "E3 · Anledninger oppsto overalt, og standarden kom ikke til uttrykk.",
     "rule.E4": "E4 · Utøvelse kan ennå ikke vurderes ut fra det som er registrert.",
     "rule.O1": "O1 · Standardene oppfattes som grunner og ville beholde sin autoritet uten forsterkning: praktisk eierskap (§ 5.2).",
@@ -432,18 +432,18 @@
     "rule.K1": "K1 · Alle fire betingelsene for strukturell krumning er støttet (SC § 3.1).",
     "rule.K2": "K2 · Ikke oppfylt: {items}. Konjunksjonen svikter (SC § 3.1).",
     "rule.K3": "K3 · Ennå ikke støttet: {items}.",
-    "rule.K4": "K4 · Omfang, varighet og fortrengning er alle registrert: mønsteret er betydningsfullt for formasjon (SC § 4).",
-    "rule.K4o": "K4o · Omfang, varighet og fortrengning er ikke alle registrert, så betydningen for formasjon er ikke fastslått (SC § 4).",
+    "rule.K4": "K4 · Omfang, varighet og fortrengning er alle registrert: mønsteret er betydningsfullt for danning (SC § 4).",
+    "rule.K4o": "K4o · Omfang, varighet og fortrengning er ikke alle registrert, så betydningen for danning er ikke fastslått (SC § 4).",
     "rule.K5": "K5 · Ingen krumningsverdi beregnes. Det ville kreve empiriske overgangsdata og en begrunnet modell (SC § 3.2).",
     "rule.K6": "K6 · Miljøet legger også til rette for: {items}.",
     "rule.X1": "X1 · Andre beskrivelser av endringen er fortsatt mulige: {items} (§ 3).",
     "rule.X2":
-      "X2 · Selvformasjon foreligger sammen med svekket autonomi. Oppriktighet gir ikke svar på om personen hadde en rimelig mulighet til å oppdage hva som talte mot standarden (§ 5.2, § 8.1).",
-    "rule.X3": "X3 · Utøvelse og eierskap gjelder hva som blir av en tilegnet struktur; selve formasjonen er ikke fastslått her (§ 5).",
+      "X2 · Selvdanning foreligger sammen med svekket autonomi. Oppriktighet gir ikke svar på om personen hadde en rimelig mulighet til å oppdage hva som talte mot standarden (§ 5.2, § 8.1).",
+    "rule.X3": "X3 · Utøvelse og eierskap gjelder hva som blir av en tilegnet struktur; selve danningen er ikke fastslått her (§ 5).",
     "rule.X4": "X4 · Holdbarheten i vurderingen er registrert som brukerens vurdering, atskilt fra alle klassifikasjonene ovenfor (§ 6).",
-    "rule.X5": "X5 · En formativ endring er registrert sammen med en vurdering som ikke er holdbar. Å identifisere formasjon gir ingen pedagogisk verdi; dybden i en forvandling kan anerkjennes samtidig som resultatet bedømmes som galt (§ 1, § 7).",
-    "rule.P1": "P1 · Prestasjonen er svakere, mens formativ endring er støttet eller i emning. Formasjon er ikke prestasjon.",
-    "rule.P2": "P2 · Prestasjonen er bedre, mens formative evner er svekket eller ikke fastslått{items}. Bedre prestasjon er ikke formasjon.",
+    "rule.X5": "X5 · En formativ endring er registrert sammen med en vurdering som ikke er holdbar. Å identifisere danning gir ingen pedagogisk verdi; dybden i en forvandling kan anerkjennes samtidig som resultatet bedømmes som galt (§ 1, § 7).",
+    "rule.P1": "P1 · Prestasjonen er svakere, mens formativ endring er støttet eller i emning. Danning er ikke prestasjon.",
+    "rule.P2": "P2 · Prestasjonen er bedre, mens formative evner er svekket eller ikke fastslått{items}. Bedre prestasjon er ikke danning.",
     "rule.G1":
       "G1 · Prestasjonen uten systemet er lavere. Det regnes ikke i seg selv som formativ forringelse: det kan skyldes mindre øvelse i en rutineferdighet heller enn en endring i dømmekraften.",
     "rule.G2": "G2 · Egen evne svekket i: {items}.",
@@ -470,7 +470,7 @@
     "panel.open": "Åpne spørsmål",
     "panel.none": "Ingen.",
 
-    "compass.heading": "Formasjonskompass",
+    "compass.heading": "Danningskompass",
     "compass.caption":
       "Fire perspektiver på én endring, rapportert side om side. Midten viser endringen og domenet. Åpne et perspektiv for å se belegget og de uavklarte spørsmålene. Ingen perspektiver får skår.",
     "compass.evaluative": "Evaluerende omorganisering",
@@ -494,7 +494,7 @@
     "long.single": "Bare én vurdering i denne serien. Legg til en senere vurdering for å sammenligne.",
     "long.conditions": "Kjernebetingelser",
 
-    "report.heading": "Rapport fra Formasjonskompasset",
+    "report.heading": "Rapport fra Danningskompasset",
     "report.generated": "Laget {date} med {app} v{version}",
     "report.legend": "Slik leser du rapporten",
     "report.legendUser": "Oppgitt av brukeren.",
@@ -513,20 +513,20 @@
     "report.versions": "Versjonshistorikk",
     "report.source": "Kilder",
     "report.citation":
-      "Elden, Å. What Is Formation? Toward a Philosophical Account of Human Formation. Manuskript. Elden, Å. Manuskript om strukturell krumning og kristen formasjon [tittel må bekreftes].",
+      "Elden, Å. What Is Formation? Toward a Philosophical Account of Human Formation. Manuskript. Elden, Å. Manuskript om strukturell krumning og kristen danning [tittel må bekreftes].",
     "report.mode": "Vurderingsmodus",
 
     "about.heading": "Metode og kilder",
     "about.source": "Kilder",
     "about.dims": "Fire dimensjoner som aldri slås sammen",
     "about.dimsText":
-      "Formasjon simpliciter spør om en endring er formativ. Utøvelse og selvformasjon spør hva som blir av den. Autonomi spør om vilkårene den ble tilegnet under, og om hvilken stilling personen nå har til å vurdere den. Svarene kan bli forskjellige: formasjon kan være varig, integrert, generativ og oppriktig tilsluttet samtidig som autonomien har alvorlige mangler (§ 5, § 8.1).",
-    "about.worth": "Formasjon og ønskelig formasjon",
+      "Danning simpliciter spør om en endring er formativ. Utøvelse og selvdanning spør hva som blir av den. Autonomi spør om vilkårene den ble tilegnet under, og om hvilken stilling personen nå har til å vurdere den. Svarene kan bli forskjellige: danning kan være varig, integrert, generativ og oppriktig tilsluttet samtidig som autonomien har alvorlige mangler (§ 5, § 8.1).",
+    "about.worth": "Danning og ønskelig danning",
     "about.worthText":
-      "Å identifisere en formativ endring er noe annet enn å bedømme dens verdi. Fargene i verktøyet følger dette skillet: funn om formasjon, utøvelse og eierskap vises i en nøytral farge, fordi en formativ endring kan være en som de som underviste har grunn til å beklage (§ 1). Bare autonomi og manipulasjon, som er normative funn, bruker varselfargene. Holdbarheten i den tilegnede vurderingen er brukerens vurdering.",
-    "about.perf": "Formasjon og prestasjon",
+      "Å identifisere en formativ endring er noe annet enn å bedømme dens verdi. Fargene i verktøyet følger dette skillet: funn om danning, utøvelse og eierskap vises i en nøytral farge, fordi en formativ endring kan være en som de som underviste har grunn til å beklage (§ 1). Bare autonomi og manipulasjon, som er normative funn, bruker varselfargene. Holdbarheten i den tilegnede vurderingen er brukerens vurdering.",
+    "about.perf": "Danning og prestasjon",
     "about.perfText":
-      "Prestasjon registreres for seg. Verktøyet markerer formasjon sammen med svakere prestasjon (P1), og bedre prestasjon sammen med svekkede eller ikke fastslåtte formative evner (P2). Lavere prestasjon uten et KI-system regnes ikke i seg selv som forringelse (G1).",
+      "Prestasjon registreres for seg. Verktøyet markerer danning sammen med svakere prestasjon (P1), og bedre prestasjon sammen med svekkede eller ikke fastslåtte formative evner (P2). Lavere prestasjon uten et KI-system regnes ikke i seg selv som forringelse (G1).",
     "about.classes": "Klassifikasjoner",
     "about.curv": "Strukturell krumning",
     "about.curvText":

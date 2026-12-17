@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Module 07, Norwegian interface: *formation* is now rendered *danning* rather than *formasjon* (Danningskompass, selvdanning, utøvd danning), as the author decided.
 - Recorded the author's confirmation of the condition statuses in the Module 07 history-lesson example (METHODOLOGY-07.md, AUTHORSHIP.md, examples).
 - Recorded the author's approval of Module 04 implementation choices IC-1 to IC-12 (METHODOLOGY.md, AUTHORSHIP.md). Every implementation choice in Modules 04 to 09 is now approved. The Norwegian text in all six modules still awaits review.
 - Recorded the author's approval of Module 07 implementation choices IC7-1 to IC7-13 (METHODOLOGY-07.md, AUTHORSHIP.md).
