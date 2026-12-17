@@ -1,0 +1,37 @@
+/* JUDICIUM · Module 02 · AI Use Compass: level grid, quadrant tints, generated text.
+   Quadrant tints are background only; every cell also carries its text, so colour is never the only signal. */
+:root { --q1: #e6f2ea; --q2: #fbf1dc; --q3: #e8eaf6; --q4: #f8e3e1; }
+@media (prefers-color-scheme: dark) { :root { --q1: #1f3328; --q2: #3a321f; --q3: #252a42; --q4: #3d2523; } }
+
+.auc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; }
+.auc-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1rem; }
+.auc-axes { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
+@media (min-width: 720px) { .auc-axes { grid-template-columns: 1fr 1fr; } }
+.auc-axes .j-choice { flex-direction: column; align-items: flex-start; }
+.auc-use > .j-check { font-weight: 600; }
+.auc-norm { margin: 0.4rem 0 0; font-size: 0.88rem; }
+.auc-norms { margin-top: 1rem; }
+.auc-norms summary { cursor: pointer; font-weight: 600; }
+.auc-lens { font-weight: 600; }
+.auc-q[data-quad] { border-left: 4px solid var(--rule); padding: 0.6rem 0.8rem; border-radius: var(--radius); }
+.auc-q[data-quad="q1"] { background: var(--q1); }
+.auc-q[data-quad="q2"] { background: var(--q2); }
+.auc-q[data-quad="q3"] { background: var(--q3); }
+.auc-q[data-quad="q4"] { background: var(--q4); }
+.auc-out { white-space: pre-wrap; word-break: break-word; font-family: var(--serif, Georgia, serif); font-size: 0.92rem; background: var(--paper-2); padding: 0.7rem; border-radius: var(--radius); }
+.auc-map { border-collapse: collapse; font-size: 0.78rem; width: 100%; table-layout: fixed; }
+.auc-map th { font-weight: 600; padding: 0.25rem; text-align: center; vertical-align: bottom; }
+.auc-map tbody th { text-align: right; vertical-align: middle; width: 22%; }
+.auc-map td { border: 1px solid var(--rule); padding: 0.25rem; height: 2.6rem; vertical-align: top; }
+.auc-map td[data-quad="q1"] { background: var(--q1); }
+.auc-map td[data-quad="q2"] { background: var(--q2); }
+.auc-map td[data-quad="q3"] { background: var(--q3); }
+.auc-map td[data-quad="q4"] { background: var(--q4); }
+.auc-dot { display: block; margin: 0.1rem 0; padding: 0 0.3rem; border-radius: 0.6rem; border: 1px solid var(--rule); background: var(--card); }
+.auc-dot[data-tone="ok"] { border-color: var(--ok); }
+.auc-dot[data-tone="warn"] { border-color: var(--warn); border-style: dashed; }
+.auc-sum { list-style: none; padding: 0; margin: 0.2rem 0; }
+.auc-sum li { margin: 0.2rem 0; }
+.auc-danger { border-color: var(--bad); color: var(--bad); }
+@media print { [data-act] { display: none !important; } .auc-map td { height: auto; } }
+.auc-below { background: var(--warn-bg); padding: 0.6rem 0.8rem; border-radius: var(--radius); margin-top: 0.8rem; }

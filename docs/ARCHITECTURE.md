@@ -14,6 +14,7 @@ core/                     shared by every module
   layout.css              shared page layout: assessment grid, live panel, item list, report tables
   workspace.js            in-memory workspaces (Modules 08, 09): explicit save, clear, export metadata, validated import, stale marking
 modules/
+  ai-use-compass/         Module 02 (same file roles as Module 08, plus auc.css)
   warrant-continuity/     Module 04
     index.html            page template (development entry point)
     classify.js           pure decision rules (no DOM; tested in Node)

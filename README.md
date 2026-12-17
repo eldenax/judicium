@@ -15,7 +15,7 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 | No. | Module | Theoretical foundation | Status |
 |---|---|---|---|
 | 01 | Academic Claim Builder | Academic argumentation | Not yet in this repository |
-| 02 | AI Use Compass | Epistemic ownership and transparency | Not yet in this repository |
+| **02** | **AI Use Compass** | **Epistemic ownership and transparency; the author's published AI Use Compass** | **Conceptual prototype** |
 | 03 | Editor Compass | Inferential answerability | Not yet in this repository |
 | **04** | **Warrant Continuity Checker** | **Warrant Continuity Principle** | **Functional research prototype — empirical validation pending** |
 | **05** | **Institutional Answerability Audit** | **Elden & Trncik (2026); Constitutive Answerability Theory (developing synthesis)** | **Functional research prototype — empirical validation pending** |
@@ -23,6 +23,16 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 | **07** | **Formation Compass** | **A philosophical account of human formation (Elden, manuscript); structural curvature (Elden, manuscript)** | **Functional research prototype — empirical validation pending** |
 | **08** | **Research Question Genealogy** | **Historical and epistemological reconstruction (Elden Frame working protocol)** | **Conceptual prototype** |
 | **09** | **Peer Review Second Opinion** | **Reciprocal epistemic answerability; Elden, *What Peer Review Can Establish About AI-Assisted Claims* (manuscript)** | **Conceptual prototype** |
+
+## Module 02: AI Use Compass
+
+The module asks:
+
+> In each use of AI, who did the thinking, and how openly is the use reported?
+
+It brings the AI Use Compass the author has published (eldenax/ai-use-compass) into JUDICIUM. The user selects the AI tools and the ten kinds of use, and places each use on two axes: ownership of the thinking and transparency. Each axis has four named levels instead of the published 0–100 sliders, so no number appears; the suggested norms are stated as minimum levels. The module shows the quadrant, the suggested norm, the published reflection questions and warnings, and writes the AI use log and a journal declaration (English, Norwegian or Swedish) in the published wording, word for word.
+
+Open **[`dist/judicium-02-ai-use-compass.html`](dist/judicium-02-ai-use-compass.html)**. Sources, the conversion of norms to levels and the implementation choices awaiting the author's approval are in [METHODOLOGY-02.md](METHODOLOGY-02.md).
 
 ## Module 04: Warrant Continuity Checker
 
@@ -144,7 +154,7 @@ Open **[`dist/judicium-09-peer-review-second-opinion.html`](dist/judicium-09-pee
 
 > This prototype organises a second reading of the material supplied. It cannot establish reviewer motives, detect AI authorship, certify fairness or determine publishability. A qualified human reader remains responsible for the assessment.
 
-Modules 08 and 09 keep data **in memory by default**. Nothing is stored until the user chooses *Save on this device*, and *Clear session* removes the workspace and saved copies.
+Modules 02, 08 and 09 keep data **in memory by default**. Nothing is stored until the user chooses *Save on this device*, and *Clear session* removes the workspace and saved copies.
 
 ## Develop
 

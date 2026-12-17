@@ -19,6 +19,14 @@ These are stated in the manuscript and carry over to the instrument.
 - The proposed value is narrower: to name a particular cross-team inference and assign it an owner where existing arrangements leave that unclear (§5.2). Whether this improves decisions is an open empirical question (§9).
 - The public-benefit case is hypothetical and illustrates the distinction. It is not evidence of effectiveness (§7).
 
+## Module 02 · AI Use Compass
+
+- **It records the user's own account.** It cannot see how the user worked, which tools were used or what was disclosed. The log and declaration are true only if the placements are.
+- **Levels are coarser than the published sliders.** Eleven of the twenty published norm thresholds lie inside a band, so a use can meet the level norm where a slider position in the same band would have fallen below the published number (METHODOLOGY-02.md, IC2-2, [CHECK]).
+- **The norms are suggestions.** As the published compass says, they are a starting point for discussion and must be checked against the guidelines of the institution and the journal. The module does not check those rules.
+- **The declaration is a draft.** Journals' requirements differ; the user must check the author guidelines and make every sentence true before submitting.
+- **Conceptual prototype.** No user testing or empirical validation.
+
 ## Module 05 · Institutional Answerability Audit
 
 - **It depends on what the user reports about an institution.** It cannot observe whether officials engage with reasons or whether appeals change outcomes. The article says the evidence is organisational, not outcome-based (§3); gathering it is the auditor's work.

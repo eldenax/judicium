@@ -8,6 +8,10 @@ This document separates theoretical authorship, methodological design, implement
 
 The theory implemented in Module 04 is set out in Elden, Å. (2026), *The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance*, research manuscript. That includes the principle, the warrant-transition event, the materiality condition, the decision pathways, the role of the decision owner and the worked public-benefit case. The manuscript's own declaration states that generative AI was used in drafting, structural revision and language editing, and that the author is responsible for reviewing the argument and verifying sources.
 
+### Module 02
+
+Module 02 implements the AI Use Compass that Åke Elden designed and published (eldenax/ai-use-compass), named in the M9 manuscript as Supplementary Material S1. Its uses, norms, quadrants, reflection questions, warnings, log and declaration texts are the author's. The author decided on 17 December 2026 that the module should use named, ordered levels instead of numerical sliders.
+
 ### Module 05
 
 The theory implemented in Module 05 is set out in Elden, Å., & Trncik, V. (2026), *When Institutions Cannot Answer: Two Routes to AI-Mediated Unanswerability*, *Philosophies*, 11. **Viktor Trncik is co-author of this source**, including the two routes, the seven background conditions, the non-constitution threshold, the burden of proof for failure of reach, the sequencing rule and the remedies. He was not involved in developing the software.
@@ -37,6 +41,8 @@ The theory behind Module 09 is set out in Elden, Å., *What Peer Review Can Esta
 
 - For Module 05, **Åke Elden** specified the operationalisation in the development instructions of 17 December 2026: the seven conditions with their diagnostic questions, propositions P1–P5, the two routes with the cognitive route reported separately, the proposed classifications, the non-compensation rule, the central diagnostic question and the exchange with Module 04. Three Route B states not in the proposed list (*not assessed*, *deferred*, *no reach concern identified*) were proposed during development; the author approved them on 17 December 2026. Implementation choices IC5-1 to IC5-14 and the correspondences between P1–P5 and the article are set out in [METHODOLOGY-05.md](METHODOLOGY-05.md); the author approved them on 17 December 2026.
 
+- For Module 02, **Åke Elden** designed the published AI Use Compass, on which the module is built, and decided on 17 December 2026 that it should use named levels and state the norms as minimum levels. Implementation choices IC2-1 to IC2-14 are set out in [METHODOLOGY-02.md](METHODOLOGY-02.md); they await the author's approval.
+
 - For Module 06, **Åke Elden** specified the operationalisation in a development brief and in instructions of 17 December 2026: the nine stages, the seven findings, the comparison and its optional calculator, the three conditions, the acceptance tests, the demonstration cases, the exchange with Modules 04 and 05 and the notice. Implementation choices IC6-1 to IC6-16 are set out in [METHODOLOGY-06.md](METHODOLOGY-06.md); the author approved them on 17 December 2026. The author also decided that recursive self-confirmation requires the narrower condition of the manuscript; The author also decided to add the value-of-information calculator of §7.3. The author approved IC6-17 and IC6-18, which implement these decisions, on 17 December 2026.
 
 - For Module 07, **Åke Elden** specified the operationalisation in the development instructions of 17 December 2026: the central question, the four dimensions and the rule that they are never combined, the seven stages with their diagnostic questions, the five response categories, the structural-curvature layer and its limits, the eight AI domains, the classifications, the longitudinal intervals, the demonstration cases, the visual design, the two assessment modes, the deletion control and the notice. Implementation choices IC7-1 to IC7-13 are set out in [METHODOLOGY-07.md](METHODOLOGY-07.md); the author approved them on 17 December 2026.
@@ -49,9 +55,10 @@ The software in this repository was written by **Claude** (Anthropic), an AI sys
 
 Specific points for review:
 
-- **Norwegian interface.** This is a working translation drafted by AI and has not yet been reviewed by a Norwegian-speaking author. The English formulation of the principle is shown as authoritative.
+- **Norwegian interface.** This is a working translation drafted by AI. The author has reviewed and approved proposed corrections for Modules 04 to 09 (CHANGELOG.md); the rest has not been reviewed line by line. The English formulation of the principle is shown as authoritative.
 - **Illustrative examples.** The academic research, healthcare, education and organisational governance examples were written for the software. They are not drawn from the manuscript or from real cases.
 - **Public-benefit example.** This follows §5.1 and §7 of the manuscript. Details that the manuscript leaves open are marked *[illustrative]*.
+- **Module 02.** Claude drafted METHODOLOGY-02.md, the conversion of the published norms to levels, the level names, the texts adapted to remove numbers, the new interface texts and their Norwegian translation, and the two invented examples, all listed as IC2-1 to IC2-14 for the author's approval. The log, declaration and other published texts are copied, not drafted.
 - **Module 05.** Claude drafted the source mapping in METHODOLOGY-05.md, including the correspondences between P1–P5 and passages of the article (approved by the author on 17 December 2026), the Norwegian interface text and the two illustrative examples (building permits, university admissions). The childcare-benefits example follows the article; condition statuses the article does not describe are left *not known*.
 - **Module 06.** Claude drafted METHODOLOGY-06.md, the Norwegian interface text (including a working translation of the principle, with the English wording governing) and the H₁ and rival texts of the six illustrative extensions. The worked examples follow the author's brief and the manuscript; the §4.3 example was rebuilt and the three §6 cases added after the manuscript was checked.
 
@@ -61,7 +68,7 @@ Specific points for review:
 
 ## Testing
 
-- Automated tests (`tests/classify.test.mjs` for Module 04, `tests/answerability.test.mjs` for Module 05, `tests/indicator.test.mjs` for Module 06, `tests/formation.test.mjs` for Module 07, `tests/genealogy.test.mjs` for Module 08, `tests/peerreview.test.mjs` for Module 09) were written and run by Claude. They cover every decision rule, the expected outcome of every example, the absence of numerical scores, the completeness of both string tables, the verbatim text of the principle and integrity statement, and the record format.
+- Automated tests (`tests/aiusecompass.test.mjs` for Module 02, `tests/classify.test.mjs` for Module 04, `tests/answerability.test.mjs` for Module 05, `tests/indicator.test.mjs` for Module 06, `tests/formation.test.mjs` for Module 07, `tests/genealogy.test.mjs` for Module 08, `tests/peerreview.test.mjs` for Module 09) were written and run by Claude. They cover every decision rule, the expected outcome of every example, the absence of numerical scores, the completeness of both string tables, the verbatim text of the principle and integrity statement, and the record format.
 - Browser checks were run by Claude in headless Chromium at desktop and phone widths. They covered loading examples, editing, live classification, adding linked transitions, switching language, the report view, reload persistence, PDF output and the absence of network requests.
 - **No user testing or empirical validation has been carried out.** See [VALIDATION.md](VALIDATION.md).
 

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const modules = [
+  { dir: "modules/ai-use-compass", out: "dist/judicium-02-ai-use-compass.html" },
   { dir: "modules/warrant-continuity", out: "dist/judicium-04-warrant-continuity-checker.html" },
   { dir: "modules/answerability-audit", out: "dist/judicium-05-institutional-answerability-audit.html" },
   { dir: "modules/indicator-integrity", out: "dist/judicium-06-indicator-integrity-compass.html" },
