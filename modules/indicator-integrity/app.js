@@ -144,6 +144,36 @@
     );
   }
 
+  function voiHTML(u) {
+    var v = u.review.voi;
+    var r = I.voi(v);
+    if (!r) return '<p class="j-hint">' + esc(t("voi.none")) + "</p>";
+    var unit = v.unit ? " " + v.unit : "";
+    var nm = function (c) { return c === "tie" ? t("voi.tie") : c === "A" ? (v.actA || t("voi.A")) : (v.actB || t("voi.B")); };
+    var s1 = v.state1 || t("voi.S1"), s2 = v.state2 || t("voi.S2");
+    var d = function (k, val, params) { return "<dt>" + esc(t(k, params || {})) + "</dt><dd>" + esc(val) + "</dd>"; };
+    var lines =
+      d("voi.evA", fmt(r.evA) + unit, { a: v.actA || t("voi.A") }) +
+      d("voi.evB", fmt(r.evB) + unit, { b: v.actB || t("voi.B") }) +
+      d("voi.choice", nm(r.choice)) +
+      d("voi.evpi", fmt(r.evpi) + unit);
+    if (r.sample) {
+      r.sample.signals.forEach(function (s) {
+        if (s.posterior === null) return;
+        var label = s.id === "s1" ? t("voi.sig1", { s: s1 }) : t("voi.sig2", { s: s2 });
+        lines += d("voi.signal", t("voi.signalVal", { prob: fmt(s.prob), post: fmt(s.posterior), choice: nm(s.choice), gain: fmt(s.gain) + unit }), { sig: label, s: s1 });
+      });
+      lines += d("voi.evsi", fmt(r.sample.evsi) + unit);
+    }
+    var verdict = "";
+    if (r.cost) verdict = '<p class="j-label">' + esc(t("voi.cost." + r.cost.against + "." + r.cost.result, { cost: fmt(r.cost.value) + unit })) + "</p>";
+    return (
+      '<dl class="iic-calc">' + lines + "</dl>" + verdict +
+      '<ul class="j-hint">' + ["voi.c1", "voi.c2", "voi.c3", "voi.c4"].map(function (k) { return "<li>" + esc(t(k)) + "</li>"; }).join("") + "</ul>" +
+      '<p class="j-hint">' + esc(t("voi.rounded")) + "</p>"
+    );
+  }
+
   function rivalHTML(u, r, i) {
     var base = "rivals." + i + ".";
     var del = u.rivals.length > 1 ? '<button type="button" class="j-btn j-btn-small" data-act="del-rival" data-i="' + i + '">' + esc(t("rival.delete")) + "</button>" : "";
@@ -264,8 +294,20 @@
       I.RECURSION.map(function (k) { return '<div class="j-cap">' + F.yesNo("recursion.items." + k, t("recursion." + k)) + "</div>"; }).join("") +
       F.text("recursion.lost", t("s8.lost"), null, { rows: 2 }));
 
+    var vb = "review.voi.";
+    var cell = function (k, label, hint) { return "<div>" + F.text(vb + k, label, hint || null, { line: true }) + "</div>"; };
+    var voiForm =
+      '<details class="iic-voi"' + (u.review.voi.a1 ? " open" : "") + "><summary>" + esc(t("voi.title")) + '</summary><p class="j-hint">' + esc(t("voi.intro")) + "</p>" +
+      '<div class="iic-grid">' + cell("state1", t("voi.state1")) + cell("state2", t("voi.state2")) + cell("actA", t("voi.actA")) + cell("actB", t("voi.actB")) + "</div>" +
+      '<p class="j-label">' + esc(t("voi.payoffs")) + '</p><p class="j-hint">' + esc(t("voi.payoffsHint")) + '</p><div class="iic-grid">' +
+      cell("a1", t("voi.a1")) + cell("a2", t("voi.a2")) + cell("b1", t("voi.b1")) + cell("b2", t("voi.b2")) + "</div>" +
+      '<div class="iic-grid">' + cell("unit", t("voi.unit")) + cell("p", t("voi.p"), t("voi.pHint")) + "</div>" +
+      '<p class="j-label">' + esc(t("voi.test")) + '</p><p class="j-hint">' + esc(t("voi.testHint")) + '</p><div class="iic-grid">' +
+      cell("sens", t("voi.sens")) + cell("spec", t("voi.spec")) + cell("cost", t("voi.cost")) + "</div>" +
+      '<div class="iic-calcbox" id="voi-box" aria-live="polite">' + voiHTML(u) + "</div></details>";
     var s9 = F.stage("s9", t("s9.title"), t("s9.intro"),
       I.REVIEW.map(function (k) { return F.text("review." + k, t("s9." + k), null, { rows: 2 }); }).join("") +
+      voiForm +
       F.yesNo("review.proceed", t("s9.proceed")) +
       F.showIf("review.proceed", "yes", F.text("review.proceedRationale", t("s9.proceedRationale"), null, { rows: 2 })));
 
@@ -407,6 +449,8 @@
     I.RECURSIVE_FORM.forEach(function (k) { row(t("form." + k), t("cond3." + (u.recursion.form[k] || "unresolved"))); });
     row(t("note.label"), u.recursion.formNote);
     I.REVIEW.forEach(function (k) { row(t("s9." + k), u.review[k]); });
+    var vv = u.review.voi;
+    if (I.voi(vv)) row(t("voi.title"), [vv.state1, vv.state2, vv.actA, vv.actB].filter(Boolean).join(" · ") + " — " + ["a1", "a2", "b1", "b2", "p", "sens", "spec", "cost"].map(function (k) { return k + " = " + (vv[k] || "–"); }).join(", ") + (vv.unit ? " (" + vv.unit + ")" : ""));
     row(t("s9.proceed"), ans(u.review.proceed) + (u.review.proceedRationale ? " — " + u.review.proceedRationale : ""));
     return rows.join("");
   }
@@ -434,6 +478,7 @@
       return '<section class="j-report-wte"><h3>' + esc(t("report.item", { n: i + 1, name: nameOf(u, i) })) + "</h3>" + src +
         "<h4>" + esc(t("report.findings")) + prov("software") + "</h4>" + perRival +
         (useLines ? "<h4>" + esc(t("panel.use")) + prov("software") + "</h4><ul>" + useLines + "</ul>" : "") +
+        (I.voi(u.review.voi) ? "<h4>" + esc(t("voi.title")) + prov("software") + '</h4><div class="iic-calcbox">' + voiHTML(u) + "</div>" : "") +
         "<h4>" + esc(t("report.outstanding")) + prov("open") + "</h4>" + (r.outstanding.length ? "<ul>" + reasons(u, r.outstanding) + "</ul>" : "<p>" + esc(t("panel.none")) + "</p>") +
         "<h4>" + esc(t("report.supplied")) + prov("user") + '</h4><table class="j-table j-supplied"><tbody>' + suppliedRows(u) + "</tbody></table></section>";
     }).join("");
@@ -519,6 +564,8 @@
       var eq = document.getElementById("eqv-" + i);
       if (eq) eq.textContent = t("cond3." + all[u.id].rivals[i].institution.conditions.equivalence);
     });
+    var vbox = document.getElementById("voi-box");
+    if (vbox) vbox.innerHTML = voiHTML(u);
     F.refreshVisibility(document.getElementById("j-form"));
   }
 

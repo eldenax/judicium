@@ -71,6 +71,21 @@
           review: {
             independentCheck: "Estimate use of A: a short count, a school travel survey or evidence about the location of new housing (§4.3, p. 9).",
             trigger: "§8.2 (p. 19): fund A under the simplified rule only if the transport team can support a lower bound of sixty daily child passages; otherwise compare both routes directly before the award.",
+            voi: {
+              state1: "High use of A (100 daily passages)",
+              state2: "Low use of A (20 daily passages)",
+              actA: "Fund site A",
+              actB: "Fund site B",
+              a1: "600",
+              a2: "120",
+              b1: "400",
+              b2: "400",
+              p: "0.9",
+              sens: "0.9",
+              spec: "0.9",
+              cost: "10",
+              unit: "child-minutes per day",
+            },
           },
         },
         [

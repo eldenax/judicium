@@ -277,6 +277,8 @@ test("Every key has strings in both languages", () => {
     ...I.ENABLING.map((k) => `enabling.${k}`),
     ...I.RECURSION.map((k) => `recursion.${k}`),
     ...I.RECURSIVE_FORM.map((k) => `form.${k}`),
+    "voi.title", "voi.evpi", "voi.evsi", "voi.c1", "voi.c2", "voi.c3", "voi.c4",
+    ...["sample", "perfect"].flatMap((a) => ["exceeds", "below", "equal"].map((r) => `voi.cost.${a}.${r}`)),
     ...I.EVIDENCE.map((k) => `ev.${k}`),
     ...I.CLAIM_RESULTS.map((k) => `cl.${k}`),
     ...I.INSTITUTION.map((k) => `inst.${k}`),
@@ -287,4 +289,41 @@ test("Every key has strings in both languages", () => {
     for (const k of keys) assert.notEqual(J.i18n.t(k), k, `${lang}: ${k}`);
   }
   J.i18n.setLang("en");
+});
+
+test("Value of information reproduces M §7.3 (pp. 17–18): 552, 580, EVPI 28, low count 0.18, 360, gain 40, EVSI 7.2; forgo at 10", () => {
+  const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`);
+  const v = { a1: "600", a2: "120", b1: "400", b2: "400", p: "0,9" };
+  let r = I.voi(v);
+  close(r.evA, 552);
+  close(r.evB, 400);
+  assert.equal(r.choice, "A");
+  close(r.evpi, 28);
+  assert.equal(r.sample, null);
+  r = I.voi({ ...v, sens: "0.9", spec: "0.9", cost: "10" });
+  const low = r.sample.signals.find((s) => s.id === "s2");
+  close(low.prob, 0.18);
+  close(low.posterior, 0.5);
+  close(low.evA, 360);
+  assert.equal(low.choice, "B");
+  close(low.gain, 40);
+  assert.equal(r.sample.signals.find((s) => s.id === "s1").choice, "A");
+  close(r.sample.evsi, 7.2);
+  assert.equal(r.cost.against, "sample");
+  assert.equal(r.cost.result, "exceeds");
+  assert.equal(I.voi({ ...v, sens: "0.9", spec: "0.9", cost: "5" }).cost.result, "below");
+  // Without a test, the cost is compared with perfect information.
+  assert.equal(I.voi({ ...v, cost: "30" }).cost.result, "exceeds");
+  assert.equal(I.voi({ ...v, cost: "30" }).cost.exceedsPerfect, true);
+});
+
+test("Value of information: incomplete or invalid input gives no calculation and never changes a finding", () => {
+  assert.equal(I.voi({ a1: "600", a2: "120", b1: "400", b2: "", p: "0.9" }), null);
+  assert.equal(I.voi({ a1: "600", a2: "120", b1: "400", b2: "400", p: "1.2" }), null);
+  const ex = I.EXAMPLES.find((e) => e.id === "equal").record.uses[0];
+  const before = JSON.stringify(I.classify(ex));
+  const copy = JSON.parse(JSON.stringify(ex));
+  copy.review.voi = {};
+  assert.equal(JSON.stringify(I.classify(copy)), before);
+  assert.ok(I.voi(ex.review.voi), "the §4.3 example carries the §7.3 figures");
 });

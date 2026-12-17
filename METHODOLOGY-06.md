@@ -1,6 +1,6 @@
 # Methodology · Module 06 · Indicator Integrity Compass
 
-This document maps every question, rule and finding in Module 06 to its source, and lists the software's own assumptions separately (IC6-1 to IC6-17).
+This document maps every question, rule and finding in Module 06 to its source, and lists the software's own assumptions separately (IC6-1 to IC6-18).
 
 Source codes used below:
 
@@ -31,7 +31,7 @@ The developer first received the brief (B) under the manuscript's file name, twi
 - **Added:** the third account H₃ of §4.4 (poor tree survival; priors 0.40/0.10/0.50, likelihoods 0.90/0.90/0.10). It shows confidence in the indicator rising, from 0.40 to 0.72, while the odds of H₁ against H₂ stay at four to one.
 - **Added:** the near-equality example now carries the prior of 0.581 and the 7/12 decision threshold from §4.4 (p. 10).
 
-**Points for the author's decision:**
+**Points for the author's decision (both decided):**
 
 1. **Recursion signs. Decided 17 December 2026: the narrower condition applies.** The six signs of Stage 8 come from B and I, not M. M's recursive form is narrower. It needs three things:
    - the decision also determines what the institution will subsequently be able to observe (§4.4, p. 10);
@@ -39,12 +39,7 @@ The developer first received the brief (B) under the manuscript's file name, twi
    - evidence that the resulting record influenced renewal (§5.3, p. 13).
 
    Rule S2 now requires all three, each recorded as supported. The six signs are kept as observations, and on their own they never upgrade a finding (rule S2s). Before this decision, any sign recorded *yes* upgraded established self-confirmation to *recursive*.
-2. **Value of information (§7.3, pp. 17–18).** M gives a worked calculation:
-   - expected value of perfect information: 28 child-minutes;
-   - value of a 90%-accurate count: 7.2;
-   - forgo the count when it displaces ten.
-
-   It also gives the bound argument of §4.3 (a lower bound of sixty passages suffices). The software records proportionate review in words and computes neither. Adding them would be a new feature, not a correction.
+2. **Value of information (§7.3, pp. 17–18). Decided 17 December 2026: added as an optional calculator in Stage 9.** See "Value of information" below. The bound argument of §4.3 (a lower bound of sixty passages suffices) is still recorded in words only and is not computed.
 
 ## Where B and I differ
 
@@ -186,6 +181,27 @@ Readings added by the developer **[CHECK]**:
 - *Substantial* for H₃ in §4.4.
 - That the external-offset model of §6.2 would change the decision.
 
+## Value of information (M §7.3, pp. 17–18)
+
+An optional calculator in Stage 9 helps the user judge proportionate review. **It never enters a finding.** A test checks that the classification is the same with and without it.
+
+| Quantity | Calculation | M §7.3 |
+|---|---|---|
+| Expected value of each action | p·v(state 1) + (1−p)·v(state 2) | "Funding A yields an expected 552 child-minutes … compared with 400 for B" (p. 17) |
+| Expected value of perfect information | p·max(A₁, B₁) + (1−p)·max(A₂, B₂) − the better expected value | "yielding 580 on average … therefore 28 child-minutes per day" (p. 17) |
+| Probability of each result of an imperfect check | from p and the check's accuracy in each state | "A low count occurs with probability 0.18" (p. 18) |
+| Choice after each result | expected values under the updated probability | "After a low count, A therefore offers an expected 360 … the council switches to B, gaining 40" (p. 18) |
+| Expected value of this evidence | Σ over results of P(result) × best expected value after it, minus the better expected value now | "only 0.18 × 40, or 7.2 child-minutes per day" (p. 18) |
+| Comparison with cost | cost against the value of the evidence (or of perfect information if no accuracy is given) | "If paying for the count would displace work providing ten child-minutes … should forgo this count" (p. 18) |
+
+Four cautions from §7.3 (p. 18) are always shown beside the result:
+- forgoing the evidence leaves it where it was;
+- a binding limit on loss could require a different choice;
+- one decision's value cannot settle a monitoring budget;
+- the question may not arise where the objective is defined in the indicator's units.
+
+The §4.3 example carries the §7.3 figures, and the tests reproduce 552, 580, 28, 0.18, 360, 40 and 7.2.
+
 ## Exchange with Modules 04 and 05 (B; I §8)
 
 | From | Field | Into |
@@ -200,7 +216,7 @@ The other module's classification is recomputed and shown for reference, but nev
 
 ## Implementation choices
 
-**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers IC6-1 to IC6-16 as listed here. IC6-17 was added later. The approval does not settle the remaining point under "Points for the author's decision", or the readings marked [CHECK].
+**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers IC6-1 to IC6-16 as listed here. IC6-17 and IC6-18 were added later. The approval does not settle the remaining point under "Points for the author's decision", or the readings marked [CHECK].
 
 - **IC6-1** Unit: one proposed use per item; several items per record file.
 - **IC6-2** Rival credibility requires all three criteria in B; an explicit *no* to relevance or decision impact makes the rival not decision-relevant.
@@ -221,3 +237,4 @@ The other module's classification is recomputed and shown for reference, but nev
 - **IC6-16** The likelihood chart shows the user's two estimates as bars, with any plausible range as a bracket. The colours are validated categorical slots, labelled H₁ and H₂, with values printed beside them.
 
 No integrity score, total or weighting is computed anywhere. The tests check this.
+- **IC6-18** (added after the author's decision of 17 December 2026; awaiting review) The value-of-information calculator is limited to two actions and two states, as in §7.3. The accuracy of the check is entered separately for each state, and the cost is in the same unit as the values. Ties are reported as such. The calculator is optional, is never used in a finding, and reports no threshold of its own beyond comparing cost with value.

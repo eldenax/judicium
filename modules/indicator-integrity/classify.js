@@ -119,6 +119,7 @@
         trigger: "",
         proceed: "",
         proceedRationale: "",
+        voi: { state1: "", state2: "", actA: "", actB: "", a1: "", a2: "", b1: "", b2: "", p: "", sens: "", spec: "", cost: "", unit: "" },
       },
     };
   };
@@ -134,6 +135,73 @@
     if (blank(v)) return null;
     var n = Number(String(v).trim().replace(",", "."));
     return isFinite(n) && n > 0 ? n : null;
+  };
+
+  /* Numbers for the value-of-information calculator: any finite number; probabilities in [0, 1]. */
+  I.number = function (v) {
+    if (blank(v)) return null;
+    var n = Number(String(v).trim().replace(",", "."));
+    return isFinite(n) ? n : null;
+  };
+  I.unit = function (v) {
+    var n = I.number(v);
+    return n !== null && n >= 0 && n <= 1 ? n : null;
+  };
+
+  /*
+   * Value of information for a choice between two actions under two states (M §7.3, pp. 17-18).
+   * Expected value of each action; value of perfect information; value of an imperfect test with
+   * the given accuracy in each state; comparison with the cost of the information. Nothing here
+   * enters a finding: it supports the proportionate-review judgement of Stage 9.
+   */
+  I.voi = function (v) {
+    if (!v) return null;
+    var a1 = I.number(v.a1), a2 = I.number(v.a2), b1 = I.number(v.b1), b2 = I.number(v.b2), p = I.unit(v.p);
+    if ([a1, a2, b1, b2, p].some(function (x) { return x === null; })) return null;
+    var EPS = 1e-9;
+    var ev = function (q) {
+      return { a: q * a1 + (1 - q) * a2, b: q * b1 + (1 - q) * b2 };
+    };
+    var pick = function (e) {
+      return Math.abs(e.a - e.b) <= EPS ? "tie" : e.a > e.b ? "A" : "B";
+    };
+    var prior = ev(p);
+    var best = Math.max(prior.a, prior.b);
+    var out = { p: p, evA: prior.a, evB: prior.b, choice: pick(prior), evpi: p * Math.max(a1, b1) + (1 - p) * Math.max(a2, b2) - best, sample: null, cost: null };
+    var sens = I.unit(v.sens), spec = I.unit(v.spec);
+    if (sens !== null && spec !== null) {
+      var signals = [
+        { id: "s1", prob: p * sens + (1 - p) * (1 - spec), joint: p * sens },
+        { id: "s2", prob: p * (1 - sens) + (1 - p) * spec, joint: p * (1 - sens) },
+      ];
+      var withTest = 0;
+      signals.forEach(function (s) {
+        if (s.prob <= EPS) {
+          s.posterior = null;
+          return;
+        }
+        s.posterior = s.joint / s.prob;
+        var e = ev(s.posterior);
+        s.evA = e.a;
+        s.evB = e.b;
+        s.choice = pick(e);
+        s.value = Math.max(e.a, e.b);
+        s.gain = s.value - (out.choice === "B" ? e.b : e.a);
+        withTest += s.prob * s.value;
+      });
+      out.sample = { sens: sens, spec: spec, signals: signals, evsi: withTest - best };
+    }
+    var cost = I.number(v.cost);
+    if (cost !== null && cost >= 0) {
+      var ref = out.sample ? out.sample.evsi : out.evpi;
+      out.cost = {
+        value: cost,
+        against: out.sample ? "sample" : "perfect",
+        result: Math.abs(cost - ref) <= EPS ? "equal" : cost > ref ? "exceeds" : "below",
+        exceedsPerfect: cost > out.evpi + EPS,
+      };
+    }
+    return out;
   };
 
   /* Rival credibility (brief, stage 5): a basis, relevance to the options, and potential to change the choice. */

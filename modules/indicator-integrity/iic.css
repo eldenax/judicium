@@ -24,3 +24,6 @@
 .iic-findings dd { margin: 0; }
 .iic-rival { border-left: 3px solid var(--rule); padding-left: 0.75rem; }
 @media print { .iic-bar, .iic-range { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.iic-voi .iic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.iic-voi .iic-calc { grid-template-columns: minmax(8rem, 38%) 1fr; }
+.iic-voi summary { cursor: pointer; font-weight: 600; }

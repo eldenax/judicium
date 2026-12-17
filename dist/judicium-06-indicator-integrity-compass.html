@@ -299,6 +299,9 @@ details > summary { cursor: pointer; }
 .iic-findings dd { margin: 0; }
 .iic-rival { border-left: 3px solid var(--rule); padding-left: 0.75rem; }
 @media print { .iic-bar, .iic-range { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.iic-voi .iic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.iic-voi .iic-calc { grid-template-columns: minmax(8rem, 38%) 1fr; }
+.iic-voi summary { cursor: pointer; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -1390,6 +1393,7 @@ details > summary { cursor: pointer; }
         trigger: "",
         proceed: "",
         proceedRationale: "",
+        voi: { state1: "", state2: "", actA: "", actB: "", a1: "", a2: "", b1: "", b2: "", p: "", sens: "", spec: "", cost: "", unit: "" },
       },
     };
   };
@@ -1405,6 +1409,73 @@ details > summary { cursor: pointer; }
     if (blank(v)) return null;
     var n = Number(String(v).trim().replace(",", "."));
     return isFinite(n) && n > 0 ? n : null;
+  };
+
+  /* Numbers for the value-of-information calculator: any finite number; probabilities in [0, 1]. */
+  I.number = function (v) {
+    if (blank(v)) return null;
+    var n = Number(String(v).trim().replace(",", "."));
+    return isFinite(n) ? n : null;
+  };
+  I.unit = function (v) {
+    var n = I.number(v);
+    return n !== null && n >= 0 && n <= 1 ? n : null;
+  };
+
+  /*
+   * Value of information for a choice between two actions under two states (M §7.3, pp. 17-18).
+   * Expected value of each action; value of perfect information; value of an imperfect test with
+   * the given accuracy in each state; comparison with the cost of the information. Nothing here
+   * enters a finding: it supports the proportionate-review judgement of Stage 9.
+   */
+  I.voi = function (v) {
+    if (!v) return null;
+    var a1 = I.number(v.a1), a2 = I.number(v.a2), b1 = I.number(v.b1), b2 = I.number(v.b2), p = I.unit(v.p);
+    if ([a1, a2, b1, b2, p].some(function (x) { return x === null; })) return null;
+    var EPS = 1e-9;
+    var ev = function (q) {
+      return { a: q * a1 + (1 - q) * a2, b: q * b1 + (1 - q) * b2 };
+    };
+    var pick = function (e) {
+      return Math.abs(e.a - e.b) <= EPS ? "tie" : e.a > e.b ? "A" : "B";
+    };
+    var prior = ev(p);
+    var best = Math.max(prior.a, prior.b);
+    var out = { p: p, evA: prior.a, evB: prior.b, choice: pick(prior), evpi: p * Math.max(a1, b1) + (1 - p) * Math.max(a2, b2) - best, sample: null, cost: null };
+    var sens = I.unit(v.sens), spec = I.unit(v.spec);
+    if (sens !== null && spec !== null) {
+      var signals = [
+        { id: "s1", prob: p * sens + (1 - p) * (1 - spec), joint: p * sens },
+        { id: "s2", prob: p * (1 - sens) + (1 - p) * spec, joint: p * (1 - sens) },
+      ];
+      var withTest = 0;
+      signals.forEach(function (s) {
+        if (s.prob <= EPS) {
+          s.posterior = null;
+          return;
+        }
+        s.posterior = s.joint / s.prob;
+        var e = ev(s.posterior);
+        s.evA = e.a;
+        s.evB = e.b;
+        s.choice = pick(e);
+        s.value = Math.max(e.a, e.b);
+        s.gain = s.value - (out.choice === "B" ? e.b : e.a);
+        withTest += s.prob * s.value;
+      });
+      out.sample = { sens: sens, spec: spec, signals: signals, evsi: withTest - best };
+    }
+    var cost = I.number(v.cost);
+    if (cost !== null && cost >= 0) {
+      var ref = out.sample ? out.sample.evsi : out.evpi;
+      out.cost = {
+        value: cost,
+        against: out.sample ? "sample" : "perfect",
+        result: Math.abs(cost - ref) <= EPS ? "equal" : cost > ref ? "exceeds" : "below",
+        exceedsPerfect: cost > out.evpi + EPS,
+      };
+    }
+    return out;
   };
 
   /* Rival credibility (brief, stage 5): a basis, relevance to the options, and potential to change the choice. */
@@ -1901,6 +1972,52 @@ details > summary { cursor: pointer; }
     "rival.collected": "Was that observation collected?",
     "rival.excluded": "Has potentially informative evidence been excluded?",
     "rival.fullRecord": "Is the full evidential record being considered?",
+    "voi.title": "Value of information (optional calculator, §7.3)",
+    "voi.intro": "For a choice between two actions under two states, how much better could the decision-maker expect to do by acting on what further evidence would show (§7.3, pp. 17–18)? Enter the value of each action in each state in one unit, and the probability of the first state. The result informs proportionate review; it never enters a finding.",
+    "voi.state1": "State 1",
+    "voi.state2": "State 2",
+    "voi.actA": "Action A",
+    "voi.actB": "Action B",
+    "voi.payoffs": "Value of each action in each state",
+    "voi.payoffsHint": "In one unit, for example child-minutes of shade per day.",
+    "voi.a1": "A if state 1",
+    "voi.a2": "A if state 2",
+    "voi.b1": "B if state 1",
+    "voi.b2": "B if state 2",
+    "voi.unit": "Unit",
+    "voi.p": "Probability of state 1",
+    "voi.pHint": "Between 0 and 1, on present evidence.",
+    "voi.test": "Imperfect evidence (optional)",
+    "voi.testHint": "How often the proposed check correctly identifies each state, and what it would cost in the same unit (for example, the value of the work it would displace).",
+    "voi.sens": "Correct when state 1",
+    "voi.spec": "Correct when state 2",
+    "voi.cost": "Cost of the information",
+    "voi.none": "No calculation: enter the four values and the probability of state 1.",
+    "voi.A": "Action A",
+    "voi.B": "Action B",
+    "voi.S1": "state 1",
+    "voi.S2": "state 2",
+    "voi.tie": "Either (equal expected value)",
+    "voi.evA": "Expected value: {a}",
+    "voi.evB": "Expected value: {b}",
+    "voi.choice": "Choice on present evidence",
+    "voi.evpi": "Expected value of perfect information",
+    "voi.sig1": "result indicating {s}",
+    "voi.sig2": "result indicating {s}",
+    "voi.signal": "After a {sig}",
+    "voi.signalVal": "probability {prob}; probability of state 1 afterwards {post}; choice: {choice}; expected gain {gain}",
+    "voi.evsi": "Expected value of this evidence",
+    "voi.cost.sample.exceeds": "The cost ({cost}) exceeds the expected value of this evidence. A decision-maker maximising expected value should forgo it (§7.3, p. 18).",
+    "voi.cost.sample.below": "The cost ({cost}) is below the expected value of this evidence. On expected value, it is worth obtaining (§7.3).",
+    "voi.cost.sample.equal": "The cost ({cost}) equals the expected value of this evidence.",
+    "voi.cost.perfect.exceeds": "The cost ({cost}) exceeds the expected value of perfect information, so no evidence about these states at this cost is worth obtaining on expected value (§7.3).",
+    "voi.cost.perfect.below": "The cost ({cost}) is below the expected value of perfect information. Enter the accuracy of the proposed check to see whether that evidence is worth its cost (§7.3).",
+    "voi.cost.perfect.equal": "The cost ({cost}) equals the expected value of perfect information.",
+    "voi.c1": "Forgoing the evidence leaves it where it was: the decision does not show that the indicator is adequate (§7.3, p. 18).",
+    "voi.c2": "A binding limit on loss in every credible state could require a different choice (§7.3, p. 18).",
+    "voi.c3": "The value calculated for one decision cannot settle the future of a monitoring budget. Ending observations across a programme must also consider what they could teach about later decisions (§7.3, p. 18).",
+    "voi.c4": "Where the objective is itself defined in the indicator's units, the question may not arise: a contract to deliver a specified area can be discharged by verified delivery (§7.3, p. 18).",
+    "voi.rounded": "Values are rounded for display.",
     "calc.lr": "Likelihood ratio",
     "calc.range": "Across the plausible range",
     "calc.prior": "Prior odds",
@@ -2313,6 +2430,52 @@ details > summary { cursor: pointer; }
     "rival.collected": "Ble den observasjonen samlet inn?",
     "rival.excluded": "Er potensielt informativt belegg utelatt?",
     "rival.fullRecord": "Vurderes hele beleggsgrunnlaget?",
+    "voi.title": "Informasjonsverdi (valgfri kalkulator, §7.3)",
+    "voi.intro": "Ved et valg mellom to handlinger under to tilstander: hvor mye bedre kan beslutningstakeren forvente å gjøre det ved å handle på det videre belegg ville vise (§7.3, s. 17–18)? Oppgi verdien av hver handling i hver tilstand i én enhet, og sannsynligheten for den første tilstanden. Resultatet er et grunnlag for forholdsmessig gjennomgang; det inngår aldri i et funn.",
+    "voi.state1": "Tilstand 1",
+    "voi.state2": "Tilstand 2",
+    "voi.actA": "Handling A",
+    "voi.actB": "Handling B",
+    "voi.payoffs": "Verdien av hver handling i hver tilstand",
+    "voi.payoffsHint": "I én enhet, for eksempel barneminutter skygge per dag.",
+    "voi.a1": "A ved tilstand 1",
+    "voi.a2": "A ved tilstand 2",
+    "voi.b1": "B ved tilstand 1",
+    "voi.b2": "B ved tilstand 2",
+    "voi.unit": "Enhet",
+    "voi.p": "Sannsynlighet for tilstand 1",
+    "voi.pHint": "Mellom 0 og 1, ut fra nåværende belegg.",
+    "voi.test": "Ufullkomment belegg (valgfritt)",
+    "voi.testHint": "Hvor ofte den foreslåtte kontrollen identifiserer hver tilstand riktig, og hva den vil koste i samme enhet (for eksempel verdien av arbeidet den fortrenger).",
+    "voi.sens": "Riktig ved tilstand 1",
+    "voi.spec": "Riktig ved tilstand 2",
+    "voi.cost": "Kostnad for informasjonen",
+    "voi.none": "Ingen beregning: oppgi de fire verdiene og sannsynligheten for tilstand 1.",
+    "voi.A": "Handling A",
+    "voi.B": "Handling B",
+    "voi.S1": "tilstand 1",
+    "voi.S2": "tilstand 2",
+    "voi.tie": "Begge (lik forventet verdi)",
+    "voi.evA": "Forventet verdi: {a}",
+    "voi.evB": "Forventet verdi: {b}",
+    "voi.choice": "Valg ut fra nåværende belegg",
+    "voi.evpi": "Forventet verdi av fullkommen informasjon",
+    "voi.sig1": "resultat som tyder på {s}",
+    "voi.sig2": "resultat som tyder på {s}",
+    "voi.signal": "Etter et {sig}",
+    "voi.signalVal": "sannsynlighet {prob}; sannsynlighet for tilstand 1 etterpå {post}; valg: {choice}; forventet gevinst {gain}",
+    "voi.evsi": "Forventet verdi av dette belegget",
+    "voi.cost.sample.exceeds": "Kostnaden ({cost}) overstiger den forventede verdien av dette belegget. En beslutningstaker som maksimerer forventet verdi, bør avstå fra det (§7.3, s. 18).",
+    "voi.cost.sample.below": "Kostnaden ({cost}) er lavere enn den forventede verdien av dette belegget. Ut fra forventet verdi er det verdt å skaffe (§7.3).",
+    "voi.cost.sample.equal": "Kostnaden ({cost}) er lik den forventede verdien av dette belegget.",
+    "voi.cost.perfect.exceeds": "Kostnaden ({cost}) overstiger den forventede verdien av fullkommen informasjon, så ut fra forventet verdi lønner det seg ikke å skaffe belegg om disse tilstandene til denne kostnaden (§7.3).",
+    "voi.cost.perfect.below": "Kostnaden ({cost}) er lavere enn den forventede verdien av fullkommen informasjon. Oppgi hvor treffsikker den foreslåtte kontrollen er, for å se om det belegget er verdt kostnaden (§7.3).",
+    "voi.cost.perfect.equal": "Kostnaden ({cost}) er lik den forventede verdien av fullkommen informasjon.",
+    "voi.c1": "Å avstå fra belegget lar det bli der det var: beslutningen viser ikke at indikatoren er adekvat (§7.3, s. 18).",
+    "voi.c2": "En bindende grense for tap i hver troverdig tilstand kan kreve et annet valg (§7.3, s. 18).",
+    "voi.c3": "Verdien beregnet for én beslutning kan ikke avgjøre framtiden til et overvåkingsbudsjett. Å avslutte observasjoner i et helt program krever at man også vurderer hva de kunne lære om senere beslutninger (§7.3, s. 18).",
+    "voi.c4": "Der målet selv er definert i indikatorens enheter, oppstår spørsmålet kanskje ikke: en kontrakt om å levere et bestemt areal kan oppfylles ved verifisert levering (§7.3, s. 18).",
+    "voi.rounded": "Verdiene er avrundet i visningen.",
     "calc.lr": "Sannsynlighetsforhold",
     "calc.range": "Over det rimelige spennet",
     "calc.prior": "Odds på forhånd",
@@ -2604,6 +2767,21 @@ details > summary { cursor: pointer; }
           review: {
             independentCheck: "Estimate use of A: a short count, a school travel survey or evidence about the location of new housing (§4.3, p. 9).",
             trigger: "§8.2 (p. 19): fund A under the simplified rule only if the transport team can support a lower bound of sixty daily child passages; otherwise compare both routes directly before the award.",
+            voi: {
+              state1: "High use of A (100 daily passages)",
+              state2: "Low use of A (20 daily passages)",
+              actA: "Fund site A",
+              actB: "Fund site B",
+              a1: "600",
+              a2: "120",
+              b1: "400",
+              b2: "400",
+              p: "0.9",
+              sens: "0.9",
+              spec: "0.9",
+              cost: "10",
+              unit: "child-minutes per day",
+            },
           },
         },
         [
@@ -3090,6 +3268,36 @@ details > summary { cursor: pointer; }
     );
   }
 
+  function voiHTML(u) {
+    var v = u.review.voi;
+    var r = I.voi(v);
+    if (!r) return '<p class="j-hint">' + esc(t("voi.none")) + "</p>";
+    var unit = v.unit ? " " + v.unit : "";
+    var nm = function (c) { return c === "tie" ? t("voi.tie") : c === "A" ? (v.actA || t("voi.A")) : (v.actB || t("voi.B")); };
+    var s1 = v.state1 || t("voi.S1"), s2 = v.state2 || t("voi.S2");
+    var d = function (k, val, params) { return "<dt>" + esc(t(k, params || {})) + "</dt><dd>" + esc(val) + "</dd>"; };
+    var lines =
+      d("voi.evA", fmt(r.evA) + unit, { a: v.actA || t("voi.A") }) +
+      d("voi.evB", fmt(r.evB) + unit, { b: v.actB || t("voi.B") }) +
+      d("voi.choice", nm(r.choice)) +
+      d("voi.evpi", fmt(r.evpi) + unit);
+    if (r.sample) {
+      r.sample.signals.forEach(function (s) {
+        if (s.posterior === null) return;
+        var label = s.id === "s1" ? t("voi.sig1", { s: s1 }) : t("voi.sig2", { s: s2 });
+        lines += d("voi.signal", t("voi.signalVal", { prob: fmt(s.prob), post: fmt(s.posterior), choice: nm(s.choice), gain: fmt(s.gain) + unit }), { sig: label, s: s1 });
+      });
+      lines += d("voi.evsi", fmt(r.sample.evsi) + unit);
+    }
+    var verdict = "";
+    if (r.cost) verdict = '<p class="j-label">' + esc(t("voi.cost." + r.cost.against + "." + r.cost.result, { cost: fmt(r.cost.value) + unit })) + "</p>";
+    return (
+      '<dl class="iic-calc">' + lines + "</dl>" + verdict +
+      '<ul class="j-hint">' + ["voi.c1", "voi.c2", "voi.c3", "voi.c4"].map(function (k) { return "<li>" + esc(t(k)) + "</li>"; }).join("") + "</ul>" +
+      '<p class="j-hint">' + esc(t("voi.rounded")) + "</p>"
+    );
+  }
+
   function rivalHTML(u, r, i) {
     var base = "rivals." + i + ".";
     var del = u.rivals.length > 1 ? '<button type="button" class="j-btn j-btn-small" data-act="del-rival" data-i="' + i + '">' + esc(t("rival.delete")) + "</button>" : "";
@@ -3210,8 +3418,20 @@ details > summary { cursor: pointer; }
       I.RECURSION.map(function (k) { return '<div class="j-cap">' + F.yesNo("recursion.items." + k, t("recursion." + k)) + "</div>"; }).join("") +
       F.text("recursion.lost", t("s8.lost"), null, { rows: 2 }));
 
+    var vb = "review.voi.";
+    var cell = function (k, label, hint) { return "<div>" + F.text(vb + k, label, hint || null, { line: true }) + "</div>"; };
+    var voiForm =
+      '<details class="iic-voi"' + (u.review.voi.a1 ? " open" : "") + "><summary>" + esc(t("voi.title")) + '</summary><p class="j-hint">' + esc(t("voi.intro")) + "</p>" +
+      '<div class="iic-grid">' + cell("state1", t("voi.state1")) + cell("state2", t("voi.state2")) + cell("actA", t("voi.actA")) + cell("actB", t("voi.actB")) + "</div>" +
+      '<p class="j-label">' + esc(t("voi.payoffs")) + '</p><p class="j-hint">' + esc(t("voi.payoffsHint")) + '</p><div class="iic-grid">' +
+      cell("a1", t("voi.a1")) + cell("a2", t("voi.a2")) + cell("b1", t("voi.b1")) + cell("b2", t("voi.b2")) + "</div>" +
+      '<div class="iic-grid">' + cell("unit", t("voi.unit")) + cell("p", t("voi.p"), t("voi.pHint")) + "</div>" +
+      '<p class="j-label">' + esc(t("voi.test")) + '</p><p class="j-hint">' + esc(t("voi.testHint")) + '</p><div class="iic-grid">' +
+      cell("sens", t("voi.sens")) + cell("spec", t("voi.spec")) + cell("cost", t("voi.cost")) + "</div>" +
+      '<div class="iic-calcbox" id="voi-box" aria-live="polite">' + voiHTML(u) + "</div></details>";
     var s9 = F.stage("s9", t("s9.title"), t("s9.intro"),
       I.REVIEW.map(function (k) { return F.text("review." + k, t("s9." + k), null, { rows: 2 }); }).join("") +
+      voiForm +
       F.yesNo("review.proceed", t("s9.proceed")) +
       F.showIf("review.proceed", "yes", F.text("review.proceedRationale", t("s9.proceedRationale"), null, { rows: 2 })));
 
@@ -3353,6 +3573,8 @@ details > summary { cursor: pointer; }
     I.RECURSIVE_FORM.forEach(function (k) { row(t("form." + k), t("cond3." + (u.recursion.form[k] || "unresolved"))); });
     row(t("note.label"), u.recursion.formNote);
     I.REVIEW.forEach(function (k) { row(t("s9." + k), u.review[k]); });
+    var vv = u.review.voi;
+    if (I.voi(vv)) row(t("voi.title"), [vv.state1, vv.state2, vv.actA, vv.actB].filter(Boolean).join(" · ") + " — " + ["a1", "a2", "b1", "b2", "p", "sens", "spec", "cost"].map(function (k) { return k + " = " + (vv[k] || "–"); }).join(", ") + (vv.unit ? " (" + vv.unit + ")" : ""));
     row(t("s9.proceed"), ans(u.review.proceed) + (u.review.proceedRationale ? " — " + u.review.proceedRationale : ""));
     return rows.join("");
   }
@@ -3380,6 +3602,7 @@ details > summary { cursor: pointer; }
       return '<section class="j-report-wte"><h3>' + esc(t("report.item", { n: i + 1, name: nameOf(u, i) })) + "</h3>" + src +
         "<h4>" + esc(t("report.findings")) + prov("software") + "</h4>" + perRival +
         (useLines ? "<h4>" + esc(t("panel.use")) + prov("software") + "</h4><ul>" + useLines + "</ul>" : "") +
+        (I.voi(u.review.voi) ? "<h4>" + esc(t("voi.title")) + prov("software") + '</h4><div class="iic-calcbox">' + voiHTML(u) + "</div>" : "") +
         "<h4>" + esc(t("report.outstanding")) + prov("open") + "</h4>" + (r.outstanding.length ? "<ul>" + reasons(u, r.outstanding) + "</ul>" : "<p>" + esc(t("panel.none")) + "</p>") +
         "<h4>" + esc(t("report.supplied")) + prov("user") + '</h4><table class="j-table j-supplied"><tbody>' + suppliedRows(u) + "</tbody></table></section>";
     }).join("");
@@ -3465,6 +3688,8 @@ details > summary { cursor: pointer; }
       var eq = document.getElementById("eqv-" + i);
       if (eq) eq.textContent = t("cond3." + all[u.id].rivals[i].institution.conditions.equivalence);
     });
+    var vbox = document.getElementById("voi-box");
+    if (vbox) vbox.innerHTML = voiHTML(u);
     F.refreshVisibility(document.getElementById("j-form"));
   }
 

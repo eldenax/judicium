@@ -37,7 +37,7 @@ These are stated in the manuscript and carry over to the instrument.
 - **Rivals have to be found by the user.** If none is found, comparative support stays unresolved, which is not evidence that the indicator is adequate.
 - **Strength is not graded by number.** The software sets no threshold between slight and substantial support.
 - **Recursion is judged, not detected.** Recursive self-confirmation needs the three conditions of §4.4 and §5.3, each recorded by the user; signs of reinforcement alone never establish it.
-- **One point awaits the author:** whether to add the value-of-information calculation of §7.3 (METHODOLOGY-06.md, "Points for the author's decision").
+- **The value-of-information calculator is a narrow aid.** It covers two actions and two states, depends entirely on the user's values and probabilities, and maximises expected value only. As §7.3 notes, a binding limit on loss can require a different choice, and one decision's value cannot settle a monitoring budget. It never affects a finding.
 - **The extensions are untested.** The six applications beyond sustainability are illustrative and require domain-specific evaluation.
 
 ## Module 07 · Formation Compass
