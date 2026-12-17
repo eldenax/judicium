@@ -381,7 +381,7 @@
     "note.slight": "En liten oppdatering kan med rette endre en jevn beslutning. Undersøk om rimelig variasjon i anslagene snur resultatet (§4.4).",
     "note.distinguish": "En observasjon som kunne skilt forklaringene, er nevnt, men ikke samlet inn.",
     "note.targetNotMet": "Målet ble ikke nådd. Prinsippet gjelder slutninger som trekkes fra suksess.",
-    "note.noIndependent": "Det underliggende utfallet ble ikke vurdert uavhengig. Suksess på indikatoren er ikke i seg selv evidens for reell forbedring.",
+    "note.noIndependent": "Det underliggende utfallet ble ikke vurdert uavhengig. Suksess på indikatoren og forbedring i det underliggende utfallet er ulike funn, og bare det første er registrert.",
     "note.noUseClaim": "Slutningen som er registrert, gjelder bare måloppnåelsen, ikke tillit til indikatoren. Prinsippet gjelder den foreslåtte bruken.",
     "note.enablingLost": "Betingelser som gjaldt da suksessen ble oppnådd, vil ikke fortsette: {items}.",
 

@@ -367,7 +367,7 @@
     "s8.signsIntro": "Recorded as observations. On their own they never establish the recursive form.",
     "rule.S2": "Recursive form supported: the decision also determines what can later be observed, a comparison shows that a specified feature reduced the opportunity for correction, and the resulting record influenced renewal (§4.4, p. 10; §5.3, p. 13).",
     "rule.S2n": "Recursive form not established: {form} contradicted (§4.4; §5.3).",
-    "rule.S2u": "Recursive form neither made nor excluded: {form} unresolved (§4.4; §5.3).",
+    "rule.S2u": "Recursive form neither established nor excluded: {form} unresolved (§4.4; §5.3).",
     "rule.S2s": "Signs of reinforcement recorded ({items}) do not by themselves establish the recursive form (§5.3, p. 13).",
     "out.form": "Establish whether: {item}.",
     "rule.S3": "Contradicted: {items}. The strict diagnosis does not apply.",
@@ -381,7 +381,7 @@
     "note.slight": "A small update can legitimately change a close decision. Check whether plausible variation in the estimates reverses the result (§4.4).",
     "note.distinguish": "An observation that could separate the accounts has been named but not collected.",
     "note.targetNotMet": "The target was not achieved. The principle concerns the inference drawn from success.",
-    "note.noIndependent": "The underlying outcome was not assessed independently. Success under the indicator is not, by itself, evidence of underlying improvement.",
+    "note.noIndependent": "The underlying outcome was not assessed independently. Success under the indicator and improvement in the underlying outcome are different findings, and only the first has been recorded.",
     "note.noUseClaim": "The inference recorded concerns the achievement only, not reliance on the indicator. The principle concerns the proposed use.",
     "note.enablingLost": "Conditions present when success was achieved will not remain: {items}.",
 
