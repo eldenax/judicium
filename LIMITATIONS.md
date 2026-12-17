@@ -26,7 +26,7 @@ These are stated in the manuscript and carry over to the instrument.
 - **The cognitive route is conjectural.** The authors do not claim that any actual determination instantiates it (§4). The audit reports at most *possible* inaccessibility, never a demonstrated failure of reach, and the result holds only if answering on the merits requires access to the grounds rather than warranted reliance, which the article leaves open (§5, §6.3).
 - **It does not assess the system.** The article is agnostic about whether AI systems comprehend anything (§2, §6.2), and so is the audit.
 - **It is not a legal assessment.** Legal validity and answerability come apart; that is the article's starting point (§1).
-- **The theoretical synthesis is still developing.** Constitutive Answerability Theory is not yet set out in its own manuscript, and propositions P1–P5 are mapped to the article only provisionally (METHODOLOGY-05.md).
+- **The theoretical synthesis is still developing.** Constitutive Answerability Theory is not yet set out in its own manuscript, and propositions P1–P5 are tied to passages of the published article rather than to a standalone statement of the theory (METHODOLOGY-05.md).
 - **No scores, by design.** The audit does not rank institutions or say how far a domain is from the threshold.
 
 ## Of the software

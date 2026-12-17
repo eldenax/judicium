@@ -1,6 +1,6 @@
 # Methodology · Module 05 · Institutional Answerability Audit
 
-This document maps every question, rule and classification in Module 05 to its source. Implementation choices made during development are listed separately (IC5-1 to IC5-14) so that the author can review each one.
+This document maps every question, rule and classification in Module 05 to its source. Implementation choices made during development are listed separately (IC5-1 to IC5-14). The author approved all of them on 17 December 2026.
 
 Source codes used below:
 
@@ -138,7 +138,7 @@ Route B has three further states, which describe its position in the sequence ra
 
 ## Propositions P1–P5 (I, N)
 
-The propositions come from the author's CAT notes, which the developer has not seen. The correspondences below are the developer's reading of where the article supports each one and how the software applies it. **[CHECK]** each correspondence.
+The propositions come from the author's CAT notes, which the developer has not seen. The correspondences below were drafted by the developer from the article and approved by the author on 17 December 2026.
 
 | Proposition (I) | Closest passage in A | How the software applies it |
 |---|---|---|
@@ -181,7 +181,7 @@ Module 04's classification is recomputed from the imported data and shown for re
 | Building permits | Illustrative, written for the software |
 | University admissions | Illustrative, written for the software |
 
-## Implementation choices for review
+## Implementation choices (approved by the author on 17 December 2026)
 
 - **IC5-1** One audit per class of decisions; several audits per record.
 - **IC5-2** Four condition statuses: present, impaired, displaced, not known.
