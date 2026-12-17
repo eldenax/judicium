@@ -32,7 +32,7 @@ The module asks:
 
 It turns the author's three claim-builder skills (eldenax/claim-builder) into a worksheet. The user writes the thesis, numbered premises and conclusion, the strongest objections with replies, a verdict, the candidate contributions and a bounded contribution statement, and a claim–source map. The software checks the worksheet against the skills' rules and lays out the argument, but writes no content and never supplies a source. It can read the question and inspected sources sent from Module 08.
 
-Open **[`dist/judicium-01-academic-claim-builder.html`](dist/judicium-01-academic-claim-builder.html)**. Sources and implementation choices awaiting the author's approval are in [METHODOLOGY-01.md](METHODOLOGY-01.md).
+Open **[`dist/judicium-01-academic-claim-builder.html`](dist/judicium-01-academic-claim-builder.html)**. Sources and the approved implementation choices are in [METHODOLOGY-01.md](METHODOLOGY-01.md).
 
 ## Module 02: AI Use Compass
 
@@ -42,7 +42,7 @@ The module asks:
 
 It brings the AI Use Compass the author has published (eldenax/ai-use-compass) into JUDICIUM. The user selects the AI tools and the ten kinds of use, and places each use on two axes: ownership of the thinking and transparency. Each axis has four named levels instead of the published 0–100 sliders, so no number appears; the suggested norms are stated as minimum levels. The module shows the quadrant, the suggested norm, the published reflection questions and warnings, and writes the AI use log and a journal declaration (English, Norwegian or Swedish) in the published wording, word for word.
 
-Open **[`dist/judicium-02-ai-use-compass.html`](dist/judicium-02-ai-use-compass.html)**. Sources, the conversion of norms to levels and the implementation choices awaiting the author's approval are in [METHODOLOGY-02.md](METHODOLOGY-02.md).
+Open **[`dist/judicium-02-ai-use-compass.html`](dist/judicium-02-ai-use-compass.html)**. Sources, the conversion of norms to levels and the approved implementation choices are in [METHODOLOGY-02.md](METHODOLOGY-02.md).
 
 ## Module 03: Editor Compass
 
@@ -52,7 +52,7 @@ The module asks:
 
 It is built from the author's revised manuscript *What Peer Review Can Establish About AI-Assisted Claims*, and from nothing else. The editor's edition the manuscript names as Supplementary Material S2 was not available, so the module is not a copy of it. For one material objection, the editor names the disputed sentence and says whether the objection is a tentative question or a condition of publication. The editor then states what would settle it, and records what the exchange shows for each of four capacities: reconstruction, discrimination, defense and revision. The capacities are shown side by side and never added up. The editor also lists where the claim is used, records the decision and writes the letter. A discrepancy about who did the work is kept in a separate stage. The software checks the entries against each other and writes no judgement. It can read an authorship-question transfer from Module 09.
 
-Open **[`dist/judicium-03-editor-compass.html`](dist/judicium-03-editor-compass.html)**. Sources and the implementation choices awaiting the author's approval are in [METHODOLOGY-03.md](METHODOLOGY-03.md).
+Open **[`dist/judicium-03-editor-compass.html`](dist/judicium-03-editor-compass.html)**. Sources and the approved implementation choices are in [METHODOLOGY-03.md](METHODOLOGY-03.md).
 
 ## Module 04: Warrant Continuity Checker
 

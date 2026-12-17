@@ -1,6 +1,6 @@
 # Methodology · Module 02 · AI Use Compass
 
-This document maps every text, placement and check in Module 02 to its source. Departures from the source are listed at the end as implementation choices IC2-1 to IC2-14. **None has been approved yet.**
+This document maps every text, placement and check in Module 02 to its source. Departures from the source are listed at the end as implementation choices IC2-1 to IC2-14; the author approved them on 17 December 2026.
 
 ## Source
 
@@ -89,7 +89,7 @@ No check decides whether a placement is accurate or whether a use was acceptable
 
 The report separates what the user entered (work, tools, placements, reflection notes), what the software generated from the published templates (map, log, declaration), the automatic checks and the open questions. Each heading carries its provenance label (IC2-12).
 
-## Implementation choices (awaiting the author's approval)
+## Implementation choices (approved by the author, 17 December 2026)
 
 - **IC2-1 · Level names.** The level labels are shortened from the band descriptions in AUC "How to read the numbers": *Main responsibility, output checked independently*; *Substantial responsibility*; *AI contributed materially*; *AI did much of the thinking*; *Fully disclosed*; *Mostly documented*; *Partly documented*; *Not documented*. Norwegian labels are shortened from the Norwegian band descriptions in the same way.
 - **IC2-2 · Norms rounded up.** Each published minimum becomes the lowest level whose whole band meets it: exact on a band boundary, rounded up inside a band, the top level above 75 (see *Precision*). Decided by the author on 17 December 2026, in place of the containing band first proposed. The published numbers are kept in `classify.js` as `NORMS_PUBLISHED` and the test checks the conversion.
