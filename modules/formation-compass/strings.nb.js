@@ -12,9 +12,9 @@
     "status.theory":
       "Teoretisk grunnlag: Elden, What Is Formation? Toward a Philosophical Account of Human Formation (manuskript), §§ 4–7 og 9; strukturell krumning fra Elden, Mediated Formation and the Conditions of Transformation in Predictive Environments (manuskript), §§ 3–4.",
     disclaimer:
-      "JUDICIUM er et forskningsbasert refleksjons- og analyseverktøy. Vurderingene bygger på opplysninger brukeren selv oppgir. Verktøyet fastslår ikke selvstendig om påstander er sanne, verifiserer ikke belegg, avgjør ikke om noe er i samsvar med lov og erstatter ikke faglig skjønn.",
+      "JUDICIUM er et forskningsbasert refleksjons- og analyseverktøy. Vurderingene bygger på opplysninger brukeren selv oppgir. Verktøyet fastslår ikke selvstendig om påstander er sanne, verifiserer ikke evidens, avgjør ikke om noe er i samsvar med lov og erstatter ikke faglig skjønn.",
     notice:
-      "Danningskompasset er en forskningsbasert refleksjonsprototyp forankret i en filosofisk redegjørelse for menneskelig danning. Det støtter en strukturert undersøkelse av endringer i evaluerende dømmekraft, handling, praktisk eierskap og autonomi. Det er ikke en validert psykologisk test, et klinisk diagnoseverktøy eller et mål på moralsk verdi. Vurderingene bygger på belegget brukerne oppgir og må fortsatt valideres empirisk.",
+      "Danningskompasset er en forskningsbasert refleksjonsprototyp forankret i en filosofisk redegjørelse for menneskelig danning. Det støtter en strukturert undersøkelse av endringer i evaluerende dømmekraft, handling, praktisk eierskap og autonomi. Det er ikke en validert psykologisk test, et klinisk diagnoseverktøy eller et mål på moralsk verdi. Vurderingene bygger på evidensen brukerne oppgir og må fortsatt valideres empirisk.",
     "definition.label": "Danning simpliciter (§ 9)",
     "definition.text":
       "Danning simpliciter er prosessen der strukturene som en person oppfatter, tolker og bedømmer det som betyr noe gjennom, gjennomgår en varig, integrert og generativ omorganisering.",
@@ -148,11 +148,11 @@
     "base.mistakes.e": "Hvordan oppdaget den lærende feil?",
     "base.revision": "Hvordan reviderte jeg forpliktelser?",
     "base.revision.e": "Hvordan reviderte den lærende forpliktelser?",
-    "s2.kind": "Hva slags belegg beskriver utgangspunktet?",
-    "kind.contemporaneous": "Samtidig belegg (arbeider, notater eller observasjoner fra den gang)",
+    "s2.kind": "Hva slags evidens beskriver utgangspunktet?",
+    "kind.contemporaneous": "Samtidig evidens (arbeider, notater eller observasjoner fra den gang)",
     "kind.retrospective": "Retrospektiv selvrapport",
     "kind.mixed": "Begge deler",
-    "kind.none": "Ikke noe belegg for utgangspunktet",
+    "kind.none": "Ingen evidens for utgangspunktet",
     "s2.kindHint": "Retrospektive rapporter kan være rekonstruert i lys av senere endring. De registreres, men holdes atskilt.",
 
     "s3.title": "3 · Fire kjernebetingelser",
@@ -180,7 +180,7 @@
     "condHint.durability":
       "Varighet er kontrafaktisk: ville den omorganiserte strukturen tåle vanlige forstyrrelser og at den opprinnelige påvirkningen faller bort? Nylig danning kan telle (§ 4.2).",
     "condHint.integration":
-      "Se etter endringer i hvordan forpliktelser virker inn på hverandre, f.eks. å oppleve en kontroll som en avgjørelse om to forpliktelser. Konflikt kan være belegg. Rekkevidde inn i andre domener er et eget spørsmål (§ 4.2).",
+      "Se etter endringer i hvordan forpliktelser virker inn på hverandre, f.eks. å oppleve en kontroll som en avgjørelse om to forpliktelser. Konflikt kan være evidens. Rekkevidde inn i andre domener er et eget spørsmål (§ 4.2).",
     "condHint.restructuring":
       "En standard kan erstattes, utvides, innsnevres eller bekreftes. Bekreftelse teller når den endrer den rollen et prinsipp spiller i vurderingen. Gjentatt tilslutning, uansett hvor sikker, er ikke nok (§ 4.2).",
     "condHint.generativity":
@@ -188,10 +188,10 @@
     "cst.supported": "Støttet",
     "cst.partial": "Delvis støttet",
     "cst.contradicted": "Motsagt",
-    "cst.insufficient": "Utilstrekkelig belegg",
+    "cst.insufficient": "Utilstrekkelig evidens",
     "cst.notYet": "Kan ennå ikke vurderes",
-    "cf.evidence": "Støttende belegg",
-    "cf.counter": "Motbelegg",
+    "cf.evidence": "Støttende evidens",
+    "cf.counter": "Motevidens",
     "cf.examples": "Eksempler",
     "cf.alternatives": "Alternative forklaringer",
     "cf.uncertainty": "Usikkerhet",
@@ -210,7 +210,7 @@
     "sst.notExpressed": "Kommer ikke til uttrykk, selv om anledningen var der",
     "sst.noOpportunity": "Ingen anledning ennå",
     "sst.unknown": "Ukjent",
-    "s4.evidence": "Belegg for utøvelse, eller for at anledning mangler",
+    "s4.evidence": "Evidens for utøvelse, eller for at anledning mangler",
 
     "s5.title": "5 · Selvdanning",
     "s5.intro":
@@ -225,7 +225,7 @@
     "own.revise.e": "Kan den lærende se når de bør revideres?",
     "own.reflected": "Har jeg undersøkt dem reflektert?",
     "own.reflected.e": "Har den lærende undersøkt dem reflektert?",
-    "s5.note": "Belegg: hva skjer når ingen kontrollerer?",
+    "s5.note": "Evidens: hva skjer når ingen kontrollerer?",
 
     "s6.title": "6 · Autonomi",
     "s6.intro":
@@ -242,7 +242,7 @@
     "ast.deficient": "Mangel indikert",
     "ast.notDeficient": "Ingen mangel indikert",
     "ast.unresolved": "Uavklart",
-    "s6.evidence": "Belegg",
+    "s6.evidence": "Evidens",
     "s6.developing": "Er personen fortsatt i ferd med å utvikle den aktuelle kompetansen (et barn, en nybegynner, en voksen som er ny i feltet)?",
     "s6.developingHint":
       "Avhengighet er ikke en mangel. Det som da vurderes, er hvordan autoritet utøves overfor den lærende, og hvilke muligheter den åpner eller lukker etter hvert som kompetansen vokser (§ 6.2).",
@@ -250,13 +250,13 @@
 
     "s7.title": "7 · Manipulasjon",
     "s7.intro":
-      "Manipulasjon som omgår evner endrer en respons uten å ta personens vurdering i bruk. Manipulasjon som engasjerer evner virker gjennom personens resonnering, men begrenser hva den kan ta hensyn til (§ 6.3). Begrenset informasjon alene viser ikke tilsiktet manipulasjon, så belegg for hensikt registreres for seg.",
+      "Manipulasjon som omgår evner endrer en respons uten å ta personens vurdering i bruk. Manipulasjon som engasjerer evner virker gjennom personens resonnering, men begrenser hva den kan ta hensyn til (§ 6.3). Begrenset informasjon alene viser ikke tilsiktet manipulasjon, så evidens for hensikt registreres for seg.",
     "s7.restricted": "Var alternativene eller informasjonen personen hadde tilgang til, begrenset?",
     "s7.bypassing": "Ble responser endret uten at personens vurdering ble tatt i bruk?",
     "s7.engaging": "Virket påvirkningen gjennom personens grundige resonnering om materiale som var blitt begrenset?",
     "s7.engagingHint": "f.eks. kan et KI-system oppmuntre til grundig resonnering samtidig som det systematisk begrenser alternativene.",
-    "s7.intention": "Finnes det belegg for at noen ordnet dette med hensikt?",
-    "s7.intentionEvidence": "Belegg for hensikt (holdes atskilt fra belegget for begrensning)",
+    "s7.intention": "Finnes det evidens for at noen ordnet dette med hensikt?",
+    "s7.intentionEvidence": "Evidens for hensikt (holdes atskilt fra evidensen for begrensning)",
 
     "s8.title": "8 · Holdbarheten i den tilegnede vurderingen",
     "s8.intro":
@@ -292,7 +292,7 @@
     "dir.weakened": "Egen evne svekket",
     "dir.unchanged": "Uendret",
     "dir.unclear": "Uklart",
-    "s9.domainNote": "Belegg",
+    "s9.domainNote": "Evidens",
     "s9.compare": "Arbeid med og uten systemet (valgfritt)",
     "s9.assisted": "Prestasjon med systemet",
     "s9.unassisted": "Prestasjon uten systemet",
@@ -322,7 +322,7 @@
     "curvHint.teleological": "At miljøet ordnes etter optimaliseringsmål som ikke trenger å være personens egne mål (SC § 3.1).",
     "curvHint.opacity":
       "Begrenset innsyn i disse ordningsprosessene (SC § 3.1). Velg «Støttet» når personen ikke kan forstå eller utfordre organiseringen, altså når ugjennomsiktigheten er til stede.",
-    "s10.evidence": "Belegg",
+    "s10.evidence": "Evidens",
     "s10.sigHeading": "Når blir mønsteret betydningsfullt for danning? (SC § 4)",
     "sig.scope": "Omfang: går mønsteret gjennom personens hverdagslige dannende miljøer som helhet?",
     "sig.duration": "Varighet: er eksponeringen vedvarende heller enn episodisk?",
@@ -378,11 +378,11 @@
 
     "frDesc.supported": "Alle fire kjernebetingelsene er støttet. Sier ingenting om hvorvidt danningen er god.",
     "frDesc.emerging": "Minst én betingelse er støttet eller delvis støttet; ingen er motsagt; minst én er åpen.",
-    "frDesc.localAdaptation": "Atferden har endret seg, og belegget motsier evaluerende omstrukturering.",
+    "frDesc.localAdaptation": "Atferden har endret seg, og evidensen motsier evaluerende omstrukturering.",
     "frDesc.notSupported": "Minst én betingelse er motsagt. Fordi betingelsene er sammen konstitutive, kan de andre ikke veie opp.",
     "frDesc.indeterminate": "Ingen betingelse er ennå støttet, heller ikke delvis, og ingen er motsagt.",
     "enDesc.enacted": "Standarden kommer til uttrykk i minst én av persepsjon, overveielse, beslutning, atferd, ukjente tilfeller eller konflikter.",
-    "enDesc.latent": "Det har ennå ikke vært anledning til å handle ut fra standarden. Fravær av utøvelse er ikke belegg mot danning.",
+    "enDesc.latent": "Det har ennå ikke vært anledning til å handle ut fra standarden. Fravær av utøvelse er ikke evidens mot danning.",
     "enDesc.notEnacted": "Alle steder er undersøkt, anledninger oppsto, og standarden kom ikke til uttrykk.",
     "enDesc.unresolved": "Det er ikke registrert nok til å si noe.",
     "owDesc.selfFormation": "Standardene oppfattes som grunner og ville beholde sin autoritet uten ytre forsterkning.",
@@ -393,9 +393,9 @@
       "Minst én tråd viser mangel. Vurderingen er avgrenset: den gjelder i det aktuelle henseendet. Manuskriptets betegnelse er «heteronom i det relevante henseendet» (§ 9).",
     "auDesc.unresolved": "Ingen tråd viser mangel, men minst én er uavklart.",
     "mpDesc.notIndicated": "Ingen begrensning eller omgåelse er registrert.",
-    "mpDesc.influenceOnly": "Begrensning eller omgåelse er registrert, men ikke belegg for hensikt. En mekanisme alene fastslår ingen manipulators hensikt (§ 6.3).",
-    "mpDesc.bypassing": "Responser ble endret uten at vurderingen ble tatt i bruk, og det er registrert belegg for at dette ble ordnet med hensikt.",
-    "mpDesc.engaging": "Resonneringen ble tatt i bruk på materiale som med hensikt var begrenset, med registrert belegg for hensikt.",
+    "mpDesc.influenceOnly": "Begrensning eller omgåelse er registrert, men ikke evidens for hensikt. En mekanisme alene fastslår ingen manipulators hensikt (§ 6.3).",
+    "mpDesc.bypassing": "Responser ble endret uten at vurderingen ble tatt i bruk, og det er registrert evidens for at dette ble ordnet med hensikt.",
+    "mpDesc.engaging": "Resonneringen ble tatt i bruk på materiale som med hensikt var begrenset, med registrert evidens for hensikt.",
     "mpDesc.unresolved": "Spørsmålene er ubesvart.",
     "cvDesc.indicated": "Alle fire betingelsene er støttet. Konjunksjonen rapporteres, ikke en verdi.",
     "cvDesc.notIndicated": "Minst én av de fire betingelsene er motsagt.",
@@ -403,7 +403,7 @@
     "cvDesc.notAssessed": "Det valgfrie laget er ikke brukt.",
 
     "rule.F1": "F1 · Alle fire kjernebetingelsene er støttet (§ 4.2).",
-    "rule.F2": "F2 · Atferden har endret seg, men belegget motsier evaluerende omstrukturering: en lokal atferdstilpasning (§ 3, § 4.2).",
+    "rule.F2": "F2 · Atferden har endret seg, men evidensen motsier evaluerende omstrukturering: en lokal atferdstilpasning (§ 3, § 4.2).",
     "rule.F3": "F3 · Motsagt: {items}. Betingelsene er sammen konstitutive; de andre kan ikke veie opp (§ 4.2).",
     "rule.F4": "F4 · En dannende endring er under utvikling; fortsatt åpent: {items}.",
     "rule.F5": "F5 · Ingen kjernebetingelse er ennå støttet, heller ikke delvis.",
@@ -422,9 +422,9 @@
     "rule.A4":
       "A4 · Utviklingsmessig forbehold: personen er fortsatt i ferd med å utvikle den aktuelle kompetansen. Avhengighet regnes ikke som mangel; spørsmålet er hva utøvelsen av autoritet åpner eller lukker (§ 6.2).",
     "rule.M0": "M0 · Ingen begrensning eller omgåelse er registrert.",
-    "rule.M1": "M1 · Påvirkning er registrert uten belegg for hensikt. En mekanisme alene fastslår ingen manipulators hensikt (§ 6.3).",
-    "rule.M1e": "M1e · Hensikt er hevdet, men feltet for belegg er tomt, så hensikten regnes ikke med.",
-    "rule.M2": "M2 · Responser ble endret uten at vurderingen ble tatt i bruk, med registrert belegg for hensikt (§ 6.3).",
+    "rule.M1": "M1 · Påvirkning er registrert uten evidens for hensikt. En mekanisme alene fastslår ingen manipulators hensikt (§ 6.3).",
+    "rule.M1e": "M1e · Hensikt er hevdet, men feltet for evidens er tomt, så hensikten regnes ikke med.",
+    "rule.M2": "M2 · Responser ble endret uten at vurderingen ble tatt i bruk, med registrert evidens for hensikt (§ 6.3).",
     "rule.M3": "M3 · Resonneringen ble tatt i bruk på materiale som med hensikt var begrenset: skaden ligger i begrensningen, ikke i passivitet (§ 6.3).",
     "rule.M4": "M4 · Om en endring som omgår evner er dannende, avhenger av hva den gjør med den evaluerende organiseringen; en lokal preferanseforskyvning strekker vanligvis ikke til (§ 6.3).",
     "rule.M5": "M5 · Spørsmålene om manipulasjon er ubesvart.",
@@ -457,7 +457,7 @@
     "out.strand": "Avklar tråden «{item}» for autonomi.",
     "out.curvature": "Avklar krumningsbetingelsen: {item}.",
     "out.affectsJudgement": "Påvirker lavere prestasjon uten systemet personens egen vurderingsevne?",
-    "out.baselineKind": "Registrer hva slags belegg som beskriver utgangspunktet.",
+    "out.baselineKind": "Registrer hva slags evidens som beskriver utgangspunktet.",
 
     "ans.yes": "Ja",
     "ans.no": "Nei",
@@ -472,14 +472,14 @@
 
     "compass.heading": "Danningskompass",
     "compass.caption":
-      "Fire perspektiver på én endring, rapportert side om side. Midten viser endringen og domenet. Åpne et perspektiv for å se belegget og de uavklarte spørsmålene. Ingen perspektiver får skår.",
+      "Fire perspektiver på én endring, rapportert side om side. Midten viser endringen og domenet. Åpne et perspektiv for å se evidensen og de uavklarte spørsmålene. Ingen perspektiver får skår.",
     "compass.evaluative": "Evaluerende omorganisering",
     "compass.enactment": "Utøvelse",
     "compass.ownership": "Praktisk eierskap",
     "compass.autonomy": "Autonomi",
-    "compass.open": "Belegg og uavklarte spørsmål",
-    "compass.evidence": "Registrert belegg",
-    "compass.counter": "Registrert motbelegg",
+    "compass.open": "Evidens og uavklarte spørsmål",
+    "compass.evidence": "Registrert evidens",
+    "compass.counter": "Registrert motevidens",
     "compass.questions": "Uavklart",
     "compass.noDomain": "Domene ikke angitt",
     "curvDiag.heading": "Strukturell krumning: konjunksjonen",
@@ -533,10 +533,10 @@
       "Et valgfritt lag fra det andre manuskriptet. Det beskriver et miljø, ikke en person, og rapporteres som en konjunksjon av fire betingelser sammen med de tre betingelsene for betydning. Ingen krumningsverdi beregnes. Den teologiske tolkningen er valgfri, rapporteres som brukerens tekst og måler aldri helliggjørelse, hellighet, synd eller guddommelig nåde.",
     "about.long": "Bruk over tid",
     "about.longText":
-      "Foreslåtte tidspunkter er utgangspunkt, 2 uker, 1 måned, 3 måneder, 6 måneder og 12 måneder; andre betegnelser kan brukes. Sammenfall i tid regnes ikke som belegg for årsakssammenheng.",
+      "Foreslåtte tidspunkter er utgangspunkt, 2 uker, 1 måned, 3 måneder, 6 måneder og 12 måneder; andre betegnelser kan brukes. Sammenfall i tid regnes ikke som evidens for årsakssammenheng.",
     "about.not": "Hva verktøyet ikke gjør",
     "about.notText":
-      "Det tester, diagnostiserer eller skårer ikke. Det verifiserer ikke belegget som skrives inn. Det slutter ikke tilsiktet manipulasjon ut fra begrenset informasjon. Det slutter ikke årsakssammenheng ut fra sammenfall i tid. Det vurderer ikke personens verdi.",
+      "Det tester, diagnostiserer eller skårer ikke. Det verifiserer ikke evidensen som skrives inn. Det slutter ikke tilsiktet manipulasjon ut fra begrenset informasjon. Det slutter ikke årsakssammenheng ut fra sammenfall i tid. Det vurderer ikke personens verdi.",
     "about.examples": "Eksempler",
     "about.examplesText":
       "Historietimen, i tre varianter, følger manuskriptet. De fem andre tilfellene er skrevet for programmet for å vise hvordan dimensjonene kan skille lag; tilfelle 5 viser KI-dialog som styrker en forskers egne evner. De er illustrerende og ikke validert.",
