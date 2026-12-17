@@ -192,6 +192,8 @@ The other module's classification is recomputed and shown for reference, but nev
 
 ## Implementation choices
 
+**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers the choices as listed here. It does not settle the two points under "Points for the author's decision", or the readings marked [CHECK].
+
 - **IC6-1** Unit: one proposed use per item; several items per record file.
 - **IC6-2** Rival credibility requires all three criteria in B; an explicit *no* to relevance or decision impact makes the rival not decision-relevant.
 - **IC6-3** The user chooses the comparison mode (numeric or qualitative) for each rival, so the two cannot conflict.
