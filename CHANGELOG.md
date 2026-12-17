@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Module 07, Norwegian interface: 24 corrections approved by the author. *Indicated* is now *indikert*, not *påvist*, which overstated it. *Achievement* is no longer rendered *prestasjon*, which the module reserves for performance. The definition of formation simpliciter reads more clearly. Also: *hen* for singular *they*, *Ikke gjort til egen*, *under utvikling* and *retrospektiv*.
 - Recorded the author's decision to keep the label *Conceptual prototype* for Modules 08 and 09 (docs/TESTLOG-08-09.md, VALIDATION.md).
 - Module 07: the structural-curvature manuscript is now cited by its title, *Mediated Formation and the Conditions of Transformation in Predictive Environments*, taken from the first line of the manuscript file and confirmed by the author. It is cited in English in both languages, as the title exists only in English (README, CITATION.cff, AUTHORSHIP.md, METHODOLOGY-07.md, interface).
 - Module 07, Norwegian interface: *formation* is now rendered *danning* rather than *formasjon* (Danningskompass, selvdanning, utøvd danning), and *formative* as *dannende* (Dannende miljø, Dannende endring i emning), as the author decided.
