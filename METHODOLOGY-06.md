@@ -164,7 +164,7 @@ The notes say when the target was not met, when the outcome was not independentl
 
 ## Demonstrations
 
-Examples are written from M. Fields that M leaves open stay open. Where the example adds a reading, it is marked **[CHECK]** in the record itself.
+Examples are written from M. Fields that M leaves open stay open. Where the example adds a reading, it is marked in the record itself.
 
 | Example | Source in M | Mechanism | Expected findings |
 |---|---|---|---|
@@ -175,7 +175,7 @@ Examples are written from M. Fields that M leaves open stay open. Where the exam
 | Urban canopy | §6.3 (pp. 15–16) | **Aggregation**: 680 against 520 child-minutes with identical totals | Equivalence; the council cites the totals and ends mapping, so institutional self-confirmation |
 | Six illustrative extensions | Named in B and I; texts written for the software; unvalidated | — | Indeterminate |
 
-Readings added by the developer **[CHECK]**:
+Readings added by the developer, **confirmed by the author on 17 December 2026**:
 
 - The claimed strength *slight* in the equal-predictions, protected-areas and urban-canopy examples. M reports that each authority cites the success; it does not grade the claim.
 - *Substantial* for H₃ in §4.4.
@@ -216,7 +216,7 @@ The other module's classification is recomputed and shown for reference, but nev
 
 ## Implementation choices
 
-**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers IC6-1 to IC6-16 as listed here. IC6-17 and IC6-18 were added later and approved by the author on 17 December 2026. The approval does not settle the remaining point under "Points for the author's decision", or the readings marked [CHECK].
+**The author approved IC6-1 to IC6-16 on 17 December 2026.** The approval covers IC6-1 to IC6-16 as listed here. IC6-17 and IC6-18 were added later and approved by the author on 17 December 2026. The two points under "Points for the author's decision" and the readings in the examples were decided separately, also on 17 December 2026.
 
 - **IC6-1** Unit: one proposed use per item; several items per record file.
 - **IC6-2** Rival credibility requires all three criteria in B; an explicit *no* to relevance or decision impact makes the rival not decision-relevant.
