@@ -10,7 +10,7 @@ Date: 17 December 2026. Tests were run by Claude (Anthropic), an AI system, in t
 |---|---|---|
 | `tests/genealogy.test.mjs` (Module 08) | 18 | pass |
 | `tests/peerreview.test.mjs` (Module 09) | 18 | pass |
-| Whole suite (Modules 04–09) | 117 | pass |
+| Whole suite (Modules 04–09) | 120 (117 when Modules 08 and 09 were added; three Module 06 tests added since) | pass |
 
 The tests cover the following.
 
