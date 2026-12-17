@@ -12,7 +12,7 @@ Source codes:
 - **M** — Elden, Å. *What Is Formation? Toward a Philosophical Account of Human Formation.* Manuscript, supplied on 17 December 2026 as `04_JOPE_Clean.docx`. The theory used is in §4, §4.1, §4.2, §5, §6 and §7, and the definitions in §9. The file has no page numbers, so references are to sections. Venue and status **[CHECK]**: the file name suggests a submission to the *Journal of Philosophy of Education*; the developer has not assumed this.
 - **SC** — Elden, Å. Manuscript on structural curvature and Christian formation, supplied on 17 December 2026 as `ST_R3_Editor_Proofed1.docx`. **Title [CHECK]:** the extracted text begins at the abstract and the file metadata carry no title. Used: abstract, §1, §3.1, §3.2, §4, and §§5–9 for the optional theological layer.
 - **I** — the author's development instructions for Module 07 in the conversation of 17 December 2026.
-- **IC7-n** — an implementation choice, listed at the end for the author's review.
+- **IC7-n** — an implementation choice, listed at the end; the author approved IC7-1 to IC7-13 on 17 December 2026.
 
 ## Theoretical commitments carried into the software
 
@@ -194,7 +194,9 @@ One import button accepts a record from Module 04, 05 or 06. Each item becomes t
 
 Only this context is carried over, with a link to the source record. Every judgement starts empty and nothing is classified from the other module's results (I: "keeping assessments independent"). Module 07 does not load the other modules' code.
 
-## Implementation choices for the author's review
+## Implementation choices
+
+**The author approved IC7-1 to IC7-13 on 17 December 2026.** The approval covers the choices listed here. The status chosen for each condition in the history-lesson example is a separate reading, still marked for the author's review.
 
 - **IC7-1 · Unit.** One assessment is one change, in one domain, at one point in time. Several assessments of one change share a series name.
 - **IC7-2 · "Formation not supported".** Not in I's list. Added because a contradicted condition makes formation simpliciter fail by M §4.2, and *Indeterminate* would misdescribe that.
