@@ -152,7 +152,7 @@
     "route.counterfactual": "Causal interventions or counterfactual tests the bearer can design that decide the case",
     "route.calibratedExpertise": "Calibrated domain expertise that places the bearer on the deciding axis",
     "s5.trackRecordNote":
-      "Validation against outcomes, independent replication or a second agreeing system establish that determinations tend to be right. They reach reliability, not the grounds (§4, pp. 14–15). Record them under warranted reliance below.",
+      "Validation against outcomes, a second system that agrees with the first, or independent replication add reliability. They do not reach the grounds, and they defeat a failure of reach only if reliability is what answering requires (§4, pp. 14–15). Record them under warranted reliance below.",
     "s5.reliance": "Does the institution answer by defending warranted reliance on the system: its validation, safeguards, domain of use and the power to revise?",
     "s5.relianceHint": "The article leaves open whether warranted reliance suffices for answering on the merits (§5, §6.3, §8.3).",
 
@@ -192,7 +192,7 @@
 
     "rule.A0": "The class of decisions must be named before the institutional route can be assessed. Non-constitution is relative to a decision domain (§2).",
     "rule.A1":
-      "No site is placed to weigh the system's grounds against the evidence of the case, and no authorised team can reconstruct, evaluate, hear counterevidence and modify the decision. The threshold for non-constitution is crossed (§3, p. 10).",
+      "No site is placed to weigh the system's grounds against the evidence of the case, and no authorised team can reconstruct the rationale through records, evaluate its relevance to the case, hear counterevidence and modify the decision. The threshold for non-constitution is crossed (§3, p. 10).",
     "rule.A1c": "Displaced conditions recorded: {items}. No single indicator is decisive; their convergence supports the diagnosis (§3, p. 9).",
     "rule.A2": "Whether any site is placed to weigh the grounds has not been established, so the threshold cannot be assessed.",
     "rule.A3": "A site is placed to weigh the grounds supplied by the system against the evidence of the case (§3, p. 10).",
@@ -224,7 +224,7 @@
     "out.bearer": "Name who is supposed to answer for these determinations.",
     "out.condition": "Establish the status of this condition: {condition}.",
     "out.site": "Establish whether some site is placed to weigh the system's grounds against the evidence of the case.",
-    "out.reconstruct": "Establish whether an authorised team can reconstruct, evaluate, hear counterevidence and modify the decision.",
+    "out.reconstruct": "Establish whether an authorised team can reconstruct the rationale through records, evaluate its relevance to the case, hear counterevidence and modify the decision.",
     "out.assessReach": "Decide whether to examine the cognitive route for a particular determination.",
     "out.determination": "Describe the particular determination.",
     "out.decomposable": "Establish whether the grounds decompose into separately assessable contributions.",
@@ -238,7 +238,7 @@
       "Restore the impaired or displaced practices before relying on the domain's outputs, using the requirements of §8.1. The article treats this as impaired agency, which is repairable by the same institutional means.",
     "resp.possible":
       "Constraint rather than repair (§8.2): a system-internal locus (conditional on the system having the relevant structure), an inter-agent locus (only if the added agent reaches the deciding axis), and a coupling-internal locus (restricting the domain of use, advisory use, reversibility, escalation, discretion before legal effect). Where none suffices, the scope condition applies: exclude the system from that class of decisions.",
-    "resp.supported": "No reconstruction is indicated for this domain. The article's priority still holds: keep the conditions under which the bearer is constituted (§8.3).",
+    "resp.supported": "No reconstruction is indicated for this domain. Constituting answerable agency remains the first requirement, so the conditions under which the bearer is constituted must be maintained (§8.3).",
 
     "field.decisionClass": "class of decisions",
 

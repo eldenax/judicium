@@ -157,7 +157,7 @@
     "route.counterfactual": "Kausale inngrep eller kontrafaktiske tester bæreren kan utforme, og som avgjør saken",
     "route.calibratedExpertise": "Kalibrert fagkunnskap som plasserer bæreren på den avgjørende aksen",
     "s5.trackRecordNote":
-      "Validering mot utfall, uavhengig replikasjon eller et annet system som kommer til samme resultat, viser at avgjørelsene pleier å være riktige. De når påliteligheten, ikke grunnene (§4, s. 14–15). Registrer dem under berettiget tillit nedenfor.",
+      "Validering mot utfall, et annet system som kommer til samme resultat, eller uavhengig replikasjon gir økt pålitelighet. De når ikke grunnene, og de avkrefter en diagnose om svikt i rekkevidden bare hvis pålitelighet er det som kreves for å svare (§4, s. 14–15). Registrer dem under berettiget tillit nedenfor.",
     "s5.reliance": "Svarer institusjonen ved å forsvare en berettiget tillit til systemet: valideringen, sikringstiltakene, bruksområdet og makten til å endre?",
     "s5.relianceHint": "Artikkelen lar det stå åpent om berettiget tillit er nok til å svare for selve saken (§5, §6.3, §8.3).",
 
@@ -197,7 +197,7 @@
 
     "rule.A0": "Klassen av beslutninger må angis før den institusjonelle veien kan vurderes. Manglende konstitusjon gjelder et bestemt beslutningsområde (§2).",
     "rule.A1":
-      "Ikke noe sted er satt til å veie systemets grunner mot opplysningene i saken, og ingen autorisert gruppe kan rekonstruere, vurdere, høre motevidens og endre avgjørelsen. Terskelen for manglende konstitusjon er krysset (§3, s. 10).",
+      "Ikke noe sted er satt til å veie systemets grunner mot opplysningene i saken, og ingen autorisert gruppe kan rekonstruere begrunnelsen ut fra dokumentasjonen, vurdere hvor relevant den er for saken, høre motevidens og endre avgjørelsen. Terskelen for manglende konstitusjon er krysset (§3, s. 10).",
     "rule.A1c": "Fortrengte vilkår: {items}. Ingen enkeltindikator er avgjørende; at de peker samme vei, støtter diagnosen (§3, s. 9).",
     "rule.A2": "Det er ikke fastslått om noe sted er satt til å veie grunnene, så terskelen kan ikke vurderes.",
     "rule.A3": "Et sted er satt til å veie grunnene systemet leverer, mot opplysningene i saken (§3, s. 10).",
@@ -229,7 +229,7 @@
     "out.bearer": "Angi hvem som skal svare for disse avgjørelsene.",
     "out.condition": "Fastslå statusen for dette vilkåret: {condition}.",
     "out.site": "Fastslå om noe sted er satt til å veie systemets grunner mot opplysningene i saken.",
-    "out.reconstruct": "Fastslå om en autorisert gruppe kan rekonstruere, vurdere, høre motevidens og endre avgjørelsen.",
+    "out.reconstruct": "Fastslå om en autorisert gruppe kan rekonstruere begrunnelsen ut fra dokumentasjonen, vurdere hvor relevant den er for saken, høre motevidens og endre avgjørelsen.",
     "out.assessReach": "Avgjør om den kognitive veien skal undersøkes for en bestemt avgjørelse.",
     "out.determination": "Beskriv den bestemte avgjørelsen.",
     "out.decomposable": "Fastslå om grunnene kan deles opp i bidrag som kan vurderes hver for seg.",
@@ -243,7 +243,7 @@
       "Gjenopprett de svekkede eller fortrengte praksisene før man bygger på resultatene i dette området, etter kravene i §8.1. Artikkelen behandler dette som svekket handleevne, som kan repareres med de samme institusjonelle midlene.",
     "resp.possible":
       "Begrensning snarere enn reparasjon (§8.2): et sted inne i systemet (betinget av at systemet har den relevante strukturen), et sted hos en annen aktør (bare hvis den nye aktøren når den avgjørende aksen) og et sted i koblingen mellom systemets resultat og institusjonens myndighet (begrenset bruksområde, rådgivende bruk, reversibilitet, eskalering, skjønn før rettsvirkning inntrer). Der ingen av disse er nok, gjelder virkeområdevilkåret: Systemet holdes utenfor den klassen av beslutninger.",
-    "resp.supported": "Ingenting tyder på at gjenoppbygging trengs for dette området. Artikkelens prioritering gjelder fortsatt: Ta vare på vilkårene som konstituerer bæreren (§8.3).",
+    "resp.supported": "Ingenting tyder på at gjenoppbygging trengs for dette området. Å konstituere svarende handleevne er fortsatt det første kravet, så vilkårene som konstituerer bæreren, må opprettholdes (§8.3).",
 
     "field.decisionClass": "klasse av beslutninger",
 
