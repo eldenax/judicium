@@ -1,6 +1,6 @@
 # Methodology · Module 03 · Editor Compass
 
-This document maps every field and check in Module 03 to its source. Every choice the source does not make is listed at the end as an implementation choice, IC3-1 to IC3-16. **None has been approved yet.**
+This document maps every field and check in Module 03 to its source. Every choice the source does not make is listed at the end as an implementation choice, IC3-1 to IC3-16; the author approved them on 17 December 2026.
 
 ## Source
 
@@ -68,7 +68,7 @@ Open questions list empty fields (IC3-13). The live panel shows the four capacit
 
 Module 09 writes a `judicium-transfer` file for objections marked as an authorship question (`to: "authorship-answerability"`, METHODOLOGY-09.md). Module 03 reads it and lists the items. The editor chooses one. Its passage (or claim, if there is no passage), location, claim, objection and grounds fill Stage 1, and a confidential note fills the confidential field if it was included. Nothing is inferred about the capacities, the stopping condition or the decision (IC3-15).
 
-## Implementation choices (awaiting the author's approval)
+## Implementation choices (approved by the author, 17 December 2026)
 
 - **IC3-1 · One objection per worksheet.** M9 discusses one material objection at a time. A manuscript with several objections needs one worksheet per objection.
 - **IC3-2 · Stage order.** The stages are: the sentence, the stopping condition, the capacities, the reach, closure, attribution. M9 §5 lists "name the disputed sentence, record what the exchange shows and specify what would settle the objection" in a different order. Here the stopping condition is placed with the objection, as in M9 §2, before the record of the exchange. M9 does not say in which order the editor should fill them in.
@@ -81,8 +81,8 @@ Module 09 writes a `judicium-transfer` file for objections marked as an authorsh
 - **IC3-9 · D4.** M9 §5 (*The cost of one more question*) contrasts a further question that "names a fact that could alter the verdict" with one that has "no principled endpoint". Here that contrast becomes a check on keeping the objection open.
 - **IC3-10 · D5.** The question asks whether keeping the objection open rests on how the reply was produced. If the answer is yes, D5 points the editor to the attribution stage. It does not block the decision. M9 says such an inquiry has its own evidential burden and that persistence on that ground has no principled endpoint; it does not forbid the inquiry.
 - **IC3-11 · The letter is the editor's.** The software does not draft a decision letter. M9's four-sentence example is quoted under *About* to show the form, with a note that it is not wording to reuse.
-- **IC3-12 · D8.** Any decision without a stopping condition is flagged, including a withdrawal. M9 ties the stopping condition to conditions of publication.
-- **IC3-13 · Open questions.** Every field is listed when empty, except the grounds, the claim, the further issue, notes and the reopening field.
+- **IC3-12 · D8.** Any decision without a stopping condition is flagged, including a withdrawal. M9 ties the stopping condition to conditions of publication. Only evidence or a narrowing counts as a stopping condition here: a decision that names only the further issue under review is still flagged.
+- **IC3-13 · Open questions.** The list names only these gaps: the sentence and where it stands; the objection, its status and what the authors undertake; a stopping condition (evidence or narrowing); each capacity; at least one use, and for each use whether it depends on the premise and, if it does, its state after revision; the decision, and the letter once a decision is recorded; whether the authors were invited to explain a recorded discrepancy; and who prepared the assessments. Other fields are never listed when empty. The warrant fields are covered by W1 for a condition of publication, and the fact for an open objection by D4.
 - **IC3-14 · Confidential note.** A free-text field for the editorial file. It is printed in the report under its own heading, with a warning to check before sharing. M9 does not mention it; Module 09's transfer carries one.
 - **IC3-15 · Reading the Module 09 transfer.** Module 09 marks an objection for Module 03 as an *authorship question*. This module puts the item into Stage 1, the disputed sentence, not Stage 6, attribution. The objection may concern attribution rather than the sentence; the editor should then move the content to Stage 6 by hand. The module also accepts `to: "editor-compass"`.
 - **IC3-16 · Example.** The worked example follows M9's invented committee study. It is the "second exchange" of §4, where a reply clarifies the methods but leaves "suppressed" in the abstract. The sentence, the stopping condition, the uses and the decision letter quote M9. The capacity entries, locations and editorial fields are invented for the example.
