@@ -39,7 +39,7 @@ Source codes:
 ## Terminology
 
 - **"Autonomy-compromising" and "heteronomous."** M §1 and §9 use *autonomy-conducive* and *heteronomous* ("give grounds for judging it heteronomous in the relevant respect"). I uses *autonomy-compromising formation*. The interface uses I's label and, in the class description, quotes M's term. **The author confirmed I's label on 17 December 2026.**
-- **"Danning" in Norwegian. Decided by the author on 17 December 2026:** the Norwegian interface renders *formation* as *danning* (and *self-formation* as *selvdanning*). M §1 distinguishes *formation* from *Bildung*. The English wording governs, so that distinction is carried by the English text and the definition. The earlier working translation used *formasjon*.
+- **"Danning" in Norwegian. Decided by the author on 17 December 2026:** the Norwegian interface renders *formation* as *danning* (and *self-formation* as *selvdanning*), and *formative* as *dannende*. One sentence is reworded rather than translated word for word: rule G1 says *en forringelse av danningen* ("a deterioration of formation") instead of *dannende forringelse*. M §1 distinguishes *formation* from *Bildung*. The English wording governs, so that distinction is carried by the English text and the definition. The earlier working translation used *formasjon*.
 - **Definition in Norwegian.** The definition is quoted verbatim in English; the Norwegian interface shows a working translation. The English wording governs.
 
 ## Stages and questions

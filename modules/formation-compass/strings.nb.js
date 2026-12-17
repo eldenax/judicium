@@ -1,5 +1,5 @@
 /* JUDICIUM · Module 07 · Norwegian Bokmål strings. Machine-assisted translation; to be reviewed by the author.
-   "formation" is rendered as "danning", as the author decided on 17 December 2026. */
+   "formation" is rendered as "danning" and "formative" as "dannende", as the author decided on 17 December 2026. */
 (function (root) {
   "use strict";
   root.JUDICIUM.i18n.register("nb", {
@@ -97,7 +97,7 @@
     "wave.m12": "12 måneder",
     "wave.custom": "Annet",
 
-    "s1.title": "1 · Formativt miljø",
+    "s1.title": "1 · Dannende miljø",
     "s1.intro":
       "Beskriv praksisen hvis virkninger du undersøker, og domenet der en endring kan ha skjedd. Hver betingelse vurderes innenfor et bestemt domene (§ 9).",
     "s1.types": "Type miljø",
@@ -234,7 +234,7 @@
     "strand.external": "Ytre",
     "strand.competence": "Kompetansebasert",
     "strandQ.procedural": "Ble alternativer skjult, relevant informasjon holdt tilbake eller refleksjon systematisk motarbeidet?",
-    "strandQ.external": "Har personen realistiske muligheter til å stille spørsmål ved, revidere eller tre ut av den formative ordningen?",
+    "strandQ.external": "Har personen realistiske muligheter til å stille spørsmål ved, revidere eller tre ut av den dannende ordningen?",
     "strandQ.competence": "Har prosessen svekket berettiget tillit til personens egen evaluerende autoritet?",
     "strandHint.procedural": "Kunne personen ha sluttet seg reflektert til prosessen om hen hadde vært i stand til å undersøke den? (Christman, § 6.1)",
     "strandHint.external": "Uansett personens tilslutning: stenger miljøet for realistisk revisjon? (Oshana, § 6.1)",
@@ -324,7 +324,7 @@
       "Begrenset innsyn i disse ordningsprosessene (SC § 3.1). Velg «Støttet» når personen ikke kan forstå eller utfordre organiseringen, altså når ugjennomsiktigheten er til stede.",
     "s10.evidence": "Belegg",
     "s10.sigHeading": "Når blir mønsteret betydningsfullt for danning? (SC § 4)",
-    "sig.scope": "Omfang: går mønsteret gjennom personens hverdagslige formative miljøer som helhet?",
+    "sig.scope": "Omfang: går mønsteret gjennom personens hverdagslige dannende miljøer som helhet?",
     "sig.duration": "Varighet: er eksponeringen vedvarende heller enn episodisk?",
     "sig.displacement": "Fortrengning: har slike miljøer blitt de primære og fortrengt fellesskapsmessige, liturgiske eller institusjonelle alternativer?",
     "s10.facHeading": "Legger miljøet også til rette for …",
@@ -351,7 +351,7 @@
     "dim.curvature": "Strukturell krumning",
     "dim.adequacy": "Holdbarheten i den tilegnede vurderingen",
     "fr.supported": "Danning støttet",
-    "fr.emerging": "Formativ endring i emning",
+    "fr.emerging": "Dannende endring i emning",
     "fr.localAdaptation": "Lokal atferdstilpasning",
     "fr.notSupported": "Danning ikke støttet",
     "fr.indeterminate": "Ubestemt",
@@ -405,7 +405,7 @@
     "rule.F1": "F1 · Alle fire kjernebetingelsene er støttet (§ 4.2).",
     "rule.F2": "F2 · Atferden har endret seg, men belegget motsier evaluerende omstrukturering: en lokal atferdstilpasning (§ 3, § 4.2).",
     "rule.F3": "F3 · Motsagt: {items}. Betingelsene er sammen konstitutive; de andre kan ikke veie opp (§ 4.2).",
-    "rule.F4": "F4 · En formativ endring er i emning; fortsatt åpent: {items}.",
+    "rule.F4": "F4 · En dannende endring er i emning; fortsatt åpent: {items}.",
     "rule.F5": "F5 · Ingen kjernebetingelse er ennå støttet, heller ikke delvis.",
     "rule.E1": "E1 · Kommer til uttrykk i: {items} (§ 5.1).",
     "rule.E2": "E2 · Det har ikke vært anledning til utøvelse. Danningen kan være latent (§ 5.1).",
@@ -426,7 +426,7 @@
     "rule.M1e": "M1e · Hensikt er hevdet, men feltet for belegg er tomt, så det brukes ikke.",
     "rule.M2": "M2 · Responser ble endret uten at vurderingen ble tatt i bruk, med registrert belegg for hensikt (§ 6.3).",
     "rule.M3": "M3 · Resonneringen ble tatt i bruk på materiale som med hensikt var begrenset: skaden ligger i begrensningen, ikke i passivitet (§ 6.3).",
-    "rule.M4": "M4 · Om en endring som omgår evner er formativ, avhenger av hva den gjør med den evaluerende organiseringen; en lokal preferanseforskyvning strekker vanligvis ikke til (§ 6.3).",
+    "rule.M4": "M4 · Om en endring som omgår evner er dannende, avhenger av hva den gjør med den evaluerende organiseringen; en lokal preferanseforskyvning strekker vanligvis ikke til (§ 6.3).",
     "rule.M5": "M5 · Spørsmålene om manipulasjon er ubesvart.",
     "rule.K0": "K0 · Laget for strukturell krumning er ikke brukt.",
     "rule.K1": "K1 · Alle fire betingelsene for strukturell krumning er støttet (SC § 3.1).",
@@ -441,11 +441,11 @@
       "X2 · Selvdanning foreligger sammen med svekket autonomi. Oppriktighet gir ikke svar på om personen hadde en rimelig mulighet til å oppdage hva som talte mot standarden (§ 5.2, § 8.1).",
     "rule.X3": "X3 · Utøvelse og eierskap gjelder hva som blir av en tilegnet struktur; selve danningen er ikke fastslått her (§ 5).",
     "rule.X4": "X4 · Holdbarheten i vurderingen er registrert som brukerens vurdering, atskilt fra alle klassifikasjonene ovenfor (§ 6).",
-    "rule.X5": "X5 · En formativ endring er registrert sammen med en vurdering som ikke er holdbar. Å identifisere danning gir ingen pedagogisk verdi; dybden i en forvandling kan anerkjennes samtidig som resultatet bedømmes som galt (§ 1, § 7).",
-    "rule.P1": "P1 · Prestasjonen er svakere, mens formativ endring er støttet eller i emning. Danning er ikke prestasjon.",
-    "rule.P2": "P2 · Prestasjonen er bedre, mens formative evner er svekket eller ikke fastslått{items}. Bedre prestasjon er ikke danning.",
+    "rule.X5": "X5 · En dannende endring er registrert sammen med en vurdering som ikke er holdbar. Å identifisere danning gir ingen pedagogisk verdi; dybden i en forvandling kan anerkjennes samtidig som resultatet bedømmes som galt (§ 1, § 7).",
+    "rule.P1": "P1 · Prestasjonen er svakere, mens dannende endring er støttet eller i emning. Danning er ikke prestasjon.",
+    "rule.P2": "P2 · Prestasjonen er bedre, mens dannende evner er svekket eller ikke fastslått{items}. Bedre prestasjon er ikke danning.",
     "rule.G1":
-      "G1 · Prestasjonen uten systemet er lavere. Det regnes ikke i seg selv som formativ forringelse: det kan skyldes mindre øvelse i en rutineferdighet heller enn en endring i dømmekraften.",
+      "G1 · Prestasjonen uten systemet er lavere. Det regnes ikke i seg selv som en forringelse av danningen: det kan skyldes mindre øvelse i en rutineferdighet heller enn en endring i dømmekraften.",
     "rule.G2": "G2 · Egen evne svekket i: {items}.",
     "rule.G3": "G3 · Egen evne styrket i: {items}. Mediering kan være konstruktiv.",
     "out.condition": "Vurder {item}.",
@@ -520,13 +520,13 @@
     "about.source": "Kilder",
     "about.dims": "Fire dimensjoner som aldri slås sammen",
     "about.dimsText":
-      "Danning simpliciter spør om en endring er formativ. Utøvelse og selvdanning spør hva som blir av den. Autonomi spør om vilkårene den ble tilegnet under, og om hvilken stilling personen nå har til å vurdere den. Svarene kan bli forskjellige: danning kan være varig, integrert, generativ og oppriktig tilsluttet samtidig som autonomien har alvorlige mangler (§ 5, § 8.1).",
+      "Danning simpliciter spør om en endring er dannende. Utøvelse og selvdanning spør hva som blir av den. Autonomi spør om vilkårene den ble tilegnet under, og om hvilken stilling personen nå har til å vurdere den. Svarene kan bli forskjellige: danning kan være varig, integrert, generativ og oppriktig tilsluttet samtidig som autonomien har alvorlige mangler (§ 5, § 8.1).",
     "about.worth": "Danning og ønskelig danning",
     "about.worthText":
-      "Å identifisere en formativ endring er noe annet enn å bedømme dens verdi. Fargene i verktøyet følger dette skillet: funn om danning, utøvelse og eierskap vises i en nøytral farge, fordi en formativ endring kan være en som de som underviste har grunn til å beklage (§ 1). Bare autonomi og manipulasjon, som er normative funn, bruker varselfargene. Holdbarheten i den tilegnede vurderingen er brukerens vurdering.",
+      "Å identifisere en dannende endring er noe annet enn å bedømme dens verdi. Fargene i verktøyet følger dette skillet: funn om danning, utøvelse og eierskap vises i en nøytral farge, fordi en dannende endring kan være en som de som underviste har grunn til å beklage (§ 1). Bare autonomi og manipulasjon, som er normative funn, bruker varselfargene. Holdbarheten i den tilegnede vurderingen er brukerens vurdering.",
     "about.perf": "Danning og prestasjon",
     "about.perfText":
-      "Prestasjon registreres for seg. Verktøyet markerer danning sammen med svakere prestasjon (P1), og bedre prestasjon sammen med svekkede eller ikke fastslåtte formative evner (P2). Lavere prestasjon uten et KI-system regnes ikke i seg selv som forringelse (G1).",
+      "Prestasjon registreres for seg. Verktøyet markerer danning sammen med svakere prestasjon (P1), og bedre prestasjon sammen med svekkede eller ikke fastslåtte dannende evner (P2). Lavere prestasjon uten et KI-system regnes ikke i seg selv som forringelse (G1).",
     "about.classes": "Klassifikasjoner",
     "about.curv": "Strukturell krumning",
     "about.curvText":
