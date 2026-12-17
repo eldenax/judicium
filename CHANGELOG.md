@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Recorded the author's approval of Module 04 implementation choices IC-1 to IC-12 (METHODOLOGY.md, AUTHORSHIP.md). Every implementation choice in Modules 04 to 09 is now approved. The Norwegian text in all six modules still awaits review.
 - Recorded the author's approval of Module 07 implementation choices IC7-1 to IC7-13 (METHODOLOGY-07.md, AUTHORSHIP.md).
 - Recorded the author's approval of Module 08 implementation choices IC8-1 to IC8-16 (METHODOLOGY-08.md, AUTHORSHIP.md). The module remains a conceptual prototype.
 - Recorded the author's approval of Module 09 implementation choices IC9-1 to IC9-18 (METHODOLOGY-09.md, AUTHORSHIP.md). The module remains a conceptual prototype.

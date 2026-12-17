@@ -8,7 +8,7 @@ This document maps every assessment question, decision rule and classification i
 |---|---|
 | **M** | Elden, Å. (2026). *The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance*. Research manuscript (submission draft, 16 November 2026). Section numbers (§) refer to this manuscript. |
 | **I** | Åke Elden, *JUDICIUM – Development instructions*, given to the developer on 17 December 2026. These instructions set out the seven-stage workflow, the six proposed classifications, the integrity statement and the architecture as an operationalisation of M. |
-| **IC** | Implementation choice made during development and not stated in M or I. Each one is listed in the table at the end of this document for the author's review. |
+| **IC** | Implementation choice made during development and not stated in M or I. Each one is listed in the table at the end of this document; the author approved IC-1 to IC-12 on 17 December 2026. |
 
 The checker quotes M only where the text appears in the manuscript. The principle is reproduced verbatim from M §4.
 
@@ -205,7 +205,9 @@ Exported JSON keeps the user's data in `data` and the software's output in `deri
 - **Public-benefit eligibility.** This follows M §5.1 and §7 (hypothetical in M). It has five variants: approval-centred (unsupported), restricted deployment (acknowledged uncertainty), nonbinding issue spotting (narrowed), commissioned evaluation (extended) and routine reuse within scope (maintained). Text taken from M is close to M's wording. Details that M leaves open are marked *[illustrative]* in the example text: the name of the decision owner, the length of the monitoring period and the judgment on institutional setting.
 - **Academic research, healthcare, education, organisational governance.** These are illustrative applications written for the software (I §5). They are not drawn from M and do not describe real cases.
 
-## Implementation choices for the author's review
+## Implementation choices
+
+**The author approved IC-1 to IC-12 on 17 December 2026.** Approving IC-12 approves how the translation is labelled. The Norwegian text itself still awaits the author's review.
 
 | ID | Choice | Why |
 |---|---|---|
