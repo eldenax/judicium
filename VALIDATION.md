@@ -1,6 +1,6 @@
 # Validation
 
-**Status of Modules 04, 05, 06 and 07: functional research prototype — empirical validation pending. Modules 08 and 09: conceptual prototype (label kept by the author's decision of 17 December 2026). Modules 01 and 02: conceptual prototype.**
+**Status of Modules 04, 05, 06 and 07: functional research prototype — empirical validation pending. Modules 08 and 09: conceptual prototype (label kept by the author's decision of 17 December 2026). Modules 01, 02 and 03: conceptual prototype.**
 
 This document separates what has been checked from what has not.
 
@@ -60,6 +60,12 @@ Not checked: whether the worksheet helps users state sharper theses or find unsu
 Checked: automated tests (`tests/aiusecompass.test.mjs`) that read the published texts (`docs/sources/ai-use-compass-texts.md`) and confirm that every log and declaration sentence, in English, Norwegian and Swedish and in every format, matches them word for word; that the quadrants, reflection lenses and warnings match; that each published norm converts to the level containing it; that no level, norm or generated sentence contains a number; the warning and nudge conditions; the open questions; and an export–import round trip. Browser checks of both languages, both examples and the report.
 
 Not checked: whether users place the same use at the same level; whether named levels lead to different placements than the published sliders; whether the log and declaration are accepted by journals. A first study could ask users to place the same described uses with both versions and compare.
+
+## Module 03
+
+Checked: automated tests (`tests/editorcompass.test.mjs`) of every check (W1, W2, S1, C1, C2, D1–D8, A1), the open questions, the absence of any total or combined rating of the capacities, the example, the transfer from Module 09 and an export–import round trip. Browser checks of both languages, the example, a change of decision, a two-item transfer import and the report.
+
+Not checked: whether editors using the worksheet state stopping conditions that authors can act on; whether two editors reading the same exchange record the same capacities as evident. A first study could give several editors the same invented exchange and compare their records and letters.
 
 ## Module 08
 

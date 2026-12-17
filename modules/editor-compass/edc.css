@@ -1,0 +1,11 @@
+/* JUDICIUM · Module 03 · Editor Compass: capacity cards side by side, transfer chooser, quoted letter. */
+.edc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+.edc-caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.6rem; }
+.edc-cap { margin: 0; }
+.edc-capsum { list-style: none; padding: 0; margin: 0.2rem 0 0.6rem; font-size: 0.88rem; }
+.edc-capsum li { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; padding: 0.1rem 0; }
+.edc-items { list-style: none; padding: 0; margin: 0.3rem 0; }
+.edc-items li { display: flex; justify-content: space-between; gap: 0.6rem; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid var(--rule); }
+.edc-quote { margin: 0.3rem 0; padding: 0.4rem 0.8rem; border-left: 3px solid var(--rule); font-family: var(--serif); }
+.edc-danger { border-color: var(--bad); color: var(--bad); }
+@media print { [data-act] { display: none !important; } }

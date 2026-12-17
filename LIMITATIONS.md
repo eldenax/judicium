@@ -34,6 +34,13 @@ These are stated in the manuscript and carry over to the instrument.
 - **The declaration is a draft.** Journals' requirements differ; the user must check the author guidelines and make every sentence true before submitting.
 - **Conceptual prototype.** No user testing or empirical validation.
 
+## Module 03 · Editor Compass
+
+- **Built without S2.** The editor's edition named in the manuscript as Supplementary Material S2 was not available. The module follows the manuscript text only and may differ from S2 [CHECK].
+- **It records the editor's reading.** It cannot read the manuscript or the reply, and it cannot tell whether a capacity marked evident was exercised by the authors, by a coauthor or with a model's help. The manuscript argues that the file often cannot settle this.
+- **The checks compare entries.** They do not decide whether the objection is sound or whether the authors have answered it.
+- **Conceptual prototype.** No user testing or empirical validation.
+
 ## Module 05 · Institutional Answerability Audit
 
 - **It depends on what the user reports about an institution.** It cannot observe whether officials engage with reasons or whether appeals change outcomes. The article says the evidence is organisational, not outcome-based (§3); gathering it is the auditor's work.

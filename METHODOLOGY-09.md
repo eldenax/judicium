@@ -124,7 +124,7 @@ These flag missing or incompatible entries. **No check selects a finding.**
 - **Transfers.** An objection can be marked for transfer to Module 04 (disputed inference), Module 03 (authorship question) or Module 08 (priority dispute).
   - Each transfer carries only claim, passage, location, objection wording and grounds.
   - Confidential notes are included only if the user ticks the option in the preview; it is off by default.
-  - **Modules 03, 04 and 08 cannot yet read these files**, and Module 03 does not exist in this repository.
+  - **Module 03 reads the authorship-question file** (METHODOLOGY-03.md, *Transfer from Module 09*). Modules 04 and 08 cannot yet read these files.
 
 ## Implementation choices
 

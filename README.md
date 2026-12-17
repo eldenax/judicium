@@ -16,7 +16,7 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 |---|---|---|---|
 | **01** | **Academic Claim Builder** | **Academic argumentation; the author's claim-builder skills** | **Conceptual prototype** |
 | **02** | **AI Use Compass** | **Epistemic ownership and transparency; the author's published AI Use Compass** | **Conceptual prototype** |
-| 03 | Editor Compass | Inferential answerability | Not yet in this repository |
+| **03** | **Editor Compass** | **Inferential answerability; the author's revised manuscript on what peer review can establish about AI-assisted claims** | **Conceptual prototype** |
 | **04** | **Warrant Continuity Checker** | **Warrant Continuity Principle** | **Functional research prototype — empirical validation pending** |
 | **05** | **Institutional Answerability Audit** | **Elden & Trncik (2026); Constitutive Answerability Theory (developing synthesis)** | **Functional research prototype — empirical validation pending** |
 | **06** | **Indicator Integrity Compass** | **Principle of Indicator Non-Self-Validation (Elden, 2026)** | **Functional research prototype — empirical validation pending** |
@@ -43,6 +43,16 @@ The module asks:
 It brings the AI Use Compass the author has published (eldenax/ai-use-compass) into JUDICIUM. The user selects the AI tools and the ten kinds of use, and places each use on two axes: ownership of the thinking and transparency. Each axis has four named levels instead of the published 0–100 sliders, so no number appears; the suggested norms are stated as minimum levels. The module shows the quadrant, the suggested norm, the published reflection questions and warnings, and writes the AI use log and a journal declaration (English, Norwegian or Swedish) in the published wording, word for word.
 
 Open **[`dist/judicium-02-ai-use-compass.html`](dist/judicium-02-ai-use-compass.html)**. Sources, the conversion of norms to levels and the implementation choices awaiting the author's approval are in [METHODOLOGY-02.md](METHODOLOGY-02.md).
+
+## Module 03: Editor Compass
+
+The module asks:
+
+> Which sentence is disputed, what does the exchange show, and what would settle the objection?
+
+It is built from the author's revised manuscript *What Peer Review Can Establish About AI-Assisted Claims*, and from nothing else. The editor's edition the manuscript names as Supplementary Material S2 was not available, so the module is not a copy of it. For one material objection, the editor names the disputed sentence and says whether the objection is a tentative question or a condition of publication. The editor then states what would settle it, and records what the exchange shows for each of four capacities: reconstruction, discrimination, defense and revision. The capacities are shown side by side and never added up. The editor also lists where the claim is used, records the decision and writes the letter. A discrepancy about who did the work is kept in a separate stage. The software checks the entries against each other and writes no judgement. It can read an authorship-question transfer from Module 09.
+
+Open **[`dist/judicium-03-editor-compass.html`](dist/judicium-03-editor-compass.html)**. Sources and the implementation choices awaiting the author's approval are in [METHODOLOGY-03.md](METHODOLOGY-03.md).
 
 ## Module 04: Warrant Continuity Checker
 
@@ -164,7 +174,7 @@ Open **[`dist/judicium-09-peer-review-second-opinion.html`](dist/judicium-09-pee
 
 > This prototype organises a second reading of the material supplied. It cannot establish reviewer motives, detect AI authorship, certify fairness or determine publishability. A qualified human reader remains responsible for the assessment.
 
-Modules 01, 02, 08 and 09 keep data **in memory by default**. Nothing is stored until the user chooses *Save on this device*, and *Clear session* removes the workspace and saved copies.
+Modules 01, 02, 03, 08 and 09 keep data **in memory by default**. Nothing is stored until the user chooses *Save on this device*, and *Clear session* removes the workspace and saved copies.
 
 ## Develop
 
