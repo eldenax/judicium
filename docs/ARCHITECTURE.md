@@ -22,6 +22,7 @@ modules/
     app.js                user interface
   answerability-audit/    Module 05 (same file roles; uses core/form.js)
   indicator-integrity/    Module 06 (same file roles, plus iic.css for its likelihood chart)
+  formation-compass/      Module 07 (same file roles, plus fc.css for the compass, curvature and longitudinal views)
 scripts/build.mjs         inlines each module into one HTML file in dist/
 dist/                     generated standalone applications (do not edit by hand)
 tests/                    Node test runner tests
@@ -68,6 +69,8 @@ Implemented so far:
 - **04 → 05.** The Institutional Answerability Audit imports a Warrant Continuity Checker record. Each warrant-transition event becomes one audit, and the Module 04 classification is shown for reference but never enters a Module 05 rule (METHODOLOGY-05.md). Module 05 loads Module 04's pure `classify.js` to recompute that classification, because `derived` is never read from a file.
 
 - **04 → 06 and 05 → 06.** The Indicator Integrity Compass imports claims and evidence from a Warrant Continuity Checker record and decision ownership from an Institutional Answerability Audit record (METHODOLOGY-06.md). It loads both modules' pure `classify.js` files to show their classifications for reference only.
+
+- **04, 05, 06 → 07.** The Formation Compass imports a record from any of the three modules. Each item becomes the start of a new assessment whose environment is described from the other record; every judgement starts empty, and no classification from the other module is used or shown (METHODOLOGY-07.md). Module 07 does not load the other modules' code.
 
 Planned: the claims built in the Academic Claim Builder (01) could become original claims of warrant-transition events in Module 04.
 

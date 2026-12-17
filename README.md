@@ -20,7 +20,7 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 | **04** | **Warrant Continuity Checker** | **Warrant Continuity Principle** | **Functional research prototype — empirical validation pending** |
 | **05** | **Institutional Answerability Audit** | **Elden & Trncik (2026); Constitutive Answerability Theory (developing synthesis)** | **Functional research prototype — empirical validation pending** |
 | **06** | **Indicator Integrity Compass** | **Principle of Indicator Non-Self-Validation (Elden, 2026)** | **Functional research prototype — empirical validation pending** |
-| 07 | Formation Compass | Human formation | Planned |
+| **07** | **Formation Compass** | **A philosophical account of human formation (Elden, manuscript); structural curvature (Elden, manuscript)** | **Functional research prototype — empirical validation pending** |
 | 08 | Research Question Genealogy | Historical and epistemological reconstruction | Planned |
 | 09 | Peer Review Second Opinion | Reciprocal epistemic answerability | Planned |
 
@@ -46,7 +46,7 @@ Five examples are built in. The public-benefit example follows the hypothetical 
 
 | File | Contents |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) · [METHODOLOGY-05.md](METHODOLOGY-05.md) · [METHODOLOGY-06.md](METHODOLOGY-06.md) | Modules 04, 05 and 06: every question, rule and classification mapped to its source, with implementation choices listed separately |
+| [METHODOLOGY.md](METHODOLOGY.md) · [METHODOLOGY-05.md](METHODOLOGY-05.md) · [METHODOLOGY-06.md](METHODOLOGY-06.md) · [METHODOLOGY-07.md](METHODOLOGY-07.md) | Modules 04–07: every question, rule and classification mapped to its source, with implementation choices listed separately |
 | [LIMITATIONS.md](LIMITATIONS.md) | What the instrument cannot do |
 | [VALIDATION.md](VALIDATION.md) | What has been tested and how validity could be studied |
 | [AUTHORSHIP.md](AUTHORSHIP.md) | Theoretical authorship, methodological design, implementation and testing, including AI assistance |
@@ -86,6 +86,26 @@ The compass asks: does successful performance against an indicator provide suffi
 For each proposed use of an indicator, the user records the indicator, the achievement and the inference drawn from it. They then name one or more credible rival accounts and compare what each account predicts. An optional likelihood-ratio calculator is available for users with estimates they can defend; the software never supplies probabilities. Each rival gets three separate findings: comparative evidence, whether the institution's claimed support is overstated, and the strict diagnosis of institutional self-confirmation from §4.4, including its recursive form. There is no integrity score. The compass can import claims and evidence from Module 04 and decision ownership from Module 05.
 
 Open **[`dist/judicium-06-indicator-integrity-compass.html`](dist/judicium-06-indicator-integrity-compass.html)**. Sources and rules are mapped in [METHODOLOGY-06.md](METHODOLOGY-06.md). The three hypothetical cases of §6 of the manuscript are not yet built in: they will be added from the manuscript text.
+
+## Module 07: Formation Compass
+
+The compass asks:
+
+> How is repeated participation in a particular practice changing what a person notices, values, judges and becomes capable of doing?
+
+It is based on a philosophical account of human formation:
+
+> Formation simpliciter is the process by which the structures through which a person perceives, interprets and judges what matters undergo durable, integrated and generative reorganization. (§9)
+
+> Elden, Å. *What Is Formation? Toward a Philosophical Account of Human Formation*. Manuscript.
+
+An optional layer examines the environment for structural curvature, a conjunction of recursive self-reference, anticipatory closure, teleological displacement and opacity of governance, from Elden's manuscript on structural curvature and Christian formation [title to be confirmed].
+
+The user describes a practice and a domain, records a baseline, and assesses the four core conditions of formation (durability, integration, evaluative restructuring, generativity) with evidence and counterevidence for each. Further stages cover enactment, self-formation, autonomy, manipulation, the adequacy of the acquired judgement, an optional AI-specific assessment and optional structural curvature. Formation, enactment, self-formation and autonomy are reported side by side in a compass of four panels and never combined. Whether formation has occurred and whether it is desirable are assessed separately. Performance is recorded apart from formation, so the compass can show formation alongside declining performance, and improved performance alongside weakened formative capacities. Repeated assessments of one change are compared over time without any causal claim. Individual and educator modes word the questions in the first or third person.
+
+Open **[`dist/judicium-07-formation-compass.html`](dist/judicium-07-formation-compass.html)**. Sources and rules are mapped in [METHODOLOGY-07.md](METHODOLOGY-07.md). The history lesson from the manuscript is built in, with five illustrative cases, including one in which AI dialogue strengthens a developing researcher's own judgement.
+
+> Formation Compass is a research-based reflective prototype grounded in a philosophical account of human formation. It supports structured examination of changes in evaluative judgement, conduct, practical ownership and autonomy. It is not a validated psychological test, a clinical diagnostic instrument or a measure of moral worth. Its assessments depend on the evidence supplied by users and remain subject to empirical validation.
 
 ## Develop
 

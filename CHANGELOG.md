@@ -8,6 +8,18 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 - Recorded the author's approval of the three additional cognitive-route states in Module 05: *not assessed*, *deferred* and *no reach concern identified* (METHODOLOGY-05.md, AUTHORSHIP.md).
 - Recorded the author's approval of the seven-class scheme, including *Warrant extension required* (METHODOLOGY.md, AUTHORSHIP.md).
 
+## Module 07 · Formation Compass 0.1.0 · 2026-12-17
+
+First functional research prototype. Empirical validation is pending.
+
+- Ten-stage assessment of a formative change within a domain, based on Elden, *What Is Formation?* (manuscript), §§4–7 and 9: environment, baseline, the four jointly constitutive core conditions, enactment, self-formation, autonomy, manipulation, adequacy of the acquired judgement, optional AI-specific assessment and optional structural curvature (Elden, manuscript on structural curvature).
+- Six dimensions reported side by side, never combined: formation simpliciter, enactment, self-formation, autonomy, manipulation and structural curvature. The adequacy of the acquired judgement is the user's assessment and is never classified.
+- Compass of four perspectives, a structural-curvature conjunction diagram and a longitudinal comparison view. No scores, no radar chart, no curvature values.
+- Individual and educator modes; repeated assessments of one change over time; deletion of single assessments and of all stored records.
+- The history lesson from the manuscript (four assessments) and five illustrative cases.
+- Import of context from Modules 04, 05 and 06.
+- Automated tests.
+
 ## Module 06 · Indicator Integrity Compass 0.1.0 · 2026-12-17
 
 First functional research prototype. Empirical validation is pending.

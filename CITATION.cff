@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, together with the manuscript on which it is based."
-title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 04: Warrant Continuity Checker; Module 05: Institutional Answerability Audit; Module 06: Indicator Integrity Compass"
+title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 04: Warrant Continuity Checker; Module 05: Institutional Answerability Audit; Module 06: Indicator Integrity Compass; Module 07: Formation Compass"
 version: 0.1.0
 date-released: 2026-12-17
 type: software
@@ -19,6 +19,10 @@ abstract: >-
   reach the grounds of a particular determination (Elden and Trncik, 2026).
   Module 06 examines whether success under an indicator supports its proposed use
   over a credible rival account (Principle of Indicator Non-Self-Validation).
+  Module 07 examines whether participation in a practice has produced a durable,
+  integrated and generative reorganization of evaluative structures, and separately
+  its enactment, the person's ownership of it, and the autonomy of the conditions
+  under which it was acquired.
   Status: functional research prototype; empirical validation pending.
 keywords:
   - epistemic warrant
@@ -31,6 +35,9 @@ keywords:
   - institutional agency
   - indicators
   - evidential support
+  - human formation
+  - autonomy
+  - structural curvature
 references:
   - type: unpublished
     title: "The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance"
@@ -57,3 +64,15 @@ references:
         given-names: Åke
     year: 2026
     notes: "Research manuscript, revision 5. NLA University College."
+  - type: unpublished
+    title: "What Is Formation? Toward a Philosophical Account of Human Formation"
+    authors:
+      - family-names: Elden
+        given-names: Åke
+    notes: "Manuscript. Year and venue to be confirmed."
+  - type: unpublished
+    title: "Manuscript on structural curvature and Christian formation"
+    authors:
+      - family-names: Elden
+        given-names: Åke
+    notes: "Title, year and venue to be confirmed."

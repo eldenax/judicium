@@ -39,9 +39,21 @@ These are stated in the manuscript and carry over to the instrument.
 - **Not yet checked against the manuscript.** Section references come from the author's development brief, and the three cases of §6 are missing (METHODOLOGY-06.md).
 - **The extensions are untested.** The six applications beyond sustainability are illustrative and require domain-specific evaluation.
 
+## Module 07 · Formation Compass
+
+- **It is not a psychological test, a clinical instrument or a measure of moral worth.** It structures the examination of evidence the user supplies. It does not observe the person.
+- **Self-assessment is limited.** In individual mode the person reports on their own formation. The manuscript notes that neither an avowal nor a feeling of familiarity settles whether a standard has been made one's own, and that sincerity does not show whether a person had a fair opportunity to discover what counted against it (§5.2).
+- **Baselines are often retrospective.** Retrospective reports can be reconstructed in the light of later change. They are recorded as such and kept distinct from contemporaneous evidence.
+- **It does not infer causation.** The longitudinal view shows changes in what was recorded, not that the practice caused them.
+- **It does not infer intention.** Restricted information or a bypassing mechanism is never treated as evidence that someone manipulated the person.
+- **It does not judge the worth of what was formed.** The adequacy of the acquired judgement is the user's assessment. A finding of *Formation supported* says nothing about whether the formation is good.
+- **Structural curvature is reported as a conjunction, not measured.** No curvature value is computed, and the theological interpretation is the user's text. The instrument does not measure sanctification, holiness, sin or divine grace.
+- **Lower unassisted performance is not deterioration by itself.** It may reflect lost practice in a routine skill. The user records whether it affects the person's own judgement.
+- **The illustrative cases are unvalidated** and describe no real person.
+
 ## Of the software
 
 - Data is kept in the browser's local storage on one device. Clearing browser data deletes it. Export to JSON to keep a copy.
 - Printing and PDF output depend on the browser's print dialogue.
-- The Norwegian interfaces of all three modules are working translations awaiting review. The examples are in English only.
+- The Norwegian interfaces of all four modules are working translations awaiting review. The examples are in English only.
 - Accessibility has been built in at a basic level but has not been tested with assistive technology.
