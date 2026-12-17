@@ -80,6 +80,8 @@ Specific points for review:
 
 - **Modules 08 and 09.** Claude drafted METHODOLOGY-08.md, METHODOLOGY-09.md, the test log, the Norwegian interface text and the worked examples. Module 08's example contains leads marked [SOURCE NEEDED]. Module 09's demonstration case quotes the brief and the manuscript, and invented labels are marked as such.
 
+- **One-file suite.** Claude designed and built `dist/judicium-suite.html` and drafted its launcher texts (introduction, menu and notes) in English and Norwegian. These texts have not been reviewed by the author. Module titles, questions, status labels and the integrity statement are taken from the modules' own strings.
+
 ## Testing
 
 - Automated tests (`tests/claimbuilder.test.mjs` for Module 01, `tests/aiusecompass.test.mjs` for Module 02, `tests/editorcompass.test.mjs` for Module 03, `tests/classify.test.mjs` for Module 04, `tests/answerability.test.mjs` for Module 05, `tests/indicator.test.mjs` for Module 06, `tests/formation.test.mjs` for Module 07, `tests/genealogy.test.mjs` for Module 08, `tests/peerreview.test.mjs` for Module 09) were written and run by Claude. They cover every decision rule, the expected outcome of every example, the absence of numerical scores, the completeness of both string tables, the verbatim text of the principle and integrity statement, and the record format.

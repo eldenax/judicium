@@ -24,6 +24,12 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 | **08** | **Research Question Genealogy** | **Historical and epistemological reconstruction (Elden Frame working protocol)** | **Conceptual prototype** |
 | **09** | **Peer Review Second Opinion** | **Reciprocal epistemic answerability; Elden, *What Peer Review Can Establish About AI-Assisted Claims* (manuscript)** | **Conceptual prototype** |
 
+## All modules in one file
+
+Open **[`dist/judicium-suite.html`](dist/judicium-suite.html)** to have all nine modules in one file. The overview lists each module with its question and status, and the side menu (a strip along the top on a phone) moves between them. Each module runs in its own frame, built from the same file as its standalone version, and is loaded the first time it is opened. A module keeps what has been entered while the user moves to other modules, until the page is closed or reloaded. The language buttons at the top switch the overview and every module already open. The file works offline and makes no network requests.
+
+Records saved in the suite file are stored for that file in the browser. To move a record between the suite and a standalone module file, export it to JSON and import it again.
+
 ## Module 01: Academic Claim Builder
 
 The module asks:
@@ -188,7 +194,7 @@ npm test
 npm run build
 ```
 
-`npm run build` regenerates the standalone files in `dist/` from `core/` and `modules/`. Do not edit files in `dist/` by hand. During development, each module's `index.html` (for example `modules/warrant-continuity/index.html`) can be served from any static web server at the repository root.
+`npm run build` regenerates the standalone files in `dist/` from `core/` and `modules/`, and then the one-file suite `dist/judicium-suite.html` from those files. Do not edit files in `dist/` by hand. During development, each module's `index.html` (for example `modules/warrant-continuity/index.html`) can be served from any static web server at the repository root.
 
 ## Licence
 

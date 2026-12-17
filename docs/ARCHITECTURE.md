@@ -29,7 +29,8 @@ modules/
   formation-compass/      Module 07 (same file roles, plus fc.css for the compass, curvature and longitudinal views)
   question-genealogy/     Module 08 (same file roles, plus rqg.css)
   peer-review/            Module 09 (same file roles, plus prs.css)
-scripts/build.mjs         inlines each module into one HTML file in dist/
+scripts/build.mjs         inlines each module into one HTML file in dist/, then embeds
+                          the nine files in dist/judicium-suite.html (one frame each)
 dist/                     generated standalone applications (do not edit by hand)
 tests/                    Node test runner tests
 ```
