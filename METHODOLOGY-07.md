@@ -170,7 +170,7 @@ Assessments sharing a series name are ordered by date. For each dimension and ea
 3. *Pupil 2* — infers guilt from membership, without prompting, in unfamiliar cases, regarding failure to infer as culpable evasion; access to objections, safety to disagree, no pressure (§7) → Formation supported; self-formation; autonomy-conducive. Adequacy: inadequate. Notes X4, X5.
 4. *Teacher variant* — the teacher removes an exculpatory statement because she wants the class to condemn the accused (§7) → capacity-engaging manipulation (§6.3); procedural deficiency → autonomy-compromising.
 
-The statuses chosen for each condition are the developer's reading of M. **[CHECK]** them, in particular whether M §7 supports *Partially supported* for pupil 1's integration and *Partially supported* for generativity in the teacher variant (based on §6.3's "sophisticated, transferable way of interpreting the fragment").
+The statuses chosen for each condition are the developer's reading of M. **The author confirmed them on 17 December 2026**, including the two most open to question: whether M §7 supports *Partially supported* for pupil 1's integration and *Partially supported* for generativity in the teacher variant (based on §6.3's "sophisticated, transferable way of interpreting the fragment").
 
 The watermark example (M §6.2) and the two pupils and the assessed report (M §5.2) are cited in the interface hints but not built as examples.
 
