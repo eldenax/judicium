@@ -1,6 +1,6 @@
 # Methodology · Module 08 · Research Question Genealogy
 
-This document maps every prompt, check and finding in Module 08 to its source. The software's own assumptions are listed separately, as IC8-1 to IC8-16.
+This document maps every prompt, check and finding in Module 08 to its source. The software's own assumptions are listed separately, as IC8-1 to IC8-16; the author approved them on 17 December 2026.
 
 ## Source
 
@@ -133,6 +133,8 @@ The status is one of *insufficient coverage*, *findings recorded by the research
 | Release label | "Conceptual prototype" (see docs/TESTLOG-08-09.md) |
 
 ## Implementation choices
+
+**The author approved IC8-1 to IC8-16 on 17 December 2026.** The prompts have still not been checked against the Elden Frame protocol notes, which were not supplied.
 
 - **IC8-1** A compound question is detected when more than one component is ticked; the user can answer *no* to "compound?" to dismiss the flag, or mark a revision as one part.
 - **IC8-2** Every revision needs a reason (Q3).

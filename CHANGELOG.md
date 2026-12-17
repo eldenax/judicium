@@ -4,6 +4,7 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Recorded the author's approval of Module 08 implementation choices IC8-1 to IC8-16 (METHODOLOGY-08.md, AUTHORSHIP.md). The module remains a conceptual prototype.
 - Recorded the author's approval of Module 09 implementation choices IC9-1 to IC9-18 (METHODOLOGY-09.md, AUTHORSHIP.md). The module remains a conceptual prototype.
 - Recorded the author's confirmation of the three readings in the Module 06 examples that had been marked [CHECK]: the claimed strength *slight*, *substantial* support for H₃ in §4.4, and that the external-offset model of §6.2 would change the decision (METHODOLOGY-06.md, examples).
 - Recorded the author's approval of Module 06 implementation choices IC6-17 and IC6-18 (METHODOLOGY-06.md, AUTHORSHIP.md). All Module 06 implementation choices are now approved.
