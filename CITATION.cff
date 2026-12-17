@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, together with the manuscript on which it is based."
-title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 04: Warrant Continuity Checker; Module 05: Institutional Answerability Audit; Module 06: Indicator Integrity Compass; Module 07: Formation Compass"
+title: "JUDICIUM: Research Suite for Epistemic Responsibility and Human Judgement. Module 04: Warrant Continuity Checker; Module 05: Institutional Answerability Audit; Module 06: Indicator Integrity Compass; Module 07: Formation Compass; Module 08: Research Question Genealogy; Module 09: Peer Review Second Opinion"
 version: 0.1.0
 date-released: 2026-12-17
 type: software
@@ -23,7 +23,12 @@ abstract: >-
   integrated and generative reorganization of evaluative structures, and separately
   its enactment, the person's ownership of it, and the autonomy of the conditions
   under which it was acquired.
-  Status: functional research prototype; empirical validation pending.
+  Module 08 reconstructs the genealogy of a research question and supports a decision
+  to retain, reformulate, divide or retire it. Module 09 organises a second reading of
+  peer-review objections, separating the validity of an objection from the suitability
+  of its remedy.
+  Status: Modules 04-07 functional research prototype, empirical validation pending;
+  Modules 08-09 conceptual prototype.
 keywords:
   - epistemic warrant
   - institutional accountability
@@ -38,6 +43,8 @@ keywords:
   - human formation
   - autonomy
   - structural curvature
+  - research questions
+  - peer review
 references:
   - type: unpublished
     title: "The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance"
@@ -76,3 +83,15 @@ references:
       - family-names: Elden
         given-names: Åke
     notes: "Title, year and venue to be confirmed."
+  - type: unpublished
+    title: "What Peer Review Can Establish About AI-Assisted Claims"
+    authors:
+      - family-names: Elden
+        given-names: Åke
+    notes: "Revised manuscript with supplements S1 (AI Use Compass) and S2 (Editor Compass). Year and venue to be confirmed."
+  - type: unpublished
+    title: "Elden Frame: working protocol for research question genealogy"
+    authors:
+      - family-names: Elden
+        given-names: Åke
+    notes: "Protocol discussed 12 December 2026, as set out in the author's development brief for Module 08. Title to be confirmed."

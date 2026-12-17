@@ -11,6 +11,8 @@ const modules = [
   { dir: "modules/answerability-audit", out: "dist/judicium-05-institutional-answerability-audit.html" },
   { dir: "modules/indicator-integrity", out: "dist/judicium-06-indicator-integrity-compass.html" },
   { dir: "modules/formation-compass", out: "dist/judicium-07-formation-compass.html" },
+  { dir: "modules/question-genealogy", out: "dist/judicium-08-research-question-genealogy.html" },
+  { dir: "modules/peer-review", out: "dist/judicium-09-peer-review-second-opinion.html" },
 ];
 
 for (const m of modules) {

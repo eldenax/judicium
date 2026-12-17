@@ -1,0 +1,59 @@
+/* JUDICIUM · Module 09 · Peer Review Second Opinion: objections, findings, location table, evidence matrix.
+   "fact" is a descriptive tone (as in Module 07): #1f4f8a on #e3ebf5 and #a9c8f0 on #1f2a3c both exceed 7:1. */
+:root { --fact: #1f4f8a; --fact-bg: #e3ebf5; }
+@media (prefers-color-scheme: dark) { :root { --fact: #a9c8f0; --fact-bg: #1f2a3c; } }
+.j-class[data-tone="fact"] { background: var(--fact-bg); color: var(--fact); }
+.j-class[data-tone="fact"]::before { content: "●"; font-size: 0.7em; }
+
+.prs-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1rem; }
+.prs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+.prs-side { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
+@media (min-width: 720px) { .prs-side { grid-template-columns: 1fr 1fr; } }
+.prs-sub { font-size: 1.05rem; margin: 1.2rem 0 0.2rem; }
+.prs-item { scroll-margin-top: 1rem; }
+.prs-danger { border-color: var(--bad); color: var(--bad); }
+.prs-original { margin: 0.4rem 0 0.6rem; padding: 0.4rem 0.7rem; border-left: 3px solid var(--ink-3); background: var(--paper-2); }
+.prs-stale { border-left: 3px solid var(--warn); padding: 0.3rem 0.6rem; font-size: 0.9rem; }
+.prs-pre { white-space: pre-wrap; word-break: break-word; font-size: 0.8rem; max-height: 18rem; overflow: auto; background: var(--paper-2); padding: 0.5rem; border-radius: var(--radius); }
+
+/* Timeline: a vertical rule with dated nodes. Order only; it carries no claim about influence. */
+.prs-view { margin: 0.6rem 0 1rem; }
+.prs-view figcaption { margin-bottom: 0.3rem; }
+.prs-timeline { list-style: none; margin: 0; padding: 0 0 0 0.9rem; border-left: 2px solid var(--rule); }
+.prs-timeline li { position: relative; display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; padding: 0.25rem 0; }
+.prs-timeline li::before { content: ""; position: absolute; left: -1.24rem; top: 0.6rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--card); border: 2px solid var(--ink-3); }
+.prs-date { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 4.5rem; }
+.prs-earliest { font-size: 0.82rem; color: var(--ink-2); }
+.prs-rel { list-style: none; padding: 0; margin: 0; }
+.prs-rel li { border-top: 1px solid var(--rule); padding: 0.3rem 0; }
+.prs-rel summary { cursor: pointer; }
+.prs-arrow { color: var(--ink-3); white-space: nowrap; }
+.prs-dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.7rem; font-size: 0.9rem; margin: 0.4rem 0; }
+.prs-dl dt { color: var(--ink-3); }
+.prs-dl dd { margin: 0; }
+
+@media print {
+  .prs-pre, [data-act] { display: none !important; }
+  .prs-rel details > summary { list-style: none; }
+}
+
+.prs-h { margin: 1.2rem 0 0.2rem; }
+.prs-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.8rem; margin: 0.8rem 0; }
+.prs-mode { border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.6rem 0.8rem; background: var(--paper); }
+.prs-mode h3 { margin: 0 0 0.3rem; }
+.prs-obj > summary { cursor: pointer; list-style: revert; }
+.prs-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.4rem 1rem; }
+.prs-finding { border-left: 2px solid var(--rule); padding-left: 0.6rem; }
+.prs-loc { border-collapse: collapse; margin: 0.3rem 0; font-size: 0.9rem; }
+.prs-loc th, .prs-loc td { padding: 0.2rem 0.6rem 0.2rem 0; text-align: left; }
+.prs-confidential { border-left: 3px dashed var(--ink-3); padding-left: 0.6rem; margin-top: 0.6rem; }
+.prs-flags { border-left: 3px solid var(--warn); padding: 0.2rem 0.6rem 0.2rem 1.4rem; font-size: 0.9rem; }
+.prs-matrix td { vertical-align: top; font-size: 0.85rem; min-width: 7rem; }
+.prs-cell { margin-bottom: 0.3rem; }
+.prs-blank { height: 4.5rem; }
+@media print {
+  .prs-confidential, .prs-flags { display: none !important; }
+  .j-scroll { overflow: visible !important; }
+  .prs-matrix { table-layout: fixed; width: 100%; font-size: 7.5pt; }
+  .prs-matrix th, .prs-matrix td { min-width: 0; overflow-wrap: anywhere; padding: 2pt 3pt; }
+}

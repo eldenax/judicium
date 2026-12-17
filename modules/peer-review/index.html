@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<meta name="description" content="JUDICIUM Module 09: Peer Review Second Opinion. A private, browser-local workspace for authors, reviewers and editors to examine each objection, its grounds and the proposed remedy.">
+<title>Peer Review Second Opinion · JUDICIUM</title>
+<link rel="stylesheet" href="../../core/judicium.css">
+<link rel="stylesheet" href="../../core/layout.css">
+<link rel="stylesheet" href="prs.css">
+</head>
+<body>
+<a class="j-skip" href="#j-form" data-t="skip">Skip to the workspace</a>
+<header class="j-header">
+  <div class="j-header-inner">
+    <div class="j-brand">
+      <span class="j-suite" data-t="app.suite">JUDICIUM</span>
+      <h1 data-t="app.title">Peer Review Second Opinion</h1>
+      <span class="j-module-no"><span data-t="app.module">Module 09</span> · <span data-t="app.suiteFull"></span></span>
+    </div>
+    <div class="j-header-tools">
+      <span class="j-badge" data-status="prototype" data-t="status.prototype"></span>
+      <div class="j-btn-group" role="group" aria-label="Language / Språk">
+        <button type="button" class="j-btn j-btn-small" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="j-btn j-btn-small" data-lang="nb" aria-pressed="false">Norsk</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="j-main">
+  <div class="j-intro-grid">
+    <p class="j-notice" data-t="disclaimer"></p>
+  </div>
+  <p class="j-hint" data-t="status.theory"></p>
+  <p class="j-notice" data-t="notice"></p>
+  <p class="j-focus"><strong data-t="question.text"></strong></p>
+  <p class="j-hint" data-t="keep"></p>
+  <p class="j-hint" data-t="local"></p>
+
+  <div class="j-tabs j-no-print" role="tablist" aria-label="Views">
+    <button type="button" role="tab" class="j-tab" id="tab-assess" data-tab="assess" aria-controls="panel-assess" data-t="tab.assess">Workspace</button>
+    <button type="button" role="tab" class="j-tab" id="tab-report" data-tab="report" aria-controls="panel-report" data-t="tab.report">Report</button>
+    <button type="button" role="tab" class="j-tab" id="tab-about" data-tab="about" aria-controls="panel-about" data-t="tab.about">Method and sources</button>
+  </div>
+
+  <div id="panel-assess" role="tabpanel" aria-labelledby="tab-assess" class="j-assess">
+    <aside id="j-side" class="j-side"></aside>
+    <section id="j-live" class="j-card j-live" aria-labelledby="live-h" aria-live="polite"></section>
+    <div id="j-form" class="j-form"></div>
+  </div>
+  <div id="panel-report" role="tabpanel" aria-labelledby="tab-report" hidden></div>
+  <div id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden></div>
+
+  <input type="file" id="j-file" accept="application/json,.json" hidden>
+  <p id="j-status" class="j-visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><p class="j-notice">This instrument needs JavaScript. It runs entirely in your browser and sends nothing anywhere.</p></noscript>
+</main>
+
+<footer class="j-footer">
+  <p><span data-t="app.suite">JUDICIUM</span> · <span data-t="app.title"></span> v<span id="j-version">0.1.0</span> · Åke Elden, NLA University College</p>
+</footer>
+
+<script src="../../core/i18n.js"></script>
+<script src="../../core/record.js"></script>
+<script src="../../core/ui.js"></script>
+<script src="../../core/form.js"></script>
+<script src="../../core/workspace.js"></script>
+<script src="classify.js"></script>
+<script src="strings.en.js"></script>
+<script src="strings.nb.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

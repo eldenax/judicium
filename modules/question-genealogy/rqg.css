@@ -1,0 +1,38 @@
+/* JUDICIUM · Module 08 · Research Question Genealogy: timeline, relationship view, side-by-side comparison.
+   "fact" is a descriptive tone (as in Module 07): #1f4f8a on #e3ebf5 and #a9c8f0 on #1f2a3c both exceed 7:1. */
+:root { --fact: #1f4f8a; --fact-bg: #e3ebf5; }
+@media (prefers-color-scheme: dark) { :root { --fact: #a9c8f0; --fact-bg: #1f2a3c; } }
+.j-class[data-tone="fact"] { background: var(--fact-bg); color: var(--fact); }
+.j-class[data-tone="fact"]::before { content: "●"; font-size: 0.7em; }
+
+.rqg-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1rem; }
+.rqg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+.rqg-side { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
+@media (min-width: 720px) { .rqg-side { grid-template-columns: 1fr 1fr; } }
+.rqg-sub { font-size: 1.05rem; margin: 1.2rem 0 0.2rem; }
+.rqg-item { scroll-margin-top: 1rem; }
+.rqg-danger { border-color: var(--bad); color: var(--bad); }
+.rqg-original { margin: 0.4rem 0 0.6rem; padding: 0.4rem 0.7rem; border-left: 3px solid var(--ink-3); background: var(--paper-2); }
+.rqg-stale { border-left: 3px solid var(--warn); padding: 0.3rem 0.6rem; font-size: 0.9rem; }
+.rqg-pre { white-space: pre-wrap; word-break: break-word; font-size: 0.8rem; max-height: 18rem; overflow: auto; background: var(--paper-2); padding: 0.5rem; border-radius: var(--radius); }
+
+/* Timeline: a vertical rule with dated nodes. Order only; it carries no claim about influence. */
+.rqg-view { margin: 0.6rem 0 1rem; }
+.rqg-view figcaption { margin-bottom: 0.3rem; }
+.rqg-timeline { list-style: none; margin: 0; padding: 0 0 0 0.9rem; border-left: 2px solid var(--rule); }
+.rqg-timeline li { position: relative; display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; padding: 0.25rem 0; }
+.rqg-timeline li::before { content: ""; position: absolute; left: -1.24rem; top: 0.6rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--card); border: 2px solid var(--ink-3); }
+.rqg-date { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 4.5rem; }
+.rqg-earliest { font-size: 0.82rem; color: var(--ink-2); }
+.rqg-rel { list-style: none; padding: 0; margin: 0; }
+.rqg-rel li { border-top: 1px solid var(--rule); padding: 0.3rem 0; }
+.rqg-rel summary { cursor: pointer; }
+.rqg-arrow { color: var(--ink-3); white-space: nowrap; }
+.rqg-dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.7rem; font-size: 0.9rem; margin: 0.4rem 0; }
+.rqg-dl dt { color: var(--ink-3); }
+.rqg-dl dd { margin: 0; }
+
+@media print {
+  .rqg-pre, [data-act] { display: none !important; }
+  .rqg-rel details > summary { list-style: none; }
+}

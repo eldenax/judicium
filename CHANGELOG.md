@@ -4,6 +4,10 @@ All notable changes to JUDICIUM are recorded here. Each module is versioned sepa
 
 ## Unreleased
 
+- Module 08 · Research Question Genealogy 0.1.0 (conceptual prototype): four stages and a decision (retain, reformulate, divide, retire); five relationship types with their evidence requirements; "earliest located in this search"; search log and journal view; five findings; no inferred gap and no novelty score; transfers to Modules 01 and 04; worked example and the five acceptance tests of the brief.
+- Module 09 · Peer Review Second Opinion 0.1.0 (conceptual prototype): author, reviewer and editor workspaces; objection reconstruction with splitting and the strongest defensible reading; seven checks; five separate finding dimensions; version comparison by location; editor recommendations side by side; allowlisted author-facing export; transfers to Modules 04, 03 and 08; demonstration case and the six acceptance tests of the brief.
+- Shared core: `core/workspace.js` for modules that hold data in memory: explicit save, clear session, export metadata (module, schema version, language, case ID, revision date), validated import and stale marking of findings.
+- Test log for Modules 08 and 09 (docs/TESTLOG-08-09.md).
 - Module 06: checked against the full manuscript (revision 5, 23 pages). Added the three hypothetical cases of §6: protected areas (selection), phosphorus (timing of review) and urban canopy (aggregation). The §4.3 example has been rebuilt, because its earlier reading of the brief was wrong: the indicator is canopy, not the screening rule. Added the third account of §4.4. The forwarded page table is verified except that §8 runs to p. 21. The I-version notice is retained, as the author decided. Two points await the author's decision (METHODOLOGY-06.md).
 - Recorded the author's confirmation of the label *Autonomy-compromising formation* in Module 07, with the manuscript's term *heteronomous in the relevant respect* quoted in its description (METHODOLOGY-07.md).
 - Recorded the author's approval of Module 05 implementation choices IC5-1 to IC5-14 and of the correspondences between propositions P1–P5 and the article (METHODOLOGY-05.md, AUTHORSHIP.md).
@@ -30,7 +34,7 @@ First functional research prototype. Empirical validation is pending.
 - Several rival accounts per use, compared numerically (optional likelihood ratio, plausible range and prior odds) or qualitatively with reasons. Missing values are never read as equality, and no probabilities are supplied.
 - Three separate findings per rival: comparative evidence, claimed support (evidential overstatement) and institutional self-confirmation (§4.4), including recursive self-confirmation (§5). No integrity score.
 - Import of claims and evidence from Module 04 and decision ownership from Module 05.
-- Two worked examples from the author's development brief (§4.3, §4.4) and six illustrative extensions. The three cases of §6 await the manuscript.
+- Two worked examples from the author's development brief (§4.3, §4.4) and six illustrative extensions. The three cases of §6 were added later (see Unreleased).
 - Automated tests, including the brief's three acceptance tests.
 
 ## Shared core 0.2.1 · 2026-12-17

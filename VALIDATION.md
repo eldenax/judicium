@@ -1,6 +1,6 @@
 # Validation
 
-**Status of Modules 04, 05, 06 and 07: functional research prototype — empirical validation pending.**
+**Status of Modules 04, 05, 06 and 07: functional research prototype — empirical validation pending. Modules 08 and 09: conceptual prototype.**
 
 This document separates what has been checked from what has not.
 
@@ -41,10 +41,22 @@ Not checked: whether auditors using it reach the same classification for the sam
 
 Checked: automated tests (`tests/indicator.test.mjs`) of every rule, including the three acceptance tests in the author's brief, the three cases of manuscript §6 and the three-account calculation of §4.4 (equal predictions, near equality with LR = 1.0125, missing evidence); that equality is never inferred from rounded or missing values; that self-confirmation requires all three conditions; that recursive reinforcement alone never establishes self-confirmation; and that findings are never aggregated. Browser checks covered the calculator, live findings, several rivals, imports from Modules 04 and 05, both languages, the report and PDF output, with no errors or network requests.
 
-Not checked: whether reviewers using the compass agree on findings for the same case; whether their likelihood estimates are calibrated; whether the compass helps institutions notice overstatement or self-confirmation that existing indicator reviews miss. The manuscript has its own empirical research agenda, which a validation study should follow once the manuscript text is available [SOURCE NEEDED: manuscript section].
+Not checked: whether reviewers using the compass agree on findings for the same case; whether their likelihood estimates are calibrated; whether the compass helps institutions notice overstatement or self-confirmation that existing indicator reviews miss. The manuscript has its own empirical research agenda, which a validation study should follow set out in §8.3 of the manuscript.
 
 ## Module 07
 
 Checked: automated tests (`tests/formation.test.mjs`) of every rule, including that the four core conditions never compensate for one another; that latent formation is distinguished from formation that is not enacted; that practical ownership is distinguished from reflective appropriation; that one autonomy deficiency is reported without being offset by the others and that developmental dependence is never a deficiency; that formation can be supported, enacted and owned while autonomy is compromised; that restricted information never establishes manipulation without recorded evidence of intention; that structural curvature requires all four conditions and produces no value; that formation is recognised alongside declining performance and improved performance alongside weakened capacities; that lower unassisted performance is not counted as deterioration; that the longitudinal view makes no causal claim; and that the history-lesson examples give the results the manuscript describes. Browser checks covered all six examples, live classification, the compass, the curvature diagram, the longitudinal table, both modes, adding and deleting assessments, deleting all stored records, imports from Modules 04, 05 and 06, both languages, the report and PDF output, at desktop and phone widths, with no errors or network requests.
 
 Not checked: whether users in individual and educator mode reach the same findings for the same change; whether the diagnostic questions elicit the evidence the conditions require; whether findings agree with expert judgements of formation; whether repeated use over time is feasible. A first study could have educators and learners independently assess the same documented changes (for instance, coursework from several points in a course) and compare their findings and reasons, and could use think-aloud sessions to find questions that are misread. The manuscript itself proposes no validation design; it notes that a teacher who suspected a lasting change would need evidence from new cases over time (§7).
+
+## Module 08
+
+Checked: automated tests (`tests/genealogy.test.mjs`) of every check, including the five acceptance tests in the author's brief; browser checks of both languages, a JSON round trip, a malformed import, stale marking, print layout and offline use. Details are in [docs/TESTLOG-08-09.md](docs/TESTLOG-08-09.md).
+
+Not checked: whether researchers who use the module reach better-founded decisions to retain, reformulate, divide or retire a question; whether two users tracing the same question record the same relationships; whether the relationship types and their evidence requirements are understood as intended. No study has been designed yet. [CHECK] whether the Elden Frame protocol notes name evaluation criteria.
+
+## Module 09
+
+Checked: automated tests (`tests/peerreview.test.mjs`) of every check, including the six acceptance tests in the author's brief and the demonstration case; browser checks of the three modes, both languages, a JSON round trip, a malformed import, the author-facing export, print layout and offline use (docs/TESTLOG-08-09.md).
+
+Not checked: the diagnostic accuracy of the classifications, which the brief itself says the manuscript does not establish; whether authors, reviewers and editors using the module reach the same findings for the same objection; whether it helps distinguish substantiated objections from unsupported ones better than an ordinary second reading. A study would need anonymised or invented review cases, since real confidential reviews cannot be used without the journals' consent.

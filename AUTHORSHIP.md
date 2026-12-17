@@ -16,11 +16,19 @@ Module 05 also draws on Constitutive Answerability Theory (CAT), Åke Elden's de
 
 ### Module 06
 
-The theory implemented in Module 06 is set out in Elden, Å. (2026), *When environmental targets are met: What success tells us about sustainability indicators*, research manuscript, revision 5. That includes the Principle of Indicator Non-Self-Validation, the likelihood comparison, the three conditions of institutional self-confirmation, recursive reinforcement and proportionate review. The developer has worked from the author's development brief and instructions, not from the manuscript text (METHODOLOGY-06.md).
+The theory implemented in Module 06 is set out in Elden, Å. (2026), *When environmental targets are met: What success tells us about sustainability indicators*, research manuscript, revision 5. That includes the Principle of Indicator Non-Self-Validation, the likelihood comparison, the three conditions of institutional self-confirmation, recursive reinforcement and proportionate review. The first version was built from the author's development brief; it has since been checked against the full manuscript (revision 5, 23 pages), and the §6 cases and the corrected §4.3 example follow the manuscript text (METHODOLOGY-06.md).
 
 ### Module 07
 
 The theory implemented in Module 07 is set out in Elden, Å., *What Is Formation? Toward a Philosophical Account of Human Formation*, manuscript: the definition of formation simpliciter, the four core conditions, enacted formation and self-formation, the three strands of autonomy deficiency, the developmental qualification, the two kinds of manipulation and the history lesson. The optional structural-curvature layer comes from Elden's manuscript on structural curvature and Christian formation (title to be confirmed). The developer worked from the full text of both manuscripts.
+
+### Module 08
+
+Module 08 implements the "Elden Frame" working protocol for research question genealogy, discussed on 12 December 2026, as set out in the author's development brief. The protocol notes themselves were not supplied to the developer.
+
+### Module 09
+
+The theory behind Module 09 is set out in Elden, Å., *What Peer Review Can Establish About AI-Assisted Claims*, revised manuscript, with supplements S1 and S2. The developer worked from the full manuscript text and the author's development brief. The brief describes the extension to peer review as a design proposal.
 
 ## Methodological design
 
@@ -33,6 +41,8 @@ The theory implemented in Module 07 is set out in Elden, Å., *What Is Formation
 
 - For Module 07, **Åke Elden** specified the operationalisation in the development instructions of 17 December 2026: the central question, the four dimensions and the rule that they are never combined, the seven stages with their diagnostic questions, the five response categories, the structural-curvature layer and its limits, the eight AI domains, the classifications, the longitudinal intervals, the demonstration cases, the visual design, the two assessment modes, the deletion control and the notice. Implementation choices IC7-1 to IC7-13 are set out in [METHODOLOGY-07.md](METHODOLOGY-07.md) for the author's review.
 
+- For Modules 08 and 09, **Åke Elden** specified the operationalisation in development briefs of 17 December 2026: the central questions, stages, relationship types, checks, finding dimensions, acceptance tests, demonstration cases, transfers, notices and delivery requirements. Implementation choices IC8-1 to IC8-16 and IC9-1 to IC9-18 are set out in [METHODOLOGY-08.md](METHODOLOGY-08.md) and [METHODOLOGY-09.md](METHODOLOGY-09.md) for the author's review.
+
 ## Implementation
 
 The software in this repository was written by **Claude** (Anthropic), an AI system, working in Claude Code at Åke Elden's direction. Claude also drafted the source mapping in METHODOLOGY.md and the other repository documents, the Norwegian interface text and the illustrative examples. All of this is subject to the author's review.
@@ -43,13 +53,15 @@ Specific points for review:
 - **Illustrative examples.** The academic research, healthcare, education and organisational governance examples were written for the software. They are not drawn from the manuscript or from real cases.
 - **Public-benefit example.** This follows §5.1 and §7 of the manuscript. Details that the manuscript leaves open are marked *[illustrative]*.
 - **Module 05.** Claude drafted the source mapping in METHODOLOGY-05.md, including the correspondences between P1–P5 and passages of the article (approved by the author on 17 December 2026), the Norwegian interface text and the two illustrative examples (building permits, university admissions). The childcare-benefits example follows the article; condition statuses the article does not describe are left *not known*.
-- **Module 06.** Claude drafted METHODOLOGY-06.md, the Norwegian interface text (including a working translation of the principle, with the English wording governing) and the H₁ and rival texts of the six illustrative extensions. The two worked examples follow the author's brief.
+- **Module 06.** Claude drafted METHODOLOGY-06.md, the Norwegian interface text (including a working translation of the principle, with the English wording governing) and the H₁ and rival texts of the six illustrative extensions. The worked examples follow the author's brief and the manuscript; the §4.3 example was rebuilt and the three §6 cases added after the manuscript was checked.
 
 - **Module 07.** Claude drafted METHODOLOGY-07.md, the Norwegian interface text (including a working translation of the definition, with the English wording governing), the questions for stages 7 and 8, and the five illustrative cases. The history-lesson example follows §§1, 6.3 and 7 of the manuscript; the status chosen for each condition is Claude's reading of the text and is marked for the author's review.
 
+- **Modules 08 and 09.** Claude drafted METHODOLOGY-08.md, METHODOLOGY-09.md, the test log, the Norwegian interface text and the worked examples. Module 08's example contains leads marked [SOURCE NEEDED]. Module 09's demonstration case quotes the brief and the manuscript, and invented labels are marked as such.
+
 ## Testing
 
-- Automated tests (`tests/classify.test.mjs` for Module 04, `tests/answerability.test.mjs` for Module 05, `tests/indicator.test.mjs` for Module 06, `tests/formation.test.mjs` for Module 07) were written and run by Claude. They cover every decision rule, the expected outcome of every example, the absence of numerical scores, the completeness of both string tables, the verbatim text of the principle and integrity statement, and the record format.
+- Automated tests (`tests/classify.test.mjs` for Module 04, `tests/answerability.test.mjs` for Module 05, `tests/indicator.test.mjs` for Module 06, `tests/formation.test.mjs` for Module 07, `tests/genealogy.test.mjs` for Module 08, `tests/peerreview.test.mjs` for Module 09) were written and run by Claude. They cover every decision rule, the expected outcome of every example, the absence of numerical scores, the completeness of both string tables, the verbatim text of the principle and integrity statement, and the record format.
 - Browser checks were run by Claude in headless Chromium at desktop and phone widths. They covered loading examples, editing, live classification, adding linked transitions, switching language, the report view, reload persistence, PDF output and the absence of network requests.
 - **No user testing or empirical validation has been carried out.** See [VALIDATION.md](VALIDATION.md).
 

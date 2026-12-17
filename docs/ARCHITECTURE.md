@@ -12,6 +12,7 @@ core/                     shared by every module
   ui.js                   small DOM helpers
   form.js                 form-field builders (text, choice, yes/no, checkbox, conditional block, stage)
   layout.css              shared page layout: assessment grid, live panel, item list, report tables
+  workspace.js            in-memory workspaces (Modules 08, 09): explicit save, clear, export metadata, validated import, stale marking
 modules/
   warrant-continuity/     Module 04
     index.html            page template (development entry point)
@@ -23,6 +24,8 @@ modules/
   answerability-audit/    Module 05 (same file roles; uses core/form.js)
   indicator-integrity/    Module 06 (same file roles, plus iic.css for its likelihood chart)
   formation-compass/      Module 07 (same file roles, plus fc.css for the compass, curvature and longitudinal views)
+  question-genealogy/     Module 08 (same file roles, plus rqg.css)
+  peer-review/            Module 09 (same file roles, plus prs.css)
 scripts/build.mjs         inlines each module into one HTML file in dist/
 dist/                     generated standalone applications (do not edit by hand)
 tests/                    Node test runner tests
@@ -59,6 +62,18 @@ There are no runtime dependencies and no build dependencies beyond Node.js. Each
 ```
 
 `data` belongs to the user. `derived` belongs to the software and is always recomputed, so classifications cannot be edited into a file. `versions` holds immutable snapshots of `data`. Restoring a version snapshots the current state first.
+
+## In-memory workspaces (Modules 08 and 09)
+
+- **Storage.** Modules 04–07 save to local storage as the user works. Modules 08 and 09 keep the record in memory, and nothing is written until the user chooses *Save on this device*. Module 08 uses one key, `judicium.rqg.saved`. Module 09 uses one key per mode, `judicium.prs.saved.<mode>`. *Clear session* deletes the open workspace and the saved copies. The page warns before it is closed with unsaved changes.
+- **Exports.** An export adds `schemaVersion` (`rqg-1`, `prs-1`), `language`, `caseId` and `revisionDate` to the shared record.
+- **Imports.** An import is parsed, checked against the module's validator and conformed to the template. Imported text is rendered only as plain text.
+- **Stale findings.** Each finding stores a signature of the inputs it depends on. When an input changes, the finding is marked for review until the user confirms it.
+
+Two further file formats are written:
+
+- **`judicium-transfer`.** These files go from Module 08 to Modules 01 and 04, and from Module 09 to Modules 04, 03 and 08. Each carries `from`, `to`, `caseId` and only the fields the brief names, and the user sees a preview before saving. **No module reads these files yet.**
+- **`judicium-author-facing`.** This file is written by Module 09 from an allowlist. It holds claims, objection wording, responses and verified revisions. It never includes confidential notes, report labels, the reasons for findings or the version history.
 
 ## How modules will exchange information
 

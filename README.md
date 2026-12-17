@@ -21,8 +21,8 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 | **05** | **Institutional Answerability Audit** | **Elden & Trncik (2026); Constitutive Answerability Theory (developing synthesis)** | **Functional research prototype — empirical validation pending** |
 | **06** | **Indicator Integrity Compass** | **Principle of Indicator Non-Self-Validation (Elden, 2026)** | **Functional research prototype — empirical validation pending** |
 | **07** | **Formation Compass** | **A philosophical account of human formation (Elden, manuscript); structural curvature (Elden, manuscript)** | **Functional research prototype — empirical validation pending** |
-| 08 | Research Question Genealogy | Historical and epistemological reconstruction | Planned |
-| 09 | Peer Review Second Opinion | Reciprocal epistemic answerability | Planned |
+| **08** | **Research Question Genealogy** | **Historical and epistemological reconstruction (Elden Frame working protocol)** | **Conceptual prototype** |
+| **09** | **Peer Review Second Opinion** | **Reciprocal epistemic answerability; Elden, *What Peer Review Can Establish About AI-Assisted Claims* (manuscript)** | **Conceptual prototype** |
 
 ## Module 04: Warrant Continuity Checker
 
@@ -106,6 +106,45 @@ The user describes a practice and a domain, records a baseline, and assesses the
 Open **[`dist/judicium-07-formation-compass.html`](dist/judicium-07-formation-compass.html)**. Sources and rules are mapped in [METHODOLOGY-07.md](METHODOLOGY-07.md). The history lesson from the manuscript is built in, with five illustrative cases, including one in which AI dialogue strengthens a developing researcher's own judgement.
 
 > Formation Compass is a research-based reflective prototype grounded in a philosophical account of human formation. It supports structured examination of changes in evaluative judgement, conduct, practical ownership and autonomy. It is not a validated psychological test, a clinical diagnostic instrument or a measure of moral worth. Its assessments depend on the evidence supplied by users and remain subject to empirical validation.
+
+## Module 08: Research Question Genealogy
+
+The module asks:
+
+> What has to be true for this question to make sense, and how far has earlier work already answered it?
+
+The user works through four stages and then decides whether to **retain, reformulate, divide or retire** the question:
+
+1. **Unpack the question.** The original wording stays visible beside every revision.
+2. **Trace its antecedents.** Sources are recorded with the five relationship types and the evidence each type requires.
+3. **Map the current debate.** This includes the search log, the strongest version of each position and the recent contributions in the intended journal.
+4. **Compare with the closest prior work.** The comparison uses the same vocabulary for both.
+
+The module never infers a gap and never scores novelty. Priority is stated only as "earliest located in this search". A well-supported decision to stop is a successful outcome.
+
+Open **[`dist/judicium-08-research-question-genealogy.html`](dist/judicium-08-research-question-genealogy.html)**. Sources and rules are mapped in [METHODOLOGY-08.md](METHODOLOGY-08.md); software tests are in [docs/TESTLOG-08-09.md](docs/TESTLOG-08-09.md).
+
+> This report describes the sources examined. Earlier formulations, independent traditions and contrary evidence may remain undiscovered.
+
+## Module 09: Peer Review Second Opinion
+
+The module asks:
+
+> Does each criticism identify a problem in this manuscript, and would the proposed remedy address it?
+
+There are separate workspaces for authors, reviewers and editors.
+
+- **Objections.** Each objection to a claim is reconstructed from the exact passage, split if compound, and read in its strongest defensible form.
+- **Findings.** The user records findings on five separate dimensions: reading, objection, consequence, remedy and response.
+- **Revisions.** These are checked location by location against the revised manuscript.
+- **Editor mode.** Recommendations are shown side by side, never averaged.
+- **Author-facing export.** This never contains confidential notes or reviewer labels.
+
+Open **[`dist/judicium-09-peer-review-second-opinion.html`](dist/judicium-09-peer-review-second-opinion.html)**. Sources and rules are mapped in [METHODOLOGY-09.md](METHODOLOGY-09.md).
+
+> This prototype organises a second reading of the material supplied. It cannot establish reviewer motives, detect AI authorship, certify fairness or determine publishability. A qualified human reader remains responsible for the assessment.
+
+Modules 08 and 09 keep data **in memory by default**. Nothing is stored until the user chooses *Save on this device*, and *Clear session* removes the workspace and saved copies.
 
 ## Develop
 

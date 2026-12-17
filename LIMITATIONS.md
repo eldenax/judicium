@@ -51,9 +51,26 @@ These are stated in the manuscript and carry over to the instrument.
 - **Lower unassisted performance is not deterioration by itself.** It may reflect lost practice in a routine skill. The user records whether it affects the person's own judgement.
 - **The illustrative cases are unvalidated** and describe no real person.
 
+## Module 08 · Research Question Genealogy
+
+- **It cannot certify search coverage.** It records the search the user ran. Earlier formulations, independent traditions and contrary evidence may remain undiscovered.
+- **It never establishes priority or a gap.** Priority is stated only as "earliest located in this search". No novelty score is computed, and an unanswered question in the sources examined is not reported as a gap in the literature.
+- **Relationships are the user's judgements.** The software checks that each relationship type has the evidence it requires (for example a quotation for direct derivation), not that the reading of the source is correct.
+- **The source is the brief.** The Elden Frame protocol notes of 12 December 2026 were not supplied (METHODOLOGY-08.md, [CHECK]).
+- **The worked example contains unverified leads**, marked [SOURCE NEEDED].
+
+## Module 09 · Peer Review Second Opinion
+
+- **It cannot establish reviewer motives, detect AI authorship, certify fairness or determine publishability.**
+- **Findings are the user's.** The automatic checks flag missing or incompatible entries. They never select a finding, read tone, or count reviewer agreement as support.
+- **Textual checks depend on the user's answers.** The module does not parse the manuscript. Whether a claim is read as universal, or whether disputed wording remains in the revision, is recorded by the user.
+- **The extension to reviews is a design proposal.** The brief states that the manuscript does not establish the diagnostic accuracy of these classifications.
+- **Confidentiality depends on use.** The author-facing export is built from an allowlist, but the user's own full export and the printed editor report still contain report labels. Confidential notes and manuscripts under review should be handled according to the journal's rules; the module never asks for reviewer identities.
+- **The demonstration case is invented** for practice, apart from the passages quoted from the brief and the manuscript.
+
 ## Of the software
 
-- Data is kept in the browser's local storage on one device. Clearing browser data deletes it. Export to JSON to keep a copy.
+- Modules 04–07 keep data in the browser's local storage on one device. Modules 08 and 09 hold data in memory until the user saves it, and an unsaved session is lost when the page is closed (the page warns first). Clearing browser data deletes it. Export to JSON to keep a copy.
 - Printing and PDF output depend on the browser's print dialogue.
-- The Norwegian interfaces of all four modules are working translations awaiting review. The examples are in English only.
+- The Norwegian interfaces of all six modules are working translations awaiting review. The examples are in English only.
 - Accessibility has been built in at a basic level but has not been tested with assistive technology.
