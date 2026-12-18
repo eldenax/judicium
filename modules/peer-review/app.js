@@ -348,7 +348,7 @@
 
   function aboutHTML() {
     return '<article class="j-card j-about"><h2>' + esc(t("about.heading")) + "</h2>" +
-      ["source", "unit", "modes", "checks", "notdo", "memory", "status"].map(function (k) { return "<h3>" + esc(t("about." + k)) + "</h3><p>" + esc(t("about." + k + "Text")) + "</p>"; }).join("") +
+      ["source", "unit", "modes", "checks", "notdo", "memory", "status"].map(function (k) { return "<h3>" + esc(t("about." + k)) + "</h3><p>" + esc(t("about." + k + "Text")) + "</p>" + (k === "source" ? "<p>" + esc(t("about.reference")) + "</p>" : ""); }).join("") +
       "<h3>" + esc(t("obj.findings")) + '</h3><dl class="j-classlist">' + P.DIM_KEYS.map(function (d) { return "<dt>" + esc(t("dim." + d)) + "</dt><dd>" + esc(names(P.DIMENSIONS[d], "val." + d + ".")) + "</dd>"; }).join("") + "</dl>" +
       "<p>" + esc(t("about.docs")) + "</p></article>";
   }
@@ -578,7 +578,9 @@
         var payload = JSON.stringify(P.transfer(c, target, withConf), null, 2);
         document.getElementById("prs-preview").innerHTML = '<p class="j-label">' + esc(t("transfer.preview")) + "</p>" +
           '<label class="j-check"><input type="checkbox" id="prs-withconf" data-act="preview" data-target="' + target + '"' + (withConf ? " checked" : "") + "> <span>" + esc(t("transfer.withConf")) + "</span></label>" +
-          '<pre class="prs-pre">' + esc(payload) + "</pre>" + btn("send", t("transfer.download"), ' data-target="' + target + '"');
+          '<pre class="prs-pre">' + esc(payload) + "</pre>" +
+          (target === "warrant-continuity" ? '<p class="j-hint">' + esc(t("transfer.notReadable04")) + "</p>" : target === "question-genealogy" ? '<p class="j-hint">' + esc(t("transfer.notReadable08")) + "</p>" : "") +
+          btn("send", t("transfer.download"), ' data-target="' + target + '"');
         break;
       }
       case "send": {

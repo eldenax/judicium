@@ -245,6 +245,7 @@
     "transfer.preview": "Preview of the transfer file",
     "transfer.notApproved": "The decision has not been approved. The file records this.",
     "transfer.download": "Download transfer file",
+    "transfer.notReadable04": "Module 04 cannot read this file yet. The file records the steps so they can be used later.",
 
     "panel.heading": "Status",
     "panel.coverage": "Novelty",

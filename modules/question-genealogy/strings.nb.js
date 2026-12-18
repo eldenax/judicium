@@ -244,6 +244,7 @@
     "transfer.to04": "Omstridte trinn → modul 04",
     "transfer.preview": "Forhåndsvisning av overføringsfilen",
     "transfer.notApproved": "Beslutningen er ikke godkjent. Filen registrerer dette.",
+    "transfer.notReadable04": "Modul 04 kan ikke lese denne filen ennå. Filen tar vare på trinnene slik at de kan brukes senere.",
     "transfer.download": "Last ned overføringsfil",
 
     "panel.heading": "Status",

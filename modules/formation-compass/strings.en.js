@@ -10,7 +10,7 @@
     "app.module": "Module 07",
     "status.prototype": "Functional research prototype — empirical validation pending",
     "status.theory":
-      "Theoretical basis: Elden, What Is Formation? Toward a Philosophical Account of Human Formation (manuscript), §§4–7 and 9; structural curvature from Elden, Mediated Formation and the Conditions of Transformation in Predictive Environments (manuscript), §§3–4.",
+      "Basis: Elden, What Is Formation? Toward a Philosophical Account of Human Formation (manuscript), §§4–7 and 9; structural curvature from Elden, Mediated Formation and the Conditions of Transformation in Predictive Environments (manuscript), §§3–4.",
     disclaimer:
       "JUDICIUM is a research-based reflective and analytical instrument. Its assessments depend on information supplied by the user. It does not independently establish the truth of claims, verify evidence, determine legal compliance or replace professional judgement.",
     notice:
@@ -516,7 +516,7 @@
     "report.versions": "Version history",
     "report.source": "Sources",
     "report.citation":
-      "Elden, Å. What Is Formation? Toward a Philosophical Account of Human Formation. Manuscript. Elden, Å. Mediated Formation and the Conditions of Transformation in Predictive Environments. Manuscript.",
+      "Elden, Å. (year [CHECK]). What Is Formation? Toward a Philosophical Account of Human Formation. Manuscript. Elden, Å. (year [CHECK]). Mediated Formation and the Conditions of Transformation in Predictive Environments. Manuscript.",
     "report.mode": "Assessment mode",
 
     "about.heading": "Method and sources",

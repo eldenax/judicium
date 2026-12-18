@@ -1000,7 +1000,7 @@ details > summary { cursor: pointer; }
     "case.idHint": "Stays the same across edits and exports.",
     "app.title": "Editor Compass",
     "app.module": "Module 03",
-    "status.theory": "Basis: the author's manuscript What Peer Review Can Establish About AI-Assisted Claims (revised version), only. The editor's edition it names as Supplementary Material S2 was not available when this module was built [CHECK].",
+    "status.theory": "Basis: the author's manuscript What Peer Review Can Establish About AI-Assisted Claims (revised manuscript), only. The editor's edition it names as Supplementary Material S2 was not available when this module was built [CHECK].",
     "notice": "This worksheet records what you, as editor, write about one material objection. The software checks the entries for consistency. It does not judge the objection, the reply or who did the work.",
     "question.text": "Which sentence is disputed, what does the exchange show, and what would settle the objection?",
     "keep": "Close the objection once the authors have justified or corrected the claim. A question about who did the work is a separate inquiry.",
@@ -1174,7 +1174,8 @@ details > summary { cursor: pointer; }
     "report.none": "None.",
     "about.heading": "Method and sources",
     "about.source": "Source",
-    "about.sourceText": "The author's manuscript What Peer Review Can Establish About AI-Assisted Claims (revised version), and nothing else: its account of a warranted challenge and a defeasible stopping condition, the four capacities of reconstruction, discrimination, defense and revision, how far a correction must reach, closure, and attribution as a separate inquiry. The manuscript names an editor's edition as Supplementary Material S2; that file was not available, so this module is not a copy of it [CHECK]. Every choice the manuscript does not make is listed in METHODOLOGY-03.md for the author's approval.",
+    "about.reference": "Elden, Å. (year [CHECK]). What Peer Review Can Establish About AI-Assisted Claims. Revised manuscript.",
+    "about.sourceText": "The author's manuscript What Peer Review Can Establish About AI-Assisted Claims (revised manuscript), and nothing else: its account of a warranted challenge and a defeasible stopping condition, the four capacities of reconstruction, discrimination, defense and revision, how far a correction must reach, closure, and attribution as a separate inquiry. The manuscript names an editor's edition as Supplementary Material S2; that file was not available, so this module is not a copy of it [CHECK]. Every choice the manuscript does not make is listed in METHODOLOGY-03.md for the author's approval.",
     "about.capacities": "Four capacities, never added up",
     "about.capacitiesText": "The capacities are separable tasks and can be distributed across a research team. The worksheet records each one separately, with where it shows. It gives no total, score or overall rating: if the authors defend the count but leave the disputed word in the abstract, their defense cannot make up for the missing correction.",
     "about.checks": "What the automatic checks do",
@@ -1244,7 +1245,7 @@ details > summary { cursor: pointer; }
     "case.idHint": "Er den samme på tvers av endringer og eksporter.",
     "app.title": "Redaktørkompasset",
     "app.module": "Modul 03",
-    "status.theory": "Grunnlag: forfatterens manuskript What Peer Review Can Establish About AI-Assisted Claims (revidert versjon), og bare det. Redaktørutgaven manuskriptet omtaler som tilleggsmateriale S2, var ikke tilgjengelig da modulen ble laget [CHECK].",
+    "status.theory": "Grunnlag: forfatterens manuskript What Peer Review Can Establish About AI-Assisted Claims (revidert manuskript), og bare det. Redaktørutgaven manuskriptet omtaler som tilleggsmateriale S2, var ikke tilgjengelig da modulen ble laget [CHECK].",
     "notice": "Dette arbeidsarket registrerer det du som redaktør skriver om én vesentlig innvending. Programmet kontrollerer registreringene for konsistens. Det vurderer ikke innvendingen, svaret eller hvem som gjorde arbeidet.",
     "question.text": "Hvilken setning er omstridt, hva viser utvekslingen, og hva ville avgjort innvendingen?",
     "keep": "Avslutt innvendingen når forfatterne har begrunnet eller rettet påstanden. Et spørsmål om hvem som gjorde arbeidet, er en egen undersøkelse.",
@@ -1418,7 +1419,8 @@ details > summary { cursor: pointer; }
     "report.none": "Ingen.",
     "about.heading": "Metode og kilder",
     "about.source": "Kilde",
-    "about.sourceText": "Forfatterens manuskript What Peer Review Can Establish About AI-Assisted Claims (revidert versjon), og ikke noe annet: framstillingen av en berettiget utfordring og et avbruddsvilkår som kan omgjøres, de fire kapasitetene rekonstruksjon, diskriminering, forsvar og revisjon, hvor langt en rettelse må nå, avslutning, og tilskriving som en egen undersøkelse. Manuskriptet omtaler en redaktørutgave som tilleggsmateriale S2; den filen var ikke tilgjengelig, så modulen er ikke en kopi av den [CHECK]. Alle valg manuskriptet ikke gjør, er listet opp i METHODOLOGY-03.md for forfatterens godkjenning.",
+    "about.reference": "Elden, Å. (år [CHECK]). What Peer Review Can Establish About AI-Assisted Claims. Revidert manuskript.",
+    "about.sourceText": "Forfatterens manuskript What Peer Review Can Establish About AI-Assisted Claims (revidert manuskript), og ikke noe annet: framstillingen av en berettiget utfordring og et avbruddsvilkår som kan omgjøres, de fire kapasitetene rekonstruksjon, diskriminering, forsvar og revisjon, hvor langt en rettelse må nå, avslutning, og tilskriving som en egen undersøkelse. Manuskriptet omtaler en redaktørutgave som tilleggsmateriale S2; den filen var ikke tilgjengelig, så modulen er ikke en kopi av den [CHECK]. Alle valg manuskriptet ikke gjør, er listet opp i METHODOLOGY-03.md for forfatterens godkjenning.",
     "about.capacities": "Fire kapasiteter, aldri lagt sammen",
     "about.capacitiesText": "Kapasitetene er atskilte oppgaver og kan fordeles i et forskerteam. Arbeidsarket registrerer hver for seg, med hvor den kommer fram. Det gir ingen sum, poengsum eller samlet vurdering: hvis forfatterne forsvarer opptellingen, men lar det omstridte ordet stå i sammendraget, kan forsvaret ikke veie opp for den manglende rettelsen.",
     "about.checks": "Hva de automatiske kontrollene gjør",
@@ -1737,7 +1739,7 @@ details > summary { cursor: pointer; }
 
   function aboutHTML() {
     return '<article class="j-card j-about"><h2>' + esc(t("about.heading")) + "</h2>" +
-      ["source", "capacities", "checks", "notdo", "memory", "status"].map(function (k) { return "<h3>" + esc(t("about." + k)) + "</h3><p>" + esc(t("about." + k + "Text")) + "</p>"; }).join("") +
+      ["source", "capacities", "checks", "notdo", "memory", "status"].map(function (k) { return "<h3>" + esc(t("about." + k)) + "</h3><p>" + esc(t("about." + k + "Text")) + "</p>" + (k === "source" ? "<p>" + esc(t("about.reference")) + "</p>" : ""); }).join("") +
       "<h3>" + esc(t("about.letter")) + '</h3><p class="j-hint">' + esc(t("about.letterIntro")) + '</p><blockquote class="edc-quote">' + esc(t("about.letterText")) + "</blockquote>" +
       "<p>" + esc(t("about.docs")) + "</p></article>";
   }

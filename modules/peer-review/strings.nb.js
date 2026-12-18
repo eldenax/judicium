@@ -254,6 +254,8 @@
     "transfer.to08": "Prioritetsstrid → modul 08",
     "transfer.preview": "Forhåndsvisning av overføringsfilen",
     "transfer.withConf": "Ta med konfidensielle notater (av som standard)",
+    "transfer.notReadable04": "Modul 04 kan ikke lese denne filen ennå. Filen tar vare på den omstridte slutningen slik at den kan brukes senere.",
+    "transfer.notReadable08": "Modul 08 kan ikke lese denne filen ennå. Filen tar vare på prioritetsstriden slik at den kan brukes senere.",
     "transfer.download": "Last ned fil",
 
     "panel.heading": "Status",
@@ -338,7 +340,8 @@
 
     "about.heading": "Metode og kilder",
     "about.source": "Kilder",
-    "about.sourceText": "Elden, What Peer Review Can Establish About AI-Assisted Claims (revidert manuskript, AIW_101_R1_S1_S2), og forfatterens utviklingsnotat for modul 09. Manuskriptet undersøker hva en redaksjonell utveksling kan fastslå om en forfatters evne til å rekonstruere, skjelne, forsvare og revidere en slutning. Å stille det samme kravet om begrunnelser til en fagfellevurdering er en foreslått utvidelse; manuskriptet fastslår ikke dens diagnostiske treffsikkerhet.",
+    "about.reference": "Elden, Å. (år [CHECK]). What Peer Review Can Establish About AI-Assisted Claims. Revidert manuskript.",
+    "about.sourceText": "Elden, What Peer Review Can Establish About AI-Assisted Claims (revidert manuskript), og forfatterens utviklingsnotat for modul 09. Manuskriptet undersøker hva en redaksjonell utveksling kan fastslå om en forfatters evne til å rekonstruere, skjelne, forsvare og revidere en slutning. Å stille det samme kravet om begrunnelser til en fagfellevurdering er en foreslått utvidelse; manuskriptet fastslår ikke dens diagnostiske treffsikkerhet.",
     "about.unit": "Analyseenhet",
     "about.unitText": "Én innvending mot én påstand i en angitt manuskriptversjon. Om innvendingen holder, om tiltaket passer og hva som følger redaksjonelt, registreres hver for seg.",
     "about.modes": "Tre atskilte arbeidsområder",

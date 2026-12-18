@@ -8,7 +8,7 @@
     "app.title": "Institutional Answerability Audit",
     "app.module": "Module 05",
     "status.prototype": "Functional research prototype — empirical validation pending",
-    "status.theory": "Theoretical basis: published article; Constitutive Answerability Theory as a developing synthesis",
+    "status.theory": "Basis: published article; Constitutive Answerability Theory as a developing synthesis",
     "disclaimer":
       "JUDICIUM is a research-based reflective and analytical instrument. Its assessments depend on information supplied by the user. It does not independently establish the truth of claims, verify evidence, determine legal compliance or replace professional judgement.",
     "question.label": "Central diagnostic question",

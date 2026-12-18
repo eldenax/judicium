@@ -522,6 +522,7 @@
         var txt = JSON.stringify(payload, null, 2);
         document.getElementById("rqg-preview").innerHTML = '<p class="j-label">' + esc(t("transfer.preview")) + '</p><pre class="rqg-pre">' + esc(txt) + "</pre>" +
           (target === "academic-claim-builder" && !c.decision.approved ? '<p class="j-hint">' + esc(t("transfer.notApproved")) + "</p>" : "") +
+          (target === "warrant-continuity" ? '<p class="j-hint">' + esc(t("transfer.notReadable04")) + "</p>" : "") +
           '<button type="button" class="j-btn" data-act="send" data-target="' + target + '">' + esc(t("transfer.download")) + "</button>";
         break;
       }

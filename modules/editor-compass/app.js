@@ -231,7 +231,7 @@
 
   function aboutHTML() {
     return '<article class="j-card j-about"><h2>' + esc(t("about.heading")) + "</h2>" +
-      ["source", "capacities", "checks", "notdo", "memory", "status"].map(function (k) { return "<h3>" + esc(t("about." + k)) + "</h3><p>" + esc(t("about." + k + "Text")) + "</p>"; }).join("") +
+      ["source", "capacities", "checks", "notdo", "memory", "status"].map(function (k) { return "<h3>" + esc(t("about." + k)) + "</h3><p>" + esc(t("about." + k + "Text")) + "</p>" + (k === "source" ? "<p>" + esc(t("about.reference")) + "</p>" : ""); }).join("") +
       "<h3>" + esc(t("about.letter")) + '</h3><p class="j-hint">' + esc(t("about.letterIntro")) + '</p><blockquote class="edc-quote">' + esc(t("about.letterText")) + "</blockquote>" +
       "<p>" + esc(t("about.docs")) + "</p></article>";
   }

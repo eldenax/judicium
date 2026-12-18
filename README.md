@@ -16,13 +16,13 @@ Every module carries one of three status labels: *conceptual prototype*, *functi
 |---|---|---|---|
 | **01** | **Academic Claim Builder** | **Academic argumentation; the author's claim-builder skills** | **Conceptual prototype** |
 | **02** | **AI Use Compass** | **Epistemic ownership and transparency; the author's published AI Use Compass** | **Conceptual prototype** |
-| **03** | **Editor Compass** | **Inferential answerability; the author's revised manuscript on what peer review can establish about AI-assisted claims** | **Conceptual prototype** |
-| **04** | **Warrant Continuity Checker** | **Warrant Continuity Principle** | **Functional research prototype — empirical validation pending** |
+| **03** | **Editor Compass** | **Inferential answerability; Elden (year [CHECK]), *What Peer Review Can Establish About AI-Assisted Claims*, revised manuscript** | **Conceptual prototype** |
+| **04** | **Warrant Continuity Checker** | **Warrant Continuity Principle; Elden (2026), *The Warrant Continuity Principle*, manuscript** | **Functional research prototype — empirical validation pending** |
 | **05** | **Institutional Answerability Audit** | **Elden & Trncik (2026); Constitutive Answerability Theory (developing synthesis)** | **Functional research prototype — empirical validation pending** |
-| **06** | **Indicator Integrity Compass** | **Principle of Indicator Non-Self-Validation (Elden, 2026)** | **Functional research prototype — empirical validation pending** |
-| **07** | **Formation Compass** | **A philosophical account of human formation (Elden, manuscript); structural curvature (Elden, manuscript)** | **Functional research prototype — empirical validation pending** |
+| **06** | **Indicator Integrity Compass** | **Principle of Indicator Non-Self-Validation; Elden (2026), *When environmental targets are met*, manuscript, revision 5** | **Functional research prototype — empirical validation pending** |
+| **07** | **Formation Compass** | **A philosophical account of human formation; Elden (year [CHECK]), *What Is Formation?*, manuscript; structural curvature: Elden (year [CHECK]), *Mediated Formation and the Conditions of Transformation in Predictive Environments*, manuscript** | **Functional research prototype — empirical validation pending** |
 | **08** | **Research Question Genealogy** | **Historical and epistemological reconstruction (Elden Frame working protocol)** | **Conceptual prototype** |
-| **09** | **Peer Review Second Opinion** | **Reciprocal epistemic answerability; Elden, *What Peer Review Can Establish About AI-Assisted Claims* (manuscript)** | **Conceptual prototype** |
+| **09** | **Peer Review Second Opinion** | **Reciprocal epistemic answerability; Elden (year [CHECK]), *What Peer Review Can Establish About AI-Assisted Claims*, revised manuscript** | **Conceptual prototype** |
 
 ## All modules in one file
 

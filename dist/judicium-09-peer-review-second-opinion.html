@@ -1373,6 +1373,8 @@ details > summary { cursor: pointer; }
     "transfer.preview": "Preview of the transfer file",
     "transfer.withConf": "Include confidential notes (off by default)",
     "transfer.download": "Download file",
+    "transfer.notReadable04": "Module 04 cannot read this file yet. The file records the disputed inference so it can be used later.",
+    "transfer.notReadable08": "Module 08 cannot read this file yet. The file records the priority dispute so it can be used later.",
 
     "panel.heading": "Status",
     "panel.noMode": "Choose a workspace to begin.",
@@ -1456,7 +1458,8 @@ details > summary { cursor: pointer; }
 
     "about.heading": "Method and sources",
     "about.source": "Sources",
-    "about.sourceText": "Elden, What Peer Review Can Establish About AI-Assisted Claims (revised manuscript, AIW_101_R1_S1_S2), and the author's development brief for Module 09. The manuscript examines what an editorial exchange can establish about an author's ability to reconstruct, discriminate, defend and revise an inference. Applying the same demand for reasons to a review is a proposed extension; the manuscript does not establish its diagnostic accuracy.",
+    "about.reference": "Elden, Å. (year [CHECK]). What Peer Review Can Establish About AI-Assisted Claims. Revised manuscript.",
+    "about.sourceText": "Elden, What Peer Review Can Establish About AI-Assisted Claims (revised manuscript), and the author's development brief for Module 09. The manuscript examines what an editorial exchange can establish about an author's ability to reconstruct, discriminate, defend and revise an inference. Applying the same demand for reasons to a review is a proposed extension; the manuscript does not establish its diagnostic accuracy.",
     "about.unit": "Unit of analysis",
     "about.unitText": "One objection to one claim in a specified manuscript version. Whether the objection is valid, whether the remedy suits it and what follows editorially are recorded separately.",
     "about.modes": "Three separate workspaces",
@@ -1730,6 +1733,8 @@ details > summary { cursor: pointer; }
     "transfer.to08": "Prioritetsstrid → modul 08",
     "transfer.preview": "Forhåndsvisning av overføringsfilen",
     "transfer.withConf": "Ta med konfidensielle notater (av som standard)",
+    "transfer.notReadable04": "Modul 04 kan ikke lese denne filen ennå. Filen tar vare på den omstridte slutningen slik at den kan brukes senere.",
+    "transfer.notReadable08": "Modul 08 kan ikke lese denne filen ennå. Filen tar vare på prioritetsstriden slik at den kan brukes senere.",
     "transfer.download": "Last ned fil",
 
     "panel.heading": "Status",
@@ -1814,7 +1819,8 @@ details > summary { cursor: pointer; }
 
     "about.heading": "Metode og kilder",
     "about.source": "Kilder",
-    "about.sourceText": "Elden, What Peer Review Can Establish About AI-Assisted Claims (revidert manuskript, AIW_101_R1_S1_S2), og forfatterens utviklingsnotat for modul 09. Manuskriptet undersøker hva en redaksjonell utveksling kan fastslå om en forfatters evne til å rekonstruere, skjelne, forsvare og revidere en slutning. Å stille det samme kravet om begrunnelser til en fagfellevurdering er en foreslått utvidelse; manuskriptet fastslår ikke dens diagnostiske treffsikkerhet.",
+    "about.reference": "Elden, Å. (år [CHECK]). What Peer Review Can Establish About AI-Assisted Claims. Revidert manuskript.",
+    "about.sourceText": "Elden, What Peer Review Can Establish About AI-Assisted Claims (revidert manuskript), og forfatterens utviklingsnotat for modul 09. Manuskriptet undersøker hva en redaksjonell utveksling kan fastslå om en forfatters evne til å rekonstruere, skjelne, forsvare og revidere en slutning. Å stille det samme kravet om begrunnelser til en fagfellevurdering er en foreslått utvidelse; manuskriptet fastslår ikke dens diagnostiske treffsikkerhet.",
     "about.unit": "Analyseenhet",
     "about.unitText": "Én innvending mot én påstand i en angitt manuskriptversjon. Om innvendingen holder, om tiltaket passer og hva som følger redaksjonelt, registreres hver for seg.",
     "about.modes": "Tre atskilte arbeidsområder",
@@ -2368,7 +2374,7 @@ details > summary { cursor: pointer; }
 
   function aboutHTML() {
     return '<article class="j-card j-about"><h2>' + esc(t("about.heading")) + "</h2>" +
-      ["source", "unit", "modes", "checks", "notdo", "memory", "status"].map(function (k) { return "<h3>" + esc(t("about." + k)) + "</h3><p>" + esc(t("about." + k + "Text")) + "</p>"; }).join("") +
+      ["source", "unit", "modes", "checks", "notdo", "memory", "status"].map(function (k) { return "<h3>" + esc(t("about." + k)) + "</h3><p>" + esc(t("about." + k + "Text")) + "</p>" + (k === "source" ? "<p>" + esc(t("about.reference")) + "</p>" : ""); }).join("") +
       "<h3>" + esc(t("obj.findings")) + '</h3><dl class="j-classlist">' + P.DIM_KEYS.map(function (d) { return "<dt>" + esc(t("dim." + d)) + "</dt><dd>" + esc(names(P.DIMENSIONS[d], "val." + d + ".")) + "</dd>"; }).join("") + "</dl>" +
       "<p>" + esc(t("about.docs")) + "</p></article>";
   }
@@ -2598,7 +2604,9 @@ details > summary { cursor: pointer; }
         var payload = JSON.stringify(P.transfer(c, target, withConf), null, 2);
         document.getElementById("prs-preview").innerHTML = '<p class="j-label">' + esc(t("transfer.preview")) + "</p>" +
           '<label class="j-check"><input type="checkbox" id="prs-withconf" data-act="preview" data-target="' + target + '"' + (withConf ? " checked" : "") + "> <span>" + esc(t("transfer.withConf")) + "</span></label>" +
-          '<pre class="prs-pre">' + esc(payload) + "</pre>" + btn("send", t("transfer.download"), ' data-target="' + target + '"');
+          '<pre class="prs-pre">' + esc(payload) + "</pre>" +
+          (target === "warrant-continuity" ? '<p class="j-hint">' + esc(t("transfer.notReadable04")) + "</p>" : target === "question-genealogy" ? '<p class="j-hint">' + esc(t("transfer.notReadable08")) + "</p>" : "") +
+          btn("send", t("transfer.download"), ' data-target="' + target + '"');
         break;
       }
       case "send": {

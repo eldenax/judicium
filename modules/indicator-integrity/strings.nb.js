@@ -8,7 +8,7 @@
     "app.title": "Indikatorintegritetskompass",
     "app.module": "Modul 06",
     "status.prototype": "Funksjonell forskningsprototyp — empirisk validering gjenstår",
-    "status.theory": "Teoretisk grunnlag: Elden (2026), When environmental targets are met, forskningsmanuskript, revisjon 5",
+    "status.theory": "Grunnlag: Elden (2026), When environmental targets are met, manuskript, revisjon 5",
     disclaimer:
       "JUDICIUM er et forskningsbasert verktøy for refleksjon og analyse. Vurderingene bygger på opplysninger som brukeren selv oppgir. Verktøyet fastslår ikke selvstendig om påstander er sanne, verifiserer ikke evidens, avgjør ikke om noe er lovlig og erstatter ikke faglig skjønn.",
     notice:
@@ -429,7 +429,7 @@
     "report.col.use": "Bruk",
     "report.col.rival": "Forklaring",
     "report.source": "Kilde",
-    "report.citation": "Elden, Å. (2026). When environmental targets are met: What success tells us about sustainability indicators. Forskningsmanuskript, revisjon 5. NLA Høgskolen.",
+    "report.citation": "Elden, Å. (2026). When environmental targets are met: What success tells us about sustainability indicators. Manuskript, revisjon 5.",
 
     "about.heading": "Metode og kilder",
     "about.source": "Kilde",

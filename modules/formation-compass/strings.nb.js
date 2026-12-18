@@ -10,7 +10,7 @@
     "app.module": "Modul 07",
     "status.prototype": "Funksjonell forskningsprototyp — empirisk validering gjenstår",
     "status.theory":
-      "Teoretisk grunnlag: Elden, What Is Formation? Toward a Philosophical Account of Human Formation (manuskript), §§ 4–7 og 9; strukturell krumning fra Elden, Mediated Formation and the Conditions of Transformation in Predictive Environments (manuskript), §§ 3–4.",
+      "Grunnlag: Elden, What Is Formation? Toward a Philosophical Account of Human Formation (manuskript), §§ 4–7 og 9; strukturell krumning fra Elden, Mediated Formation and the Conditions of Transformation in Predictive Environments (manuskript), §§ 3–4.",
     disclaimer:
       "JUDICIUM er et forskningsbasert refleksjons- og analyseverktøy. Vurderingene bygger på opplysninger brukeren selv oppgir. Verktøyet fastslår ikke selvstendig om påstander er sanne, verifiserer ikke evidens, avgjør ikke om noe er i samsvar med lov og erstatter ikke faglig skjønn.",
     notice:
@@ -513,7 +513,7 @@
     "report.versions": "Versjonshistorikk",
     "report.source": "Kilder",
     "report.citation":
-      "Elden, Å. What Is Formation? Toward a Philosophical Account of Human Formation. Manuskript. Elden, Å. Mediated Formation and the Conditions of Transformation in Predictive Environments. Manuskript (finnes kun med engelsk tittel).",
+      "Elden, Å. (år [CHECK]). What Is Formation? Toward a Philosophical Account of Human Formation. Manuskript. Elden, Å. (år [CHECK]). Mediated Formation and the Conditions of Transformation in Predictive Environments. Manuskript (finnes kun med engelsk tittel).",
     "report.mode": "Vurderingsmodus",
 
     "about.heading": "Metode og kilder",

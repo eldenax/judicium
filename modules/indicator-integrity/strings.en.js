@@ -8,7 +8,7 @@
     "app.title": "Indicator Integrity Compass",
     "app.module": "Module 06",
     "status.prototype": "Functional research prototype — empirical validation pending",
-    "status.theory": "Theoretical basis: Elden (2026), When environmental targets are met, research manuscript, revision 5",
+    "status.theory": "Basis: Elden (2026), When environmental targets are met, manuscript, revision 5",
     disclaimer:
       "JUDICIUM is a research-based reflective and analytical instrument. Its assessments depend on information supplied by the user. It does not independently establish the truth of claims, verify evidence, determine legal compliance or replace professional judgement.",
     notice:
@@ -429,7 +429,7 @@
     "report.col.use": "Use",
     "report.col.rival": "Rival",
     "report.source": "Source",
-    "report.citation": "Elden, Å. (2026). When environmental targets are met: What success tells us about sustainability indicators. Research manuscript, revision 5. NLA University College.",
+    "report.citation": "Elden, Å. (2026). When environmental targets are met: What success tells us about sustainability indicators. Manuscript, revision 5.",
 
     "about.heading": "Method and sources",
     "about.source": "Source",

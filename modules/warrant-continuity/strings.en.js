@@ -307,7 +307,7 @@
     "report.col.responsibility": "Responsibility",
     "report.source": "Theoretical source",
     "report.citation":
-      "Elden, Å. (2026). The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance. Research manuscript.",
+      "Elden, Å. (2026). The Warrant Continuity Principle: Evidential Responsibility at Institutional Decision Handoffs in Generative AI Governance. Manuscript.",
 
     "about.heading": "Method and sources",
     "about.source": "Source",

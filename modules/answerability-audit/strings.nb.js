@@ -13,7 +13,7 @@
     "app.title": "Revisjon av institusjonell svarevne",
     "app.module": "Modul 05",
     "status.prototype": "Funksjonell forskningsprototyp — empirisk validering gjenstår",
-    "status.theory": "Teoretisk grunnlag: publisert artikkel; konstitutiv svarevneteori som en syntese under utvikling",
+    "status.theory": "Grunnlag: publisert artikkel; konstitutiv svarevneteori som en syntese under utvikling",
     "disclaimer":
       "JUDICIUM er et forskningsbasert verktøy for refleksjon og analyse. Vurderingene bygger på opplysninger som brukeren selv oppgir. Verktøyet fastslår ikke selvstendig om påstander er sanne, verifiserer ikke evidens, avgjør ikke om noe er lovlig og erstatter ikke faglig skjønn.",
     "question.label": "Det sentrale diagnostiske spørsmålet",
