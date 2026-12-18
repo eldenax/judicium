@@ -70,6 +70,7 @@ for (const m of modules) {
     en: {
       suiteFull: S09.en["app.suiteFull"],
       disclaimer: S09.en.disclaimer,
+      docTitle: "JUDICIUM · Research Suite",
       overview: "Overview",
       modules: "Modules",
       intro: "Nine browser-local research modules. Each opens in its own frame, keeps its own entries and saved records, and runs entirely in this browser: nothing is sent anywhere.",
@@ -82,6 +83,7 @@ for (const m of modules) {
     nb: {
       suiteFull: S09.nb["app.suiteFull"],
       disclaimer: S09.nb.disclaimer,
+      docTitle: "JUDICIUM · Forskningsverktøy",
       overview: "Oversikt",
       modules: "Moduler",
       intro: "Ni forskningsmoduler som kjører lokalt i nettleseren. Hver åpnes i sin egen ramme, har sine egne registreringer og lagrede poster og kjører bare i denne nettleseren: ingenting sendes noe sted.",
@@ -171,6 +173,7 @@ body { display: grid; grid-template-rows: auto 1fr; }
   function route() { var m = /^#m(\\d\\d)$/.exec(location.hash); return m && DATA.modules.some(function (x) { return x.no === m[1]; }) ? m[1] : "overview"; }
   function renderChrome() {
     document.documentElement.lang = lang;
+    document.title = T("docTitle");
     document.getElementById("s-full").textContent = T("suiteFull");
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     var cur = route();

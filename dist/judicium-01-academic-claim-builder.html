@@ -263,6 +263,13 @@ details > summary { cursor: pointer; }
 .j-legend .j-provenance { margin: 0 0.4rem 0 0; }
 .j-classlist { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 0.9rem; align-items: baseline; }
 .j-classlist dd { margin: 0; }
+@media (max-width: 600px) {
+  /* Narrow screens: stack each classification above its description, and let long labels wrap. */
+  .j-classlist { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .j-classlist dd { margin-bottom: 0.6rem; }
+  .j-classlist .j-class, .j-table .j-class { white-space: normal; max-width: 100%; }
+  .j-table th, .j-table td { padding: 0.35rem 0.3rem; overflow-wrap: anywhere; }
+}
 .j-report .j-notice { margin: 0.8rem 0; }
 
 @media print {
