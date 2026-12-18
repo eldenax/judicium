@@ -1,6 +1,6 @@
 # Methodology · Module 05 · Institutional Answerability Audit
 
-This document maps every question, rule and classification in Module 05 to its source. Implementation choices made during development are listed separately (IC5-1 to IC5-14). The author approved all of them on 17 December 2026.
+This document maps every question, rule and classification in Module 05 to its source. Implementation choices made during development are listed separately (IC5-1 to IC5-15). The author approved IC5-1 to IC5-14 on 17 December 2026; IC5-15, and the amendment to IC5-14, were added on 18 December 2026 and await approval.
 
 Source codes used below:
 
@@ -41,7 +41,7 @@ The institutional route is assessed for the class of decisions. The cognitive ro
 | Who is affected, and how? | I, central question |
 | Who is supposed to answer for these determinations? | A §2; I |
 
-Only the class of decisions is used in classification (rule A0). The named bearer and the institution's authority are recorded but never used as evidence that a bearer is constituted. This is how the software applies P1 (IC5-14).
+Only the class of decisions is used as a positive input to classification (rule A0). The named bearer and the institution's authority are recorded but never used as evidence that a bearer is constituted. This is how the software applies P1 (IC5-14). The absence of a named bearer is used in one direction only: it withholds *supported* (rule A6b, IC5-15).
 
 ## Stage 2 · Seven background conditions (A §3, pp. 8–9; I)
 
@@ -96,7 +96,8 @@ Each rule carries an id, which the interface shows next to its reason. Rule text
 | A3 / A3d | A site is placed (A3), or grasp is distributed (A3d) | Continue | A p. 10 |
 | A4 | Any condition impaired or displaced | Answerability partially supported | I (non-compensation); A p. 9 (degrees); IC5-4 |
 | A5 | Any condition not known | Insufficient evidence for assessment | IC5-5 |
-| A6 | All seven conditions present | Answerability supported | I; IC5-4 |
+| A6b | All seven conditions present, but no bearer named | Conditions supported, but no bearer identified | IC5-15 |
+| A6 | All seven conditions present and a bearer named | Answerability supported | I; IC5-4; IC5-15 |
 | PX | Proxies listed and the result is not *supported* | Reported only; does not change the result | A §6.1; IC5-6 |
 
 ### Cognitive route (Route B), reported separately
@@ -120,7 +121,8 @@ The author proposed five classifications (I). The software uses them as follows:
 
 | Proposed (I) | In the software |
 |---|---|
-| Answerability supported | Route A: *supported* |
+| Answerability supported | Route A: *supported* (a bearer is named) |
+| — | Route A: *noBearer*: conditions supported, but no bearer identified (IC5-15) |
 | Answerability partially supported | Route A: *partial* |
 | Institutional non-constitution indicated | Route A: *nonConstitution* |
 | Possible cognitive inaccessibility | Route B: *possible* |
@@ -181,7 +183,7 @@ Module 04's classification is recomputed from the imported data and shown for re
 | Building permits | Illustrative, written for the software |
 | University admissions | Illustrative, written for the software |
 
-## Implementation choices (approved by the author on 17 December 2026)
+## Implementation choices (IC5-1 to IC5-14 approved by the author on 17 December 2026)
 
 - **IC5-1** One audit per class of decisions; several audits per record.
 - **IC5-2** Four condition statuses: present, impaired, displaced, not known.
@@ -196,6 +198,7 @@ Module 04's classification is recomputed from the imported data and shown for re
 - **IC5-11** Route A and Route B are shown side by side and never merged into one verdict.
 - **IC5-12** Each result shows a response drawn from A §8.
 - **IC5-13** The Module 04 import mapping above.
-- **IC5-14** The named bearer and the institution's authority are not classification inputs.
+- **IC5-14** The named bearer and the institution's authority are never evidence that a bearer is constituted. (Amended on 18 December 2026: the absence of a named bearer now withholds *supported*; see IC5-15.)
+- **IC5-15** If every condition is present and a site is placed, but no bearer is named, the result is *Conditions supported, but no bearer identified*, not *Answerability supported*. A bearer may be a person, an office or an authorised team, so distributed agency remains possible. Naming a bearer is necessary for *supported* but never sufficient. Route B is still assessed. Added on 18 December 2026 at the author's instruction, following an external review; the rule and its wording were drafted by Claude and await the author's approval.
 
 No numbers, scores, percentages or weights are computed anywhere. The tests check this.

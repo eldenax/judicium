@@ -40,7 +40,7 @@
     return J.i18n.getLang() === "nb" ? s.replace(".", ",") : s;
   }
   var TONE_EV = { support: "ok", equivalence: "warn", rivalFavoured: "bad", indeterminate: "none" };
-  var TONE_CL = { overstatement: "bad", notOverstated: "ok", unresolved: "none", notAssessed: "none" };
+  var TONE_CL = { withinRange: "ok", pointOnly: "warn", notOverstated: "ok", rangeOnly: "warn", overstatement: "bad", unresolved: "none", notAssessed: "none" };
   var TONE_IN = { selfConfirmation: "bad", recursive: "bad", notEstablished: "none", unresolved: "none", notAssessed: "none" };
   function chip(prefix, tone, c, extra) {
     return '<span class="j-class" data-tone="' + tone[c] + '">' + esc(t(prefix + c)) + (extra ? " · " + esc(extra) : "") + "</span>";

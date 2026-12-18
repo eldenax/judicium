@@ -175,10 +175,12 @@
     "dim.modalB": "Hypotetisk og betinget (§5, tabell 2)",
 
     "classA.supported": "Svarevnen er underbygd",
+    "classA.noBearer": "Vilkårene er underbygd, men ingen bærer er identifisert",
     "classA.partial": "Svarevnen er delvis underbygd",
     "classA.nonConstitution": "Tegn på manglende institusjonell konstitusjon",
     "classA.insufficient": "For lite evidens for vurdering",
     "classADesc.supported": "Et sted er satt til å veie grunnene, og alle bakgrunnsvilkårene er oppgitt å være til stede for denne klassen av beslutninger.",
+    "classADesc.noBearer": "Et sted er satt til å veie grunnene, og alle bakgrunnsvilkårene er oppgitt å være til stede, men ingen er navngitt som skal svare for disse avgjørelsene.",
     "classADesc.partial": "Et sted er satt til å veie grunnene, men minst ett bakgrunnsvilkår er svekket eller fortrengt. Artikkelen kaller dette svekket handleevne snarere enn manglende konstitusjon (§3).",
     "classADesc.nonConstitution": "Ikke noe sted i beslutningsstrukturen er satt til å veie systemets grunner mot opplysningene i saken. Embeter, prosedyrer og myndighet kan bestå, men ingen svarende bærer er konstituert for denne klassen (§3).",
     "classADesc.insufficient": "Det er ikke oppgitt nok til å vurdere den institusjonelle veien.",
@@ -205,6 +207,7 @@
       "Intet enkelt sted veier grunnene, men en autorisert gruppe kan rekonstruere begrunnelsen, vurdere relevansen, høre motevidens og endre avgjørelsen. Grepet kan være fordelt i stedet for fraværende (§3, s. 10).",
     "rule.A4": "Terskelen er nådd, men noen vilkår er svekket ({impaired}) eller fortrengt ({displaced}). Styrke i andre vilkår veier ikke opp for dem.",
     "rule.A5": "Terskelen er nådd, men disse vilkårene er ennå ikke fastslått: {items}.",
+    "rule.A6b": "Alle bakgrunnsvilkårene er oppgitt å være til stede, men ingen bærer er navngitt. Svarevnen kan ikke utøves før det er klart hvem som skal svare: en person, et embete eller et autorisert team.",
     "rule.A6": "Terskelen er nådd, og alle bakgrunnsvilkårene er oppgitt å være til stede for denne klassen av beslutninger.",
     "rule.PX":
       "Institusjonen viser til: {items}. Dette kan støtte svarevnen der det finnes en bærer, men ingen av dem viser at en bærer er konstituert (§3, §6.1).",

@@ -131,8 +131,8 @@
       F.choice("declaration.authors", t("d.authors"), null, opts(A.AUTHORS, "auth.")) +
       F.choice("declaration.lang", t("d.lang"), null, [["", t("d.langFollow")]].concat(opts(A.OUT_LANGS, "dlang."))) +
       F.text("declaration.details", t("d.details"), t("d.detailsPh"), { line: true }) +
-      '<pre class="auc-out" id="auc-decl">' + esc(A.declarationText(c, declLang())) + "</pre>" +
-      '<div class="j-row"><button type="button" class="j-btn" data-act="copy" data-what="decl">' + esc(t("d.copy")) + '</button><button type="button" class="j-btn" data-act="dl" data-what="decl">' + esc(t("d.txt")) + "</button></div>");
+      F.check("declaration.confirmed", t("d.confirm")) +
+      '<div id="auc-declbox">' + declHTML(c) + "</div>");
 
     return '<section class="j-card"><h2>' + esc(t("case.heading")) + "</h2>" + F.text("caseId", t("case.id"), t("case.idHint"), { line: true }) + "</section>" +
       setup + s1 + s2 + sMap + s3 + s4 + s5;
@@ -280,7 +280,7 @@
       (warn ? "<h3>" + esc(t("panel.warnings")) + prov("check") + "</h3>" + warn : "") +
       "<h3>" + esc(t("report.notes")) + prov("entry") + "</h3>" + (notes ? table(notes) : "<p>" + esc(t("report.none")) + "</p>") +
       "<h3>" + esc(t("report.log")) + prov("generated") + '</h3><pre class="auc-out">' + esc(A.log(c, uiLang())) + "</pre>" +
-      "<h3>" + esc(t("report.declaration")) + prov("generated") + '</h3><pre class="auc-out">' + esc(A.declarationText(c, declLang())) + "</pre>" +
+      "<h3>" + esc(t("report.declaration")) + prov("generated") + "</h3>" + declOut(c) +
       "<h3>" + esc(t("panel.checks")) + prov("check") + "</h3>" + (res.checks.length ? "<ul>" + res.checks.map(function (x) { return "<li>" + esc(checkText(x)) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(t("panel.none")) + "</p>") +
       "<h3>" + esc(t("panel.open")) + prov("open") + "</h3>" + (res.open.length ? "<ul>" + res.open.map(function (x) { return "<li>" + esc(checkText(x)) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(t("panel.none")) + "</p>") +
       '<p class="j-notice">' + esc(t("notice")) + "</p></article>";
@@ -310,6 +310,7 @@
   }
   var rendering = false;
   function render() {
+    A.lapseConfirmation(data());
     rendering = true;
     try {
       draw();
@@ -338,10 +339,14 @@
       return;
     }
     var c = data();
+    if (A.lapseConfirmation(c)) {
+      var box = document.querySelector('[data-path="declaration.confirmed"]');
+      if (box) box.checked = false;
+    }
     var res = A.check(c);
     document.getElementById("j-live").innerHTML = panelHTML(res);
     document.getElementById("auc-log").textContent = A.log(c, uiLang());
-    document.getElementById("auc-decl").textContent = A.declarationText(c, declLang());
+    document.getElementById("auc-declbox").innerHTML = declHTML(c);
     document.getElementById("auc-nudge").innerHTML = nudgeHTML(res);
     document.getElementById("auc-map").innerHTML = mapHTML(res) + belowHTML(res);
     F.refreshVisibility(document.getElementById("j-form"));
@@ -359,6 +364,8 @@
     if (!path) return;
     var v = el.type === "checkbox" ? el.checked : el.value;
     J.ui.set(data(), path, v);
+    /* The confirmation applies to the declaration as it reads now (IC2-16). */
+    if (path === "declaration.confirmed") data().declaration.confirmedFor = v ? A.declarationKey(data()) : "";
     markDirty();
     /* Institution names relabel the tool list, the badges and the reflection questions. */
     var structural = el.type === "radio" || el.type === "checkbox" || /^institution\./.test(path);
@@ -384,7 +391,17 @@
   function outText(what) {
     return what === "log" ? A.log(data(), uiLang()) : A.declarationText(data(), declLang());
   }
+  /* The declaration, or the reason it is withheld (IC2-15, IC2-16). */
+  function declOut(c) {
+    var gate = A.declarationGate(c);
+    return gate ? '<p class="j-notice" id="auc-decl-withheld">' + esc(t("d.withheld." + gate)) + "</p>" : '<pre class="auc-out" id="auc-decl">' + esc(A.declarationText(c, declLang())) + "</pre>";
+  }
+  function declHTML(c) {
+    var off = A.declarationGate(c) ? " disabled" : "";
+    return declOut(c) + '<div class="j-row"><button type="button" class="j-btn" data-act="copy" data-what="decl"' + off + ">" + esc(t("d.copy")) + '</button><button type="button" class="j-btn" data-act="dl" data-what="decl"' + off + ">" + esc(t("d.txt")) + "</button></div>";
+  }
   function copyText(what) {
+    if (what !== "log" && A.declarationGate(data())) return;
     var txt = outText(what);
     function fallback() {
       var pre = document.getElementById(what === "log" ? "auc-log" : "auc-decl");
@@ -421,6 +438,7 @@
         break;
       case "dl": {
         var what = b.getAttribute("data-what");
+        if (what !== "log" && A.declarationGate(c)) break;
         var name = t(what === "log" ? "file.log" : "file.decl") + (c.work.title ? "-" + J.ui.slug(c.work.title) : "") + ".txt";
         J.ui.download(name, outText(what), "text/plain;charset=utf-8");
         break;

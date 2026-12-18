@@ -327,3 +327,26 @@ test("Value of information: incomplete or invalid input gives no calculation and
   assert.equal(JSON.stringify(I.classify(copy)), before);
   assert.ok(I.voi(ex.review.voi), "the §4.3 example carries the §7.3 figures");
 });
+
+test("Claim check against a plausible range (IC6-19): the whole range is used, not only its upper end", () => {
+  const u = use();
+  // External review scenario: P(E|H1) = P(E|H2) = 0.50, plausible LR 0.57 to 2.00, claimed factor 1.90.
+  Object.assign(u.rivals[0], { mode: "numeric", p1: "0.5", p2: "0.5", p1lo: "0.4", p1hi: "0.8", p2lo: "0.4", p2hi: "0.7" });
+  u.inference.claimedFactor = "1.9";
+  let r = first(u);
+  assert.equal(r.evidence.result, "equivalence");
+  assert.ok(ids(r.evidence).includes("C5"), "the direction of support is not robust");
+  assert.equal(r.claim.result, "rangeOnly", "a gain reached only near the top of the range is not 'within the evidence'");
+  assert.ok(I.classify(u).outstanding.some((o) => o.key === "out.review.independentCheck"), "a range-only claim asks for review");
+  u.inference.claimedFactor = "2.5";
+  assert.equal(first(u).claim.result, "overstatement");
+  assert.deepEqual(ids(first(u).claim), ["O1r"]);
+  u.inference.claimedFactor = "0.8";
+  assert.equal(first(u).claim.result, "pointOnly");
+  u.inference.claimedFactor = "0.5";
+  assert.equal(first(u).claim.result, "withinRange");
+  // Without a range, the point estimate is the comparison, as before.
+  Object.assign(u.rivals[0], { p1lo: "", p1hi: "", p2lo: "", p2hi: "" });
+  u.inference.claimedFactor = "1";
+  assert.equal(first(u).claim.result, "notOverstated");
+});

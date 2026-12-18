@@ -25,7 +25,7 @@
   /* Routes by which a constituted bearer might reach the deciding grounds (§4, pp. 13–15). */
   A.REACH_ROUTES = ["selfDerivation", "certifyingRecord", "decomposition", "counterfactual", "calibratedExpertise"];
 
-  A.ROUTE_A = ["supported", "partial", "nonConstitution", "insufficient"];
+  A.ROUTE_A = ["supported", "noBearer", "partial", "nonConstitution", "insufficient"];
   A.ROUTE_B = ["notAssessed", "deferred", "noConcern", "possible", "insufficient"];
 
   function filled(s) {
@@ -123,6 +123,10 @@
       } else if (unknown.length) {
         result = "insufficient";
         rules.push({ id: "A5", params: { items: unknown } });
+      } else if (!filled(a.domain.bearer)) {
+        // Conditions alone do not settle who is to answer: no positive result without a named bearer (IC5-15).
+        result = "noBearer";
+        rules.push({ id: "A6b" });
       } else {
         result = "supported";
         rules.push({ id: "A6" });

@@ -1063,7 +1063,7 @@ details > summary { cursor: pointer; }
   /* Routes by which a constituted bearer might reach the deciding grounds (§4, pp. 13–15). */
   A.REACH_ROUTES = ["selfDerivation", "certifyingRecord", "decomposition", "counterfactual", "calibratedExpertise"];
 
-  A.ROUTE_A = ["supported", "partial", "nonConstitution", "insufficient"];
+  A.ROUTE_A = ["supported", "noBearer", "partial", "nonConstitution", "insufficient"];
   A.ROUTE_B = ["notAssessed", "deferred", "noConcern", "possible", "insufficient"];
 
   function filled(s) {
@@ -1161,6 +1161,10 @@ details > summary { cursor: pointer; }
       } else if (unknown.length) {
         result = "insufficient";
         rules.push({ id: "A5", params: { items: unknown } });
+      } else if (!filled(a.domain.bearer)) {
+        // Conditions alone do not settle who is to answer: no positive result without a named bearer (IC5-15).
+        result = "noBearer";
+        rules.push({ id: "A6b" });
       } else {
         result = "supported";
         rules.push({ id: "A6" });
@@ -1303,7 +1307,7 @@ details > summary { cursor: pointer; }
   I.REVIEW = ["consequences", "reversibility", "cost", "risk", "independentCheck", "reviewer", "trigger"];
 
   I.EVIDENCE = ["support", "equivalence", "rivalFavoured", "indeterminate"];
-  I.CLAIM_RESULTS = ["overstatement", "notOverstated", "unresolved", "notAssessed"];
+  I.CLAIM_RESULTS = ["withinRange", "pointOnly", "notOverstated", "rangeOnly", "overstatement", "unresolved", "notAssessed"];
   I.INSTITUTION = ["selfConfirmation", "recursive", "notEstablished", "unresolved", "notAssessed"];
   I.RIVAL_STATUS = ["credible", "notCredible", "unresolved"];
   I.STRENGTHS = ["slight", "substantial"];
@@ -1584,10 +1588,17 @@ details > summary { cursor: pointer; }
     if (cmp.result === "indeterminate") return { result: "unresolved", rules: [{ id: "O5" }] };
 
     if (factor !== null && cmp.lr !== null) {
-      var ceiling = cmp.lrMax !== null ? cmp.lrMax : cmp.lr;
-      if (factor > ceiling) rules.push({ id: "O1", params: { claimed: factor, lr: ceiling } });
-      else rules.push({ id: "O2", params: { claimed: factor, lr: ceiling } });
-      return { result: factor > ceiling ? "overstatement" : "notOverstated", rules: rules };
+      // With a plausible range, a claim is judged against the whole range, not only its upper end (IC6-19).
+      if (cmp.lrMin !== null && cmp.lrMax !== null) {
+        var p = { claimed: factor, lr: cmp.lr, lo: cmp.lrMin, hi: cmp.lrMax };
+        if (factor > cmp.lrMax) return { result: "overstatement", rules: [{ id: "O1r", params: p }] };
+        if (factor > cmp.lr) return { result: "rangeOnly", rules: [{ id: "O2c", params: p }] };
+        if (factor > cmp.lrMin) return { result: "pointOnly", rules: [{ id: "O2p", params: p }] };
+        return { result: "withinRange", rules: [{ id: "O2r", params: p }] };
+      }
+      if (factor > cmp.lr) rules.push({ id: "O1", params: { claimed: factor, lr: cmp.lr } });
+      else rules.push({ id: "O2", params: { claimed: factor, lr: cmp.lr } });
+      return { result: factor > cmp.lr ? "overstatement" : "notOverstated", rules: rules };
     }
     var supported =
       cmp.result === "equivalence" ? 0 : cmp.result === "rivalFavoured" ? -1 : cmp.strength ? LEVEL[cmp.strength] : null;
@@ -1720,7 +1731,7 @@ details > summary { cursor: pointer; }
       });
 
     var flagged = rivals.some(function (x) {
-      return x.claim.result === "overstatement" || x.institution.result === "selfConfirmation" || x.institution.result === "recursive";
+      return x.claim.result === "overstatement" || x.claim.result === "rangeOnly" || x.institution.result === "selfConfirmation" || x.institution.result === "recursive";
     });
     if (flagged) {
       ["independentCheck", "reviewer", "trigger"].forEach(function (k) {
@@ -1872,6 +1883,7 @@ details > summary { cursor: pointer; }
     "wccClass.unsupported": "Unsupported warrant extension",
     "wccClass.indeterminate": "Indeterminate",
     "iaaClass.supported": "Answerability supported",
+    "iaaClass.noBearer": "Conditions supported, but no bearer identified",
     "iaaClass.partial": "Answerability partially supported",
     "iaaClass.nonConstitution": "Institutional non-constitution indicated",
     "iaaClass.insufficient": "Insufficient evidence for assessment",
@@ -2094,6 +2106,16 @@ details > summary { cursor: pointer; }
     "strengthTag.substantial": "substantial",
     "cl.overstatement": "Evidential overstatement",
     "cl.notOverstated": "Claim within the evidence",
+    "cl.withinRange": "Claim supported throughout the plausible range",
+    "cl.pointOnly": "Claim supported at the point estimate only",
+    "cl.rangeOnly": "Claim compatible with some plausible assumptions only",
+    "clDesc.withinRange": "The claimed gain does not exceed the lowest likelihood ratio in the plausible range, so it holds under every assumption recorded.",
+    "clDesc.pointOnly": "The claimed gain does not exceed the point estimate, but it exceeds the lower part of the plausible range. It holds only if the point estimate is right.",
+    "clDesc.rangeOnly": "The claimed gain exceeds the point estimate and is reached only towards the upper end of the plausible range. That it is possible does not show that the institution is warranted in claiming it.",
+    "rule.O1r": "The institution claims the odds changed by a factor of {claimed}, more than any likelihood ratio in the plausible range ({lo} to {hi}).",
+    "rule.O2c": "The claimed factor of {claimed} exceeds the point estimate ({lr}) and lies within the plausible range only below its upper end ({hi}).",
+    "rule.O2p": "The claimed factor of {claimed} does not exceed the point estimate ({lr}) but exceeds the lower end of the plausible range ({lo}).",
+    "rule.O2r": "The claimed factor of {claimed} does not exceed the lower end of the plausible range ({lo}).",
     "cl.unresolved": "Unresolved",
     "cl.notAssessed": "Not assessed",
     "clDesc.overstatement": "The institution claims a larger evidential gain than the comparison supports.",
@@ -2330,6 +2352,7 @@ details > summary { cursor: pointer; }
     "wccClass.unsupported": "Uunderbygd utvidelse av berettigelsen",
     "wccClass.indeterminate": "Ubestemt",
     "iaaClass.supported": "Svarevnen er underbygd",
+    "iaaClass.noBearer": "Vilkårene er underbygd, men ingen bærer er identifisert",
     "iaaClass.partial": "Svarevnen er delvis underbygd",
     "iaaClass.nonConstitution": "Tegn på manglende institusjonell konstitusjon",
     "iaaClass.insufficient": "For lite grunnlag for vurdering",
@@ -2552,6 +2575,16 @@ details > summary { cursor: pointer; }
     "strengthTag.substantial": "betydelig",
     "cl.overstatement": "Overdrevet evidens",
     "cl.notOverstated": "Påstanden holder seg innenfor evidensen",
+    "cl.withinRange": "Påstanden underbygges over hele det rimelige spennet",
+    "cl.pointOnly": "Påstanden underbygges bare ved punktestimatet",
+    "cl.rangeOnly": "Påstanden er bare forenlig med noen rimelige antakelser",
+    "clDesc.withinRange": "Den påståtte gevinsten overstiger ikke det laveste sannsynlighetsforholdet i det rimelige spennet, og holder derfor under alle antakelsene som er registrert.",
+    "clDesc.pointOnly": "Den påståtte gevinsten overstiger ikke punktestimatet, men overstiger den nedre delen av det rimelige spennet. Den holder bare hvis punktestimatet er riktig.",
+    "clDesc.rangeOnly": "Den påståtte gevinsten overstiger punktestimatet og nås bare mot den øvre enden av det rimelige spennet. At den er mulig, viser ikke at institusjonen har grunnlag for å påstå den.",
+    "rule.O1r": "Institusjonen hevder at oddsen endret seg med en faktor på {claimed}, mer enn noe sannsynlighetsforhold i det rimelige spennet ({lo} til {hi}).",
+    "rule.O2c": "Den påståtte faktoren {claimed} overstiger punktestimatet ({lr}) og ligger innenfor det rimelige spennet bare under den øvre enden ({hi}).",
+    "rule.O2p": "Den påståtte faktoren {claimed} overstiger ikke punktestimatet ({lr}), men overstiger den nedre enden av det rimelige spennet ({lo}).",
+    "rule.O2r": "Den påståtte faktoren {claimed} overstiger ikke den nedre enden av det rimelige spennet ({lo}).",
     "cl.unresolved": "Uavklart",
     "cl.notAssessed": "Ikke vurdert",
     "clDesc.overstatement": "Institusjonen hevder en større styrking av evidensen enn sammenligningen gir grunnlag for.",
@@ -3171,7 +3204,7 @@ details > summary { cursor: pointer; }
     return J.i18n.getLang() === "nb" ? s.replace(".", ",") : s;
   }
   var TONE_EV = { support: "ok", equivalence: "warn", rivalFavoured: "bad", indeterminate: "none" };
-  var TONE_CL = { overstatement: "bad", notOverstated: "ok", unresolved: "none", notAssessed: "none" };
+  var TONE_CL = { withinRange: "ok", pointOnly: "warn", notOverstated: "ok", rangeOnly: "warn", overstatement: "bad", unresolved: "none", notAssessed: "none" };
   var TONE_IN = { selfConfirmation: "bad", recursive: "bad", notEstablished: "none", unresolved: "none", notAssessed: "none" };
   function chip(prefix, tone, c, extra) {
     return '<span class="j-class" data-tone="' + tone[c] + '">' + esc(t(prefix + c)) + (extra ? " · " + esc(extra) : "") + "</span>";

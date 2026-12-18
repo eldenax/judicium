@@ -218,3 +218,18 @@ test("Every key has strings in both languages", () => {
   }
   J.i18n.setLang("en");
 });
+
+test("A6b (IC5-15): every condition present but no bearer named -> no positive result", () => {
+  const a = base();
+  a.domain.bearer = "  ";
+  const r = A.classify(a);
+  assert.equal(r.routeA.result, "noBearer");
+  assert.ok(ids(r.routeA).includes("A6b"));
+  assert.ok(r.routeA.outstanding.some((o) => o.key === "out.bearer"));
+  assert.notEqual(r.routeB.result, "deferred", "the structural conditions still allow the reach question");
+  // External review scenario: the permits example with its bearer removed.
+  const ex = A.EXAMPLES.find((e) => e.record.audits.some((x) => x.id === "p1"));
+  const p1 = J.record.clone(ex.record.audits.find((x) => x.id === "p1"));
+  p1.domain.bearer = "";
+  assert.equal(A.classify(p1).routeA.result, "noBearer");
+});

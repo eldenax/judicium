@@ -1028,7 +1028,7 @@ details > summary { cursor: pointer; }
   /* Routes by which a constituted bearer might reach the deciding grounds (§4, pp. 13–15). */
   A.REACH_ROUTES = ["selfDerivation", "certifyingRecord", "decomposition", "counterfactual", "calibratedExpertise"];
 
-  A.ROUTE_A = ["supported", "partial", "nonConstitution", "insufficient"];
+  A.ROUTE_A = ["supported", "noBearer", "partial", "nonConstitution", "insufficient"];
   A.ROUTE_B = ["notAssessed", "deferred", "noConcern", "possible", "insufficient"];
 
   function filled(s) {
@@ -1126,6 +1126,10 @@ details > summary { cursor: pointer; }
       } else if (unknown.length) {
         result = "insufficient";
         rules.push({ id: "A5", params: { items: unknown } });
+      } else if (!filled(a.domain.bearer)) {
+        // Conditions alone do not settle who is to answer: no positive result without a named bearer (IC5-15).
+        result = "noBearer";
+        rules.push({ id: "A6b" });
       } else {
         result = "supported";
         rules.push({ id: "A6" });
@@ -1416,10 +1420,12 @@ details > summary { cursor: pointer; }
     "dim.modalB": "Conjectural and conditional (§5, Table 2)",
 
     "classA.supported": "Answerability supported",
+    "classA.noBearer": "Conditions supported, but no bearer identified",
     "classA.partial": "Answerability partially supported",
     "classA.nonConstitution": "Institutional non-constitution indicated",
     "classA.insufficient": "Insufficient evidence for assessment",
     "classADesc.supported": "A site is placed to weigh the grounds, and every background condition is reported present for this class of decisions.",
+    "classADesc.noBearer": "A site is placed to weigh the grounds and every background condition is reported present, but no one has been named who is to answer for these determinations.",
     "classADesc.partial": "A site is placed to weigh the grounds, but at least one background condition is impaired or displaced. The article calls this impaired agency rather than non-constitution (§3).",
     "classADesc.nonConstitution": "No site in the decision structure is placed to weigh the system's grounds against the evidence of the case. Offices, procedures and authority may remain, but no answerable bearer is constituted for this class (§3).",
     "classADesc.insufficient": "Not enough information has been supplied to assess the institutional route.",
@@ -1446,6 +1452,7 @@ details > summary { cursor: pointer; }
       "No single site weighs the grounds, but an authorised team can reconstruct the rationale, evaluate its relevance, hear counterevidence and modify the decision. Grasp may be distributed rather than absent (§3, p. 10).",
     "rule.A4": "The threshold is met, but conditions are impaired ({impaired}) or displaced ({displaced}). Strength in other conditions does not make up for them.",
     "rule.A5": "The threshold is met, but these conditions are not yet established: {items}.",
+    "rule.A6b": "Every background condition is reported present, but no bearer is named. Answerability cannot be exercised until it is clear who is to answer: a person, an office or an authorised team.",
     "rule.A6": "The threshold is met and every background condition is reported present for this class of decisions.",
     "rule.PX":
       "The institution points to: {items}. These may support answerability where a bearer exists, but none of them establishes that one has been constituted (§3, §6.1).",
@@ -1724,10 +1731,12 @@ details > summary { cursor: pointer; }
     "dim.modalB": "Hypotetisk og betinget (§5, tabell 2)",
 
     "classA.supported": "Svarevnen er underbygd",
+    "classA.noBearer": "Vilkårene er underbygd, men ingen bærer er identifisert",
     "classA.partial": "Svarevnen er delvis underbygd",
     "classA.nonConstitution": "Tegn på manglende institusjonell konstitusjon",
     "classA.insufficient": "For lite evidens for vurdering",
     "classADesc.supported": "Et sted er satt til å veie grunnene, og alle bakgrunnsvilkårene er oppgitt å være til stede for denne klassen av beslutninger.",
+    "classADesc.noBearer": "Et sted er satt til å veie grunnene, og alle bakgrunnsvilkårene er oppgitt å være til stede, men ingen er navngitt som skal svare for disse avgjørelsene.",
     "classADesc.partial": "Et sted er satt til å veie grunnene, men minst ett bakgrunnsvilkår er svekket eller fortrengt. Artikkelen kaller dette svekket handleevne snarere enn manglende konstitusjon (§3).",
     "classADesc.nonConstitution": "Ikke noe sted i beslutningsstrukturen er satt til å veie systemets grunner mot opplysningene i saken. Embeter, prosedyrer og myndighet kan bestå, men ingen svarende bærer er konstituert for denne klassen (§3).",
     "classADesc.insufficient": "Det er ikke oppgitt nok til å vurdere den institusjonelle veien.",
@@ -1754,6 +1763,7 @@ details > summary { cursor: pointer; }
       "Intet enkelt sted veier grunnene, men en autorisert gruppe kan rekonstruere begrunnelsen, vurdere relevansen, høre motevidens og endre avgjørelsen. Grepet kan være fordelt i stedet for fraværende (§3, s. 10).",
     "rule.A4": "Terskelen er nådd, men noen vilkår er svekket ({impaired}) eller fortrengt ({displaced}). Styrke i andre vilkår veier ikke opp for dem.",
     "rule.A5": "Terskelen er nådd, men disse vilkårene er ennå ikke fastslått: {items}.",
+    "rule.A6b": "Alle bakgrunnsvilkårene er oppgitt å være til stede, men ingen bærer er navngitt. Svarevnen kan ikke utøves før det er klart hvem som skal svare: en person, et embete eller et autorisert team.",
     "rule.A6": "Terskelen er nådd, og alle bakgrunnsvilkårene er oppgitt å være til stede for denne klassen av beslutninger.",
     "rule.PX":
       "Institusjonen viser til: {items}. Dette kan støtte svarevnen der det finnes en bærer, men ingen av dem viser at en bærer er konstituert (§3, §6.1).",
@@ -2060,7 +2070,7 @@ details > summary { cursor: pointer; }
   function nameOf(a, i) {
     return a.title && a.title.trim() ? a.title : t("item.untitled", { n: i + 1 });
   }
-  var TONE_A = { supported: "ok", partial: "warn", nonConstitution: "bad", insufficient: "none" };
+  var TONE_A = { supported: "ok", noBearer: "warn", partial: "warn", nonConstitution: "bad", insufficient: "none" };
   var TONE_B = { notAssessed: "none", deferred: "none", noConcern: "ok", possible: "warn", insufficient: "none" };
   function chipA(c) {
     return '<span class="j-class" data-tone="' + TONE_A[c] + '">' + esc(t("classA." + c)) + "</span>";

@@ -1,6 +1,6 @@
 # Methodology · Module 06 · Indicator Integrity Compass
 
-This document maps every question, rule and finding in Module 06 to its source, and lists the software's own assumptions separately (IC6-1 to IC6-18).
+This document maps every question, rule and finding in Module 06 to its source, and lists the software's own assumptions separately (IC6-1 to IC6-19).
 
 Source codes used below:
 
@@ -90,7 +90,7 @@ Every rival gets three findings, which are kept apart and never combined (B, "Do
 | Dimension | Findings | Source |
 |---|---|---|
 | Comparative evidence | Discriminatory support (with the user's stated strength) · Evidential equivalence · Rival account favoured · Indeterminate | I §3, §5; B |
-| Claimed support | Evidential overstatement · Claim within the evidence · Unresolved · Not assessed | I §5, §6; B |
+| Claimed support | Supported throughout the plausible range · Supported at the point estimate only · Claim within the evidence · Compatible with some plausible assumptions only · Evidential overstatement · Unresolved · Not assessed | I §5, §6; B; IC6-19 |
 | Institutional self-confirmation | Institutional self-confirmation · Recursive self-confirmation · Not established · Unresolved · Not assessed | M §4.4 (p. 10); recursive form: M §4.4 (p. 10), §5.3 (p. 13), as decided by the author |
 
 The seven classifications proposed in I §5 all appear. *Indeterminate* is used for the evidence dimension; the other two dimensions use *Unresolved* and *Not assessed* for their open states (IC6-12). I §3 also asks the software to distinguish *weak discriminatory evidence*. This appears as *Discriminatory support · slight*, from the user's own judgement of strength, because no source gives a numerical cut-off between weak and strong support (IC6-8).
@@ -123,7 +123,11 @@ A note after slight support says that a small update can legitimately change a c
 | O0 | No claim recorded | Not assessed |
 | O7 | The institution claims no gain | Claim within the evidence |
 | O5 | Comparison indeterminate | Unresolved |
-| O1 / O2 | A claimed factor (for example 2 for "doubled") exceeds / does not exceed the LR, or the top of the plausible range | Overstatement / within |
+| O1 / O2 | No plausible range: a claimed factor (for example 2 for "doubled") exceeds / does not exceed the LR | Overstatement / within |
+| O1r | With a plausible range: the claimed factor exceeds its upper end | Overstatement (IC6-19) |
+| O2c | With a range: above the point estimate, not above the upper end | Compatible with some plausible assumptions only (IC6-19) |
+| O2p | With a range: not above the point estimate, above the lower end | Supported at the point estimate only (IC6-19) |
+| O2r | With a range: not above the lower end | Supported throughout the plausible range (IC6-19) |
 | O3 | Claimed strength exceeds the supported strength (equivalence supports no gain; rival favoured supports less than none) | Overstatement |
 | O3f | A claimed increase where the qualitative comparison supports no gain for H₁ | Overstatement |
 | O4 / O4f | Strength of a favourable comparison not stated, or a factor against a qualitative comparison | Unresolved |
@@ -237,4 +241,5 @@ The other module's classification is recomputed and shown for reference, but nev
 - **IC6-16** The likelihood chart shows the user's two estimates as bars, with any plausible range as a bracket. The colours are validated categorical slots, labelled H₁ and H₂, with values printed beside them.
 
 No integrity score, total or weighting is computed anywhere. The tests check this.
-- **IC6-18** (added after the author's decision of 17 December 2026; approved by the author the same day) The value-of-information calculator is limited to two actions and two states, as in §7.3. The accuracy of the check is entered separately for each state, and the cost is in the same unit as the values. Ties are reported as such. The calculator is optional, is never used in a finding, and reports no threshold of its own beyond comparing cost with value.
+- **IC6-18** (added after the author's decision of 17 December 2026; approved by the author the same day) The value-of-information calculator is limited to two actions and two states, as in §7.3.
+- **IC6-19** A claimed factor is judged against the whole plausible range, not only its upper end. Until 18 December 2026 a claim was *within the evidence* whenever it did not exceed the top of the range, so a gain that is merely possible counted as supported. With a range there are now four results: supported throughout the range (claim ≤ lower end), at the point estimate only, compatible with some plausible assumptions only (above the point estimate, not above the upper end), and overstatement (above the upper end). A range-only claim, like an overstatement, asks for the review questions. Without a range the point estimate is used, as before. Added on 18 December 2026 at the author's instruction, following an external review; the rule and its wording were drafted by Claude and await the author's approval. The accuracy of the check is entered separately for each state, and the cost is in the same unit as the values. Ties are reported as such. The calculator is optional, is never used in a finding, and reports no threshold of its own beyond comparing cost with value.

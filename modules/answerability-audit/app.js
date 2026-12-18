@@ -30,7 +30,7 @@
   function nameOf(a, i) {
     return a.title && a.title.trim() ? a.title : t("item.untitled", { n: i + 1 });
   }
-  var TONE_A = { supported: "ok", partial: "warn", nonConstitution: "bad", insufficient: "none" };
+  var TONE_A = { supported: "ok", noBearer: "warn", partial: "warn", nonConstitution: "bad", insufficient: "none" };
   var TONE_B = { notAssessed: "none", deferred: "none", noConcern: "ok", possible: "warn", insufficient: "none" };
   function chipA(c) {
     return '<span class="j-class" data-tone="' + TONE_A[c] + '">' + esc(t("classA." + c)) + "</span>";

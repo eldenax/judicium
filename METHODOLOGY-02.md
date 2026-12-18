@@ -1,6 +1,6 @@
 # Methodology · Module 02 · AI Use Compass
 
-This document maps every text, placement and check in Module 02 to its source. Departures from the source are listed at the end as implementation choices IC2-1 to IC2-14; the author approved them on 17 December 2026.
+This document maps every text, placement and check in Module 02 to its source. Departures from the source are listed at the end as implementation choices IC2-1 to IC2-16. The author approved IC2-1 to IC2-14 on 17 December 2026; IC2-15 and IC2-16 were added on 18 December 2026 and await approval.
 
 ## Source
 
@@ -80,8 +80,9 @@ Each published minimum becomes the lowest level whose whole band meets it (IC2-2
 | Quadrant | Each placed use is assigned to a quadrant | AUC *Quadrants* |
 | Norm | Each placed use is compared with its norm on both axes; the result names the axis or axes below the norm | AUC *Norms*; IC2-3 |
 | Warnings | Special categories marked; non-preferred tools used while preferred tools are configured; nudge | AUC *Warnings*; published page |
-| D1 | "I did not use generative AI" is ticked while tools or uses are still selected | IC2-8 |
-| Open | No kind of work; no tool; no use; a ticked use not placed on an axis; an occupied quadrant without reflection notes | IC2-8 |
+| D1 | "I did not use generative AI" is ticked while tools or uses are still selected. No declaration is produced until it is resolved | IC2-8; IC2-15 |
+| Confirmation | No declaration is produced until the author confirms it is true of the work; an edit that changes it withdraws the confirmation | IC2-16 |
+| Open | No kind of work; no tool; no use; a ticked use not placed on an axis; an occupied quadrant without reflection notes; declaration not confirmed, or changed since it was confirmed | IC2-8; IC2-16 |
 
 No check decides whether a placement is accurate or whether a use was acceptable.
 
@@ -105,6 +106,11 @@ The report separates what the user entered (work, tools, placements, reflection 
 - **IC2-12 · Report and provenance labels.** A printable report with the four provenance labels used across JUDICIUM: *your entry*, *generated*, *automatic check*, *open question*.
 - **IC2-13 · New interface texts.** The guiding question ("In each use of AI, who did the thinking, and how openly is the use reported?"), the notice under the integrity statement, the line on keeping every sentence true, the stage introductions, the help texts for setup and the log (shortened from AUC because the setup link and autosave are not included) and the About tab were written for this module.
 - **IC2-14 · Status and examples.** The status label is *Conceptual prototype*. The two examples are invented, labelled as such and use the placeholders "University of Example" and "Example Assistant".
+
+### Added after approval
+
+- **IC2-15 · No declaration from a contradictory record.** Not in AUC, where the declaration is always shown. When "I did not use generative AI" is ticked while tools or uses are selected, the software shows why no declaration is produced instead of the declaration, and copying and downloading are disabled. The published wording of the declaration is unchanged. Added on 18 December 2026 at the author's instruction, following an external review; the rule and its wording were drafted by Claude and await the author's approval.
+- **IC2-16 · The author confirms the declaration.** Not in AUC. Every format states something about the author's own conduct (for example, that the content was reviewed and edited), which the software cannot know. The declaration is produced only after the author ticks *I confirm that this declaration is true of this work, including anything it says about how AI output was reviewed and checked*. The confirmation is tied to the declaration's content: any edit that changes it withdraws the confirmation, but a change of output language alone does not. The report shows the same message while the declaration is withheld. Added on 18 December 2026 at the author's instruction, following an external review; the rule and its wording were drafted by Claude and await the author's approval.
 
 ## Norwegian text
 

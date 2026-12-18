@@ -251,7 +251,7 @@ test("warnings and nudge follow the published conditions", () => {
 test("open questions and the no-AI consistency check", () => {
   const c = A.newCase("t");
   let keys = A.check(c).open.map((x) => x.key);
-  assert.deepEqual(keys, ["out.work", "out.tools", "out.uses"]);
+  assert.deepEqual(keys, ["out.work", "out.tools", "out.uses", "out.confirm"]);
   c.uses.plan.on = true;
   keys = A.check(c).open.map((x) => x.key);
   assert.ok(keys.includes("out.own") && keys.includes("out.trans"));
@@ -287,4 +287,31 @@ test("import validation rejects files without uses", () => {
 
 test("every English key has a Norwegian string", () => {
   assert.deepEqual(J.i18n.missing("nb"), []);
+});
+
+test("Declaration gate (IC2-15, IC2-16): no declaration while the record contradicts itself or is unconfirmed", () => {
+  const c = J.record.clone(A.EXAMPLES[0].data);
+  assert.ok(A.activeUses(c).length, "the example records AI use");
+  c.declaration.noAI = true;
+  c.declaration.confirmed = true;
+  c.declaration.confirmedFor = A.declarationKey(c);
+  assert.equal(A.declarationGate(c), "contradiction", "a contradictory record yields no declaration, even if confirmed");
+  c.declaration.noAI = false;
+  c.declaration.confirmed = false;
+  c.declaration.confirmedFor = "";
+  assert.equal(A.declarationGate(c), "unconfirmed");
+  assert.ok(A.check(c).open.some((o) => o.key === "out.confirm"));
+  c.declaration.confirmed = true;
+  c.declaration.confirmedFor = A.declarationKey(c);
+  assert.equal(A.declarationGate(c), null, "confirmed and consistent: released");
+  c.declaration.format = c.declaration.format === "short" ? "standard" : "short";
+  assert.equal(A.declarationGate(c), "changed", "an edit after confirming withholds it again");
+  assert.equal(A.lapseConfirmation(c), true);
+  assert.equal(c.declaration.confirmed, false);
+  assert.equal(A.declarationGate(c), "changed");
+  c.declaration.format = A.EXAMPLES[0].data.declaration.format;
+  c.declaration.confirmed = true;
+  c.declaration.confirmedFor = A.declarationKey(c);
+  c.declaration.lang = "nb";
+  assert.equal(A.declarationGate(c), null, "a change of output language alone keeps the confirmation");
 });

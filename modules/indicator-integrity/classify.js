@@ -22,7 +22,7 @@
   I.REVIEW = ["consequences", "reversibility", "cost", "risk", "independentCheck", "reviewer", "trigger"];
 
   I.EVIDENCE = ["support", "equivalence", "rivalFavoured", "indeterminate"];
-  I.CLAIM_RESULTS = ["overstatement", "notOverstated", "unresolved", "notAssessed"];
+  I.CLAIM_RESULTS = ["withinRange", "pointOnly", "notOverstated", "rangeOnly", "overstatement", "unresolved", "notAssessed"];
   I.INSTITUTION = ["selfConfirmation", "recursive", "notEstablished", "unresolved", "notAssessed"];
   I.RIVAL_STATUS = ["credible", "notCredible", "unresolved"];
   I.STRENGTHS = ["slight", "substantial"];
@@ -303,10 +303,17 @@
     if (cmp.result === "indeterminate") return { result: "unresolved", rules: [{ id: "O5" }] };
 
     if (factor !== null && cmp.lr !== null) {
-      var ceiling = cmp.lrMax !== null ? cmp.lrMax : cmp.lr;
-      if (factor > ceiling) rules.push({ id: "O1", params: { claimed: factor, lr: ceiling } });
-      else rules.push({ id: "O2", params: { claimed: factor, lr: ceiling } });
-      return { result: factor > ceiling ? "overstatement" : "notOverstated", rules: rules };
+      // With a plausible range, a claim is judged against the whole range, not only its upper end (IC6-19).
+      if (cmp.lrMin !== null && cmp.lrMax !== null) {
+        var p = { claimed: factor, lr: cmp.lr, lo: cmp.lrMin, hi: cmp.lrMax };
+        if (factor > cmp.lrMax) return { result: "overstatement", rules: [{ id: "O1r", params: p }] };
+        if (factor > cmp.lr) return { result: "rangeOnly", rules: [{ id: "O2c", params: p }] };
+        if (factor > cmp.lrMin) return { result: "pointOnly", rules: [{ id: "O2p", params: p }] };
+        return { result: "withinRange", rules: [{ id: "O2r", params: p }] };
+      }
+      if (factor > cmp.lr) rules.push({ id: "O1", params: { claimed: factor, lr: cmp.lr } });
+      else rules.push({ id: "O2", params: { claimed: factor, lr: cmp.lr } });
+      return { result: factor > cmp.lr ? "overstatement" : "notOverstated", rules: rules };
     }
     var supported =
       cmp.result === "equivalence" ? 0 : cmp.result === "rivalFavoured" ? -1 : cmp.strength ? LEVEL[cmp.strength] : null;
@@ -439,7 +446,7 @@
       });
 
     var flagged = rivals.some(function (x) {
-      return x.claim.result === "overstatement" || x.institution.result === "selfConfirmation" || x.institution.result === "recursive";
+      return x.claim.result === "overstatement" || x.claim.result === "rangeOnly" || x.institution.result === "selfConfirmation" || x.institution.result === "recursive";
     });
     if (flagged) {
       ["independentCheck", "reviewer", "trigger"].forEach(function (k) {

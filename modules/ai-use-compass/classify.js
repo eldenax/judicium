@@ -70,7 +70,7 @@
       otherTool: "",
       uses: uses,
       reflections: refl,
-      declaration: { lang: "", format: "standard", authors: "single", details: "", noAI: false },
+      declaration: { lang: "", format: "standard", authors: "single", details: "", noAI: false, confirmed: false, confirmedFor: "" },
     };
   };
 
@@ -153,6 +153,9 @@
     }
     var checks = [];
     if (c.declaration.noAI && (tools.length || active.length)) checks.push({ id: "D1" });
+    var gate = A.declarationGate(c);
+    if (gate === "unconfirmed") open.push({ key: "out.confirm" });
+    if (gate === "changed") open.push({ key: "out.reconfirm" });
     return {
       rows: rows, groups: groups, tools: tools, active: active,
       summary: c.institution.norms ? { met: met, n: placed.length } : null,
@@ -323,6 +326,32 @@
   A.declarationText = function (c, lang) {
     var r = A.declaration(c, lang);
     return r.heading ? r.heading + "\n\n" + r.body : r.body;
+  };
+  /*
+   * The declaration is released only when it does not contradict the record and the author has confirmed
+   * it (IC2-15, IC2-16). The confirmation is tied to the declaration's content, read in English so that a
+   * change of output language alone does not ask for it again; any other change does.
+   * Returns null when the declaration may be shown, otherwise the reason it is withheld.
+   */
+  A.declarationKey = function (c) {
+    return A.declarationText(c, "en");
+  };
+  A.declarationGate = function (c) {
+    var d = c.declaration;
+    if (d.noAI && (A.activeTools(c).length || A.activeUses(c).length)) return "contradiction";
+    var key = A.declarationKey(c);
+    if (d.confirmed && d.confirmedFor === key) return null;
+    if (d.confirmedFor && d.confirmedFor !== key) return "changed";
+    return "unconfirmed";
+  };
+  /* After an edit that changes the declaration, an earlier confirmation lapses. Returns true if it did. */
+  A.lapseConfirmation = function (c) {
+    var d = c.declaration;
+    if (d.confirmed && d.confirmedFor !== A.declarationKey(c)) {
+      d.confirmed = false;
+      return true;
+    }
+    return false;
   };
 
   A.instName = function (c, lang) {

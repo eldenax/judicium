@@ -170,10 +170,12 @@
     "dim.modalB": "Conjectural and conditional (§5, Table 2)",
 
     "classA.supported": "Answerability supported",
+    "classA.noBearer": "Conditions supported, but no bearer identified",
     "classA.partial": "Answerability partially supported",
     "classA.nonConstitution": "Institutional non-constitution indicated",
     "classA.insufficient": "Insufficient evidence for assessment",
     "classADesc.supported": "A site is placed to weigh the grounds, and every background condition is reported present for this class of decisions.",
+    "classADesc.noBearer": "A site is placed to weigh the grounds and every background condition is reported present, but no one has been named who is to answer for these determinations.",
     "classADesc.partial": "A site is placed to weigh the grounds, but at least one background condition is impaired or displaced. The article calls this impaired agency rather than non-constitution (§3).",
     "classADesc.nonConstitution": "No site in the decision structure is placed to weigh the system's grounds against the evidence of the case. Offices, procedures and authority may remain, but no answerable bearer is constituted for this class (§3).",
     "classADesc.insufficient": "Not enough information has been supplied to assess the institutional route.",
@@ -200,6 +202,7 @@
       "No single site weighs the grounds, but an authorised team can reconstruct the rationale, evaluate its relevance, hear counterevidence and modify the decision. Grasp may be distributed rather than absent (§3, p. 10).",
     "rule.A4": "The threshold is met, but conditions are impaired ({impaired}) or displaced ({displaced}). Strength in other conditions does not make up for them.",
     "rule.A5": "The threshold is met, but these conditions are not yet established: {items}.",
+    "rule.A6b": "Every background condition is reported present, but no bearer is named. Answerability cannot be exercised until it is clear who is to answer: a person, an office or an authorised team.",
     "rule.A6": "The threshold is met and every background condition is reported present for this class of decisions.",
     "rule.PX":
       "The institution points to: {items}. These may support answerability where a bearer exists, but none of them establishes that one has been constituted (§3, §6.1).",

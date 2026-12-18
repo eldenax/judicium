@@ -887,7 +887,7 @@ details > summary { cursor: pointer; }
       otherTool: "",
       uses: uses,
       reflections: refl,
-      declaration: { lang: "", format: "standard", authors: "single", details: "", noAI: false },
+      declaration: { lang: "", format: "standard", authors: "single", details: "", noAI: false, confirmed: false, confirmedFor: "" },
     };
   };
 
@@ -970,6 +970,9 @@ details > summary { cursor: pointer; }
     }
     var checks = [];
     if (c.declaration.noAI && (tools.length || active.length)) checks.push({ id: "D1" });
+    var gate = A.declarationGate(c);
+    if (gate === "unconfirmed") open.push({ key: "out.confirm" });
+    if (gate === "changed") open.push({ key: "out.reconfirm" });
     return {
       rows: rows, groups: groups, tools: tools, active: active,
       summary: c.institution.norms ? { met: met, n: placed.length } : null,
@@ -1141,6 +1144,32 @@ details > summary { cursor: pointer; }
     var r = A.declaration(c, lang);
     return r.heading ? r.heading + "\n\n" + r.body : r.body;
   };
+  /*
+   * The declaration is released only when it does not contradict the record and the author has confirmed
+   * it (IC2-15, IC2-16). The confirmation is tied to the declaration's content, read in English so that a
+   * change of output language alone does not ask for it again; any other change does.
+   * Returns null when the declaration may be shown, otherwise the reason it is withheld.
+   */
+  A.declarationKey = function (c) {
+    return A.declarationText(c, "en");
+  };
+  A.declarationGate = function (c) {
+    var d = c.declaration;
+    if (d.noAI && (A.activeTools(c).length || A.activeUses(c).length)) return "contradiction";
+    var key = A.declarationKey(c);
+    if (d.confirmed && d.confirmedFor === key) return null;
+    if (d.confirmedFor && d.confirmedFor !== key) return "changed";
+    return "unconfirmed";
+  };
+  /* After an edit that changes the declaration, an earlier confirmation lapses. Returns true if it did. */
+  A.lapseConfirmation = function (c) {
+    var d = c.declaration;
+    if (d.confirmed && d.confirmedFor !== A.declarationKey(c)) {
+      d.confirmed = false;
+      return true;
+    }
+    return false;
+  };
 
   A.instName = function (c, lang) {
     return (c.institution.name || "").trim() || A.OUT[outLang(lang)].instFallback;
@@ -1307,6 +1336,12 @@ details > summary { cursor: pointer; }
     "d.details": "Tool versions and dates (optional)",
     "d.detailsPh": "e.g. Copilot Chat (GPT-4o), March–May 2026",
     "d.noAI": "I did not use generative AI in this work",
+    "d.confirm": "I confirm that this declaration is true of this work, including anything it says about how AI output was reviewed and checked.",
+    "d.withheld.contradiction": "No declaration is produced while the record contradicts itself. You have stated that no generative AI was used, but AI tools or uses are still selected. Clear one or the other.",
+    "d.withheld.unconfirmed": "The declaration is produced once you have confirmed, above, that it is true of this work. Only you can say whether what it states, including any review and checking of AI output, actually took place.",
+    "d.withheld.changed": "Your entries changed after you confirmed the declaration. Read it again and confirm it.",
+    "out.confirm": "Confirm the declaration before it is produced.",
+    "out.reconfirm": "The declaration changed after it was confirmed; confirm it again.",
     "d.copy": "Copy declaration",
     "d.txt": "Download .txt",
     "file.decl": "ai-declaration",
@@ -1366,7 +1401,7 @@ details > summary { cursor: pointer; }
     "panel.checks": "Automatic checks",
     "panel.open": "Open questions",
     "panel.none": "None.",
-    "chk.D1": "You have stated that no generative AI was used, but AI tools or uses are still selected. The declaration says no AI was used; check which is true.",
+    "chk.D1": "You have stated that no generative AI was used, but AI tools or uses are still selected. No declaration is produced until you resolve which is true.",
     "out.work": "Say what you are working on.",
     "out.tools": "Select the AI tools you used, or state that you did not use generative AI.",
     "out.uses": "Tick at least one use, or state that you did not use generative AI.",
@@ -1566,6 +1601,12 @@ details > summary { cursor: pointer; }
     "d.details": "Verktøyversjoner og datoer (valgfritt)",
     "d.detailsPh": "f.eks. Copilot Chat (GPT-4o), mars–mai 2026",
     "d.noAI": "Jeg har ikke brukt generativ KI i dette arbeidet",
+    "d.confirm": "Jeg bekrefter at erklæringen stemmer for dette arbeidet, også det den eventuelt sier om hvordan KI-resultater ble gjennomgått og kontrollert.",
+    "d.withheld.contradiction": "Det lages ingen erklæring så lenge registreringen motsier seg selv. Du har oppgitt at ingen generativ KI ble brukt, men KI-verktøy eller bruksformer er fortsatt valgt. Fjern det ene eller det andre.",
+    "d.withheld.unconfirmed": "Erklæringen lages når du har bekreftet ovenfor at den stemmer for dette arbeidet. Bare du kan si om det den sier, også om gjennomgang og kontroll av KI-resultater, faktisk skjedde.",
+    "d.withheld.changed": "Registreringene dine er endret etter at du bekreftet erklæringen. Les den på nytt og bekreft den.",
+    "out.confirm": "Bekreft erklæringen før den lages.",
+    "out.reconfirm": "Erklæringen er endret etter at den ble bekreftet; bekreft den på nytt.",
     "d.copy": "Kopier erklæringen",
     "d.txt": "Last ned .txt",
     "file.decl": "ki-erklaering",
@@ -1625,7 +1666,7 @@ details > summary { cursor: pointer; }
     "panel.checks": "Automatiske kontroller",
     "panel.open": "Åpne spørsmål",
     "panel.none": "Ingen.",
-    "chk.D1": "Du har oppgitt at ingen generativ KI ble brukt, men KI-verktøy eller bruksformer er fortsatt valgt. Erklæringen sier at KI ikke ble brukt; sjekk hva som stemmer.",
+    "chk.D1": "Du har oppgitt at ingen generativ KI ble brukt, men KI-verktøy eller bruksformer er fortsatt valgt. Det lages ingen erklæring før du har avklart hva som stemmer.",
     "out.work": "Oppgi hva du jobber med.",
     "out.tools": "Velg KI-verktøyene du brukte, eller oppgi at du ikke brukte generativ KI.",
     "out.uses": "Kryss av minst én bruk, eller oppgi at du ikke brukte generativ KI.",
@@ -1865,8 +1906,8 @@ details > summary { cursor: pointer; }
       F.choice("declaration.authors", t("d.authors"), null, opts(A.AUTHORS, "auth.")) +
       F.choice("declaration.lang", t("d.lang"), null, [["", t("d.langFollow")]].concat(opts(A.OUT_LANGS, "dlang."))) +
       F.text("declaration.details", t("d.details"), t("d.detailsPh"), { line: true }) +
-      '<pre class="auc-out" id="auc-decl">' + esc(A.declarationText(c, declLang())) + "</pre>" +
-      '<div class="j-row"><button type="button" class="j-btn" data-act="copy" data-what="decl">' + esc(t("d.copy")) + '</button><button type="button" class="j-btn" data-act="dl" data-what="decl">' + esc(t("d.txt")) + "</button></div>");
+      F.check("declaration.confirmed", t("d.confirm")) +
+      '<div id="auc-declbox">' + declHTML(c) + "</div>");
 
     return '<section class="j-card"><h2>' + esc(t("case.heading")) + "</h2>" + F.text("caseId", t("case.id"), t("case.idHint"), { line: true }) + "</section>" +
       setup + s1 + s2 + sMap + s3 + s4 + s5;
@@ -2014,7 +2055,7 @@ details > summary { cursor: pointer; }
       (warn ? "<h3>" + esc(t("panel.warnings")) + prov("check") + "</h3>" + warn : "") +
       "<h3>" + esc(t("report.notes")) + prov("entry") + "</h3>" + (notes ? table(notes) : "<p>" + esc(t("report.none")) + "</p>") +
       "<h3>" + esc(t("report.log")) + prov("generated") + '</h3><pre class="auc-out">' + esc(A.log(c, uiLang())) + "</pre>" +
-      "<h3>" + esc(t("report.declaration")) + prov("generated") + '</h3><pre class="auc-out">' + esc(A.declarationText(c, declLang())) + "</pre>" +
+      "<h3>" + esc(t("report.declaration")) + prov("generated") + "</h3>" + declOut(c) +
       "<h3>" + esc(t("panel.checks")) + prov("check") + "</h3>" + (res.checks.length ? "<ul>" + res.checks.map(function (x) { return "<li>" + esc(checkText(x)) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(t("panel.none")) + "</p>") +
       "<h3>" + esc(t("panel.open")) + prov("open") + "</h3>" + (res.open.length ? "<ul>" + res.open.map(function (x) { return "<li>" + esc(checkText(x)) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(t("panel.none")) + "</p>") +
       '<p class="j-notice">' + esc(t("notice")) + "</p></article>";
@@ -2044,6 +2085,7 @@ details > summary { cursor: pointer; }
   }
   var rendering = false;
   function render() {
+    A.lapseConfirmation(data());
     rendering = true;
     try {
       draw();
@@ -2072,10 +2114,14 @@ details > summary { cursor: pointer; }
       return;
     }
     var c = data();
+    if (A.lapseConfirmation(c)) {
+      var box = document.querySelector('[data-path="declaration.confirmed"]');
+      if (box) box.checked = false;
+    }
     var res = A.check(c);
     document.getElementById("j-live").innerHTML = panelHTML(res);
     document.getElementById("auc-log").textContent = A.log(c, uiLang());
-    document.getElementById("auc-decl").textContent = A.declarationText(c, declLang());
+    document.getElementById("auc-declbox").innerHTML = declHTML(c);
     document.getElementById("auc-nudge").innerHTML = nudgeHTML(res);
     document.getElementById("auc-map").innerHTML = mapHTML(res) + belowHTML(res);
     F.refreshVisibility(document.getElementById("j-form"));
@@ -2093,6 +2139,8 @@ details > summary { cursor: pointer; }
     if (!path) return;
     var v = el.type === "checkbox" ? el.checked : el.value;
     J.ui.set(data(), path, v);
+    /* The confirmation applies to the declaration as it reads now (IC2-16). */
+    if (path === "declaration.confirmed") data().declaration.confirmedFor = v ? A.declarationKey(data()) : "";
     markDirty();
     /* Institution names relabel the tool list, the badges and the reflection questions. */
     var structural = el.type === "radio" || el.type === "checkbox" || /^institution\./.test(path);
@@ -2118,7 +2166,17 @@ details > summary { cursor: pointer; }
   function outText(what) {
     return what === "log" ? A.log(data(), uiLang()) : A.declarationText(data(), declLang());
   }
+  /* The declaration, or the reason it is withheld (IC2-15, IC2-16). */
+  function declOut(c) {
+    var gate = A.declarationGate(c);
+    return gate ? '<p class="j-notice" id="auc-decl-withheld">' + esc(t("d.withheld." + gate)) + "</p>" : '<pre class="auc-out" id="auc-decl">' + esc(A.declarationText(c, declLang())) + "</pre>";
+  }
+  function declHTML(c) {
+    var off = A.declarationGate(c) ? " disabled" : "";
+    return declOut(c) + '<div class="j-row"><button type="button" class="j-btn" data-act="copy" data-what="decl"' + off + ">" + esc(t("d.copy")) + '</button><button type="button" class="j-btn" data-act="dl" data-what="decl"' + off + ">" + esc(t("d.txt")) + "</button></div>";
+  }
   function copyText(what) {
+    if (what !== "log" && A.declarationGate(data())) return;
     var txt = outText(what);
     function fallback() {
       var pre = document.getElementById(what === "log" ? "auc-log" : "auc-decl");
@@ -2155,6 +2213,7 @@ details > summary { cursor: pointer; }
         break;
       case "dl": {
         var what = b.getAttribute("data-what");
+        if (what !== "log" && A.declarationGate(c)) break;
         var name = t(what === "log" ? "file.log" : "file.decl") + (c.work.title ? "-" + J.ui.slug(c.work.title) : "") + ".txt";
         J.ui.download(name, outText(what), "text/plain;charset=utf-8");
         break;
