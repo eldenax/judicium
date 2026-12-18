@@ -30,7 +30,8 @@ modules/
   question-genealogy/     Module 08 (same file roles, plus rqg.css)
   peer-review/            Module 09 (same file roles, plus prs.css)
 scripts/build.mjs         inlines each module into one HTML file in dist/, then embeds
-                          the nine files in dist/judicium-suite.html (one frame each)
+                          the nine files in dist/judicium-suite.html (one frame each);
+                          dist/judicium-suite-en.html is the English-only variant
 dist/                     generated standalone applications (do not edit by hand)
 tests/                    Node test runner tests
 ```
