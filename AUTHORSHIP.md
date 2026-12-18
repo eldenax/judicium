@@ -80,7 +80,7 @@ Specific points for review:
 
 - **Modules 08 and 09.** Claude drafted METHODOLOGY-08.md, METHODOLOGY-09.md, the test log, the Norwegian interface text and the worked examples. Module 08's example contains leads marked [SOURCE NEEDED]. Module 09's demonstration case quotes the brief and the manuscript, and invented labels are marked as such.
 
-- **One-file suite.** Claude designed and built `dist/judicium-suite.html` and drafted its launcher texts (introduction, menu and notes) in English and Norwegian. These texts have not been reviewed by the author. Module titles, questions, status labels and the integrity statement are taken from the modules' own strings.
+- **One-file suite.** Claude designed and built `dist/judicium-suite.html` and drafted its launcher texts (introduction, menu and notes) in English and Norwegian. The author reviewed them and approved four corrections on 18 December 2026. Module titles, questions, status labels and the integrity statement are taken from the modules' own strings.
 
 ## Testing
 
