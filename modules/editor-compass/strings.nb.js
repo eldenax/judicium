@@ -223,7 +223,7 @@
     "report.none": "Ingen.",
     "about.heading": "Metode og kilder",
     "about.source": "Kilde",
-    "about.reference": "Elden, Å. (år [CHECK]). What Peer Review Can Establish About AI-Assisted Claims. Revidert manuskript.",
+    "about.reference": "Elden, Å. (2026). What Peer Review Can Establish About AI-Assisted Claims. Revidert manuskript.",
     "about.sourceText": "Forfatterens manuskript What Peer Review Can Establish About AI-Assisted Claims (revidert manuskript), og ikke noe annet: framstillingen av en berettiget utfordring og et avbruddsvilkår som kan omgjøres, de fire kapasitetene rekonstruksjon, diskriminering, forsvar og revisjon, hvor langt en rettelse må nå, avslutning, og tilskriving som en egen undersøkelse. Manuskriptet omtaler en redaktørutgave som tilleggsmateriale S2; den filen var ikke tilgjengelig, så modulen er ikke en kopi av den [CHECK]. Alle valg manuskriptet ikke gjør, er listet opp i METHODOLOGY-03.md for forfatterens godkjenning.",
     "about.capacities": "Fire kapasiteter, aldri lagt sammen",
     "about.capacitiesText": "Kapasitetene er atskilte oppgaver og kan fordeles i et forskerteam. Arbeidsarket registrerer hver for seg, med hvor den kommer fram. Det gir ingen sum, poengsum eller samlet vurdering: hvis forfatterne forsvarer opptellingen, men lar det omstridte ordet stå i sammendraget, kan forsvaret ikke veie opp for den manglende rettelsen.",

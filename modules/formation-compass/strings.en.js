@@ -516,7 +516,7 @@
     "report.versions": "Version history",
     "report.source": "Sources",
     "report.citation":
-      "Elden, Å. (year [CHECK]). What Is Formation? Toward a Philosophical Account of Human Formation. Manuscript. Elden, Å. (year [CHECK]). Mediated Formation and the Conditions of Transformation in Predictive Environments. Manuscript.",
+      "Elden, Å. (2026). What Is Formation? Toward a Philosophical Account of Human Formation. Manuscript. Elden, Å. (2026). Mediated Formation and the Conditions of Transformation in Predictive Environments. Manuscript.",
     "report.mode": "Assessment mode",
 
     "about.heading": "Method and sources",

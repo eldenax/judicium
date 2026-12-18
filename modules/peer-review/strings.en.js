@@ -340,7 +340,7 @@
 
     "about.heading": "Method and sources",
     "about.source": "Sources",
-    "about.reference": "Elden, Å. (year [CHECK]). What Peer Review Can Establish About AI-Assisted Claims. Revised manuscript.",
+    "about.reference": "Elden, Å. (2026). What Peer Review Can Establish About AI-Assisted Claims. Revised manuscript.",
     "about.sourceText": "Elden, What Peer Review Can Establish About AI-Assisted Claims (revised manuscript), and the author's development brief for Module 09. The manuscript examines what an editorial exchange can establish about an author's ability to reconstruct, discriminate, defend and revise an inference. Applying the same demand for reasons to a review is a proposed extension; the manuscript does not establish its diagnostic accuracy.",
     "about.unit": "Unit of analysis",
     "about.unitText": "One objection to one claim in a specified manuscript version. Whether the objection is valid, whether the remedy suits it and what follows editorially are recorded separately.",

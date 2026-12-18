@@ -223,7 +223,7 @@
     "report.none": "None.",
     "about.heading": "Method and sources",
     "about.source": "Source",
-    "about.reference": "Elden, Å. (year [CHECK]). What Peer Review Can Establish About AI-Assisted Claims. Revised manuscript.",
+    "about.reference": "Elden, Å. (2026). What Peer Review Can Establish About AI-Assisted Claims. Revised manuscript.",
     "about.sourceText": "The author's manuscript What Peer Review Can Establish About AI-Assisted Claims (revised manuscript), and nothing else: its account of a warranted challenge and a defeasible stopping condition, the four capacities of reconstruction, discrimination, defense and revision, how far a correction must reach, closure, and attribution as a separate inquiry. The manuscript names an editor's edition as Supplementary Material S2; that file was not available, so this module is not a copy of it [CHECK]. Every choice the manuscript does not make is listed in METHODOLOGY-03.md for the author's approval.",
     "about.capacities": "Four capacities, never added up",
     "about.capacitiesText": "The capacities are separable tasks and can be distributed across a research team. The worksheet records each one separately, with where it shows. It gives no total, score or overall rating: if the authors defend the count but leave the disputed word in the abstract, their defense cannot make up for the missing correction.",
