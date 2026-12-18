@@ -1,6 +1,6 @@
 # Methodology · Module 05 · Institutional Answerability Audit
 
-This document maps every question, rule and classification in Module 05 to its source. Implementation choices made during development are listed separately (IC5-1 to IC5-15). The author approved IC5-1 to IC5-14 on 17 December 2026; IC5-15, and the amendment to IC5-14, were added on 18 December 2026 and await approval.
+This document maps every question, rule and classification in Module 05 to its source. Implementation choices made during development are listed separately (IC5-1 to IC5-15). The author approved IC5-1 to IC5-14 on 17 December 2026; IC5-15 and the amendment to IC5-14 were added and approved on 18 December 2026.
 
 Source codes used below:
 
@@ -183,7 +183,7 @@ Module 04's classification is recomputed from the imported data and shown for re
 | Building permits | Illustrative, written for the software |
 | University admissions | Illustrative, written for the software |
 
-## Implementation choices (IC5-1 to IC5-14 approved by the author on 17 December 2026)
+## Implementation choices (IC5-1 to IC5-14 approved by the author on 17 December 2026; IC5-15 and the amended IC5-14 on 18 December 2026)
 
 - **IC5-1** One audit per class of decisions; several audits per record.
 - **IC5-2** Four condition statuses: present, impaired, displaced, not known.
@@ -198,7 +198,7 @@ Module 04's classification is recomputed from the imported data and shown for re
 - **IC5-11** Route A and Route B are shown side by side and never merged into one verdict.
 - **IC5-12** Each result shows a response drawn from A §8.
 - **IC5-13** The Module 04 import mapping above.
-- **IC5-14** The named bearer and the institution's authority are never evidence that a bearer is constituted. (Amended on 18 December 2026: the absence of a named bearer now withholds *supported*; see IC5-15.)
-- **IC5-15** If every condition is present and a site is placed, but no bearer is named, the result is *Conditions supported, but no bearer identified*, not *Answerability supported*. A bearer may be a person, an office or an authorised team, so distributed agency remains possible. Naming a bearer is necessary for *supported* but never sufficient. Route B is still assessed. Added on 18 December 2026 at the author's instruction, following an external review; the rule and its wording were drafted by Claude and await the author's approval.
+- **IC5-14** The named bearer and the institution's authority are never evidence that a bearer is constituted. (Amended and approved on 18 December 2026: the absence of a named bearer now withholds *supported*; see IC5-15.)
+- **IC5-15** If every condition is present and a site is placed, but no bearer is named, the result is *Conditions supported, but no bearer identified*, not *Answerability supported*. A bearer may be a person, an office or an authorised team, so distributed agency remains possible. Naming a bearer is necessary for *supported* but never sufficient. Route B is still assessed. Added on 18 December 2026 at the author's instruction, following an external review; the rule and its wording were drafted by Claude and approved by the author the same day.
 
 No numbers, scores, percentages or weights are computed anywhere. The tests check this.

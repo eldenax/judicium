@@ -80,7 +80,7 @@ Specific points for review:
 
 - **Modules 08 and 09.** Claude drafted METHODOLOGY-08.md, METHODOLOGY-09.md, the test log, the Norwegian interface text and the worked examples. Module 08's example contains leads marked [SOURCE NEEDED]. Module 09's demonstration case quotes the brief and the manuscript, and invented labels are marked as such.
 
-- **Corrections after external review (18 December 2026).** An external reviewer reported three problems (Modules 02, 05 and 06). At the author's instruction, Claude verified each in the code and drafted the corrections IC2-15, IC2-16, IC5-15 and IC6-19, with their interface text in English and Norwegian. They await the author's approval.
+- **Corrections after external review (18 December 2026).** An external reviewer reported three problems (Modules 02, 05 and 06). At the author's instruction, Claude verified each in the code and drafted the corrections IC2-15, IC2-16, IC5-15 and IC6-19, with their interface text in English and Norwegian. The author approved them, with the amended IC5-14, on 18 December 2026.
 - **One-file suite.** Claude designed and built `dist/judicium-suite.html` and drafted its launcher texts (introduction, menu and notes) in English and Norwegian. The author reviewed them and approved four corrections on 18 December 2026. Module titles, questions, status labels and the integrity statement are taken from the modules' own strings.
 
 ## Testing
